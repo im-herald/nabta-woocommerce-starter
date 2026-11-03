@@ -1,0 +1,53 @@
+/* Wishlist page: TI WooCommerce Wishlist shortcode rendered as a product-card grid (templates woocommerce/ti-*.php). */
+@layer pages {
+	.wishlist { position: relative; }
+	.wishlist__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); margin-bottom: var(--s-4); }
+	.wishlist__head:empty, .wishlist__head--owner:not(:has(*)) { display: none; }
+	.wishlist__title { font-size: var(--fs-lg); margin: 0; }
+	.wishlist .woocommerce-notices-wrapper:empty { display: none; }
+
+	.wishlist-grid { --cols: 4; }
+	.wishlist-card { list-style: none; }
+	.wishlist-card__remove { position: absolute; inset-inline-start: var(--s-2); top: var(--s-2); z-index: 2; width: 40px; height: 40px; color: var(--ink-2); }
+	.wishlist-card__remove:hover { color: var(--danger); background: var(--danger-soft); }
+	.wishlist-card__remove.inited-wishlist-action { opacity: 0.6; pointer-events: none; }
+	.wishlist-card .product-card__img img { width: 100%; height: 100%; object-fit: cover; }
+	.wishlist-card .variation { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-2); margin: 0; font-size: var(--fs-xs); color: var(--ink-3); }
+	.wishlist-card .variation dt, .wishlist-card .variation dd { display: inline; margin: 0; }
+	.wishlist-card .variation dd p { display: inline; }
+	.wishlist-card__date { margin: 0; font-size: var(--fs-xs); color: var(--ink-4); }
+	.wishlist-card .product-card__actions .button { width: 100%; min-height: 40px; font-size: var(--fs-xs); }
+	.wishlist-card .product-card__btn.inited-wishlist-action { opacity: 0.6; pointer-events: none; }
+
+	/* Bulk actions (only when enabled in the plugin settings) and the hidden fields the script needs */
+	.wishlist__foot { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-4); }
+	.wishlist__foot:not(:has(.button)) { display: none; }
+	.wishlist__foot .button { min-height: var(--control-h); }
+
+	/* Share row (shown by the plugin for public / shared lists only) */
+	.wishlist__share { display: flex; align-items: center; gap: var(--s-3); margin-top: var(--s-5); padding-top: var(--s-4); border-top: 1px solid var(--line); font-size: var(--fs-sm); color: var(--ink-3); }
+	.wishlist__share .social { margin: 0; }
+
+	/* Pagination (plugin prints .button links / spans into .tinv-lists-nav) */
+	.wishlist__nav { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-6); }
+	.wishlist__nav:empty { display: none; }
+	.wishlist__nav .button { min-width: var(--control-h); }
+	.wishlist__nav .button.disabled { opacity: 0.55; pointer-events: none; }
+
+	/* Empty state */
+	.empty-state--wishlist { background: var(--surface); border: 1px dashed var(--line-strong); border-radius: var(--r-lg); }
+	.empty-state__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-2); margin: var(--s-2) 0 0; }
+
+	/* The plugin's feedback dialog is replaced by the theme toast (account.js); its markup still arrives, so it stays out of view. */
+	body > .tinv-wishlist .tinv-modal { display: none; }
+	/* blockUI overlay printed by the plugin script while a request runs */
+	.wishlist .blockUI.blockOverlay { border-radius: var(--r-lg); }
+
+	@media (max-width: 1023px) {
+		.wishlist-grid { --cols: 3; }
+	}
+	@media (max-width: 767px) {
+		.wishlist-grid { --cols: 2; gap: var(--s-3); }
+		.wishlist__share { flex-wrap: wrap; }
+	}
+}

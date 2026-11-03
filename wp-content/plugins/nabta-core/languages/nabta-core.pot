@@ -1,0 +1,725 @@
+# Copyright (C) 2026 Nabta starter
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Nabta Core 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/nabta-core\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-03T17:42:52+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: nabta-core\n"
+
+#. Plugin Name of the plugin
+#: nabta-core.php
+msgid "Nabta Core"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: nabta-core.php
+msgid "https://example.test/nabta"
+msgstr ""
+
+#. Description of the plugin
+#: nabta-core.php
+msgid "Site functionality for the نَبْضة electronics storefront starter: brand settings, Egyptian localisation, commerce rules, homepage sections, translations, setup and export commands. Keeps business behaviour independent of the active theme."
+msgstr ""
+
+#. Author of the plugin
+#: nabta-core.php
+msgid "Nabta starter"
+msgstr ""
+
+#: admin/class-nabta-admin.php:21
+msgid "Brand settings"
+msgstr ""
+
+#: admin/class-nabta-admin.php:26
+msgid "Nabta brand"
+msgstr ""
+
+#: admin/class-nabta-admin.php:26
+msgid "Nabta"
+msgstr ""
+
+#: admin/class-nabta-admin.php:112
+msgid "Choose image"
+msgstr ""
+
+#: admin/class-nabta-admin.php:112
+#: admin/views/settings.php:116
+msgid "Remove"
+msgstr ""
+
+#: admin/views/settings.php:14
+msgid "Identity"
+msgstr ""
+
+#: admin/views/settings.php:15
+msgid "Contact & social"
+msgstr ""
+
+#: admin/views/settings.php:16
+msgid "Homepage sections"
+msgstr ""
+
+#: admin/views/settings.php:17
+msgid "Shop rules"
+msgstr ""
+
+#: admin/views/settings.php:18
+msgid "Tools"
+msgstr ""
+
+#: admin/views/settings.php:25
+msgid "Nabta brand settings"
+msgstr ""
+
+#: admin/views/settings.php:26
+msgid "Settings saved."
+msgstr ""
+
+#: admin/views/settings.php:27
+msgid "Brand imported."
+msgstr ""
+
+#: admin/views/settings.php:28
+#: includes/class-nabta-brand.php:281
+msgid "The file is not a Nabta brand export."
+msgstr ""
+
+#: admin/views/settings.php:29
+msgid "Brand reset to defaults."
+msgstr ""
+
+#: admin/views/settings.php:30
+msgid "Setup finished. The log is below."
+msgstr ""
+
+#: admin/views/settings.php:46
+msgid "Store name"
+msgstr ""
+
+#: admin/views/settings.php:46
+msgid "Shown in the header, titles and e-mails. The site title is kept in sync by the setup command."
+msgstr ""
+
+#: admin/views/settings.php:47
+msgid "Tagline"
+msgstr ""
+
+#: admin/views/settings.php:48
+msgid "Logo"
+msgstr ""
+
+#: admin/views/settings.php:48
+msgid "SVG or PNG with transparent background, at least 320 px wide. Leave empty to show the store name as a wordmark."
+msgstr ""
+
+#: admin/views/settings.php:49
+msgid "Primary colour"
+msgstr ""
+
+#: admin/views/settings.php:49
+msgid "Buttons, links, active states. Keep at least 4.5:1 contrast against white."
+msgstr ""
+
+#: admin/views/settings.php:50
+msgid "Text on primary"
+msgstr ""
+
+#: admin/views/settings.php:51
+msgid "Sale accent"
+msgstr ""
+
+#: admin/views/settings.php:51
+msgid "Used only for discounts and badges."
+msgstr ""
+
+#: admin/views/settings.php:52
+msgid "Text on accent"
+msgstr ""
+
+#: admin/views/settings.php:53
+msgid "Announcement bar"
+msgstr ""
+
+#: admin/views/settings.php:53
+msgid "Show the announcement bar above the header"
+msgstr ""
+
+#: admin/views/settings.php:54
+msgid "Announcement text"
+msgstr ""
+
+#: admin/views/settings.php:54
+msgid "Only true statements: delivery coverage, payment method, working hours."
+msgstr ""
+
+#: admin/views/settings.php:55
+msgid "Footer description"
+msgstr ""
+
+#: admin/views/settings.php:56
+msgid "Copyright line"
+msgstr ""
+
+#: admin/views/settings.php:56
+msgid "Leave empty for \"© year store name\"."
+msgstr ""
+
+#: admin/views/settings.php:57
+msgid "Demo mode"
+msgstr ""
+
+#: admin/views/settings.php:57
+msgid "Show the demo notice on the storefront and demo wording in the payment method"
+msgstr ""
+
+#: admin/views/settings.php:58
+msgid "Demo notice text"
+msgstr ""
+
+#: admin/views/settings.php:62
+#: includes/class-nabta-contact.php:37
+#: includes/class-nabta-contact.php:109
+msgid "Phone"
+msgstr ""
+
+#: admin/views/settings.php:63
+msgid "WhatsApp number"
+msgstr ""
+
+#: admin/views/settings.php:63
+msgid "International format without spaces, e.g. 201000000000. Empty hides the WhatsApp links."
+msgstr ""
+
+#: admin/views/settings.php:64
+msgid "Contact e-mail"
+msgstr ""
+
+#: admin/views/settings.php:64
+msgid "Receives contact-form messages; also used as the WooCommerce sender address by the setup command."
+msgstr ""
+
+#: admin/views/settings.php:65
+#: includes/class-nabta-contact.php:46
+msgid "Address"
+msgstr ""
+
+#: admin/views/settings.php:66
+#: includes/class-nabta-contact.php:49
+msgid "Working hours"
+msgstr ""
+
+#: admin/views/settings.php:72
+msgid "Hero slides"
+msgstr ""
+
+#: admin/views/settings.php:73
+msgid "Up to three slides. Pick a product by its slug to pull its real name, price, image and sale end date; the other fields override what the product supplies. Leave all slides empty to show the best real deals automatically."
+msgstr ""
+
+#: admin/views/settings.php:75
+#, php-format
+msgid "Slide %d"
+msgstr ""
+
+#: admin/views/settings.php:77
+msgid "Product slug"
+msgstr ""
+
+#: admin/views/settings.php:78
+#: admin/views/settings.php:90
+#: admin/views/settings.php:99
+msgid "Title"
+msgstr ""
+
+#: admin/views/settings.php:79
+#: admin/views/settings.php:91
+#: admin/views/settings.php:100
+msgid "Text"
+msgstr ""
+
+#: admin/views/settings.php:80
+msgid "Button label"
+msgstr ""
+
+#: admin/views/settings.php:81
+msgid "Button link"
+msgstr ""
+
+#: admin/views/settings.php:82
+msgid "Image"
+msgstr ""
+
+#: admin/views/settings.php:85
+msgid "Shopping facts strip"
+msgstr ""
+
+#: admin/views/settings.php:87
+#, php-format
+msgid "Fact %d"
+msgstr ""
+
+#: admin/views/settings.php:89
+#: admin/views/settings.php:98
+msgid "Icon"
+msgstr ""
+
+#: admin/views/settings.php:94
+msgid "\"Why us\" block"
+msgstr ""
+
+#: admin/views/settings.php:96
+#, php-format
+msgid "Reason %d"
+msgstr ""
+
+#: admin/views/settings.php:103
+msgid "Section order and the remaining sections (categories, deals, new arrivals, banner, brands, FAQ) are edited on the homepage itself as shortcodes."
+msgstr ""
+
+#: admin/views/settings.php:106
+msgid "Egypt only"
+msgstr ""
+
+#: admin/views/settings.php:106
+msgid "Restrict selling and shipping to Egypt and validate Egyptian mobile numbers"
+msgstr ""
+
+#: admin/views/settings.php:107
+msgid "Coupons"
+msgstr ""
+
+#: admin/views/settings.php:107
+msgid "Show coupon fields in the cart and checkout"
+msgstr ""
+
+#: admin/views/settings.php:108
+msgid "Products per page"
+msgstr ""
+
+#: admin/views/settings.php:110
+msgid "Colour swatches"
+msgstr ""
+
+#: admin/views/settings.php:111
+msgid "Map colour attribute values (as written on the product) to swatch colours."
+msgstr ""
+
+#: admin/views/settings.php:113
+msgid "Attribute value"
+msgstr ""
+
+#: admin/views/settings.php:113
+msgid "Colour"
+msgstr ""
+
+#: admin/views/settings.php:120
+msgid "Add colour"
+msgstr ""
+
+#: admin/views/settings.php:123
+msgid "Save settings"
+msgstr ""
+
+#: admin/views/settings.php:128
+msgid "Brand file"
+msgstr ""
+
+#: admin/views/settings.php:129
+msgid "Export the brand as JSON to reuse it on another install, or import a file produced here."
+msgstr ""
+
+#: admin/views/settings.php:130
+msgid "Download brand.json"
+msgstr ""
+
+#: admin/views/settings.php:131
+msgid "Import"
+msgstr ""
+
+#: admin/views/settings.php:134
+msgid "Setup"
+msgstr ""
+
+#: admin/views/settings.php:135
+msgid "Runs the idempotent setup (language packs, store settings, shipping zone, pages, menus). Tick \"demo data\" to also create demo products, coupons and test customers. Same as `wp nabta setup`."
+msgstr ""
+
+#: admin/views/settings.php:136
+msgid "Include demo data"
+msgstr ""
+
+#: admin/views/settings.php:136
+msgid "Run setup"
+msgstr ""
+
+#: admin/views/settings.php:140
+msgid "Client pack"
+msgstr ""
+
+#: admin/views/settings.php:141
+msgid "The full sanitised export (brand, settings, pages, menus, catalogue, media) runs from the command line so the files land outside the web root:"
+msgstr ""
+
+#: admin/views/settings.php:146
+msgid "Reset"
+msgstr ""
+
+#: admin/views/settings.php:147
+msgid "Reset all brand settings to the demo defaults?"
+msgstr ""
+
+#: admin/views/settings.php:147
+msgid "Reset brand to defaults"
+msgstr ""
+
+#: includes/class-nabta-account.php:34
+msgid "First name"
+msgstr ""
+
+#: includes/class-nabta-account.php:38
+msgid "Last name"
+msgstr ""
+
+#: includes/class-nabta-account.php:43
+msgid "Mobile number"
+msgstr ""
+
+#: includes/class-nabta-account.php:55
+msgid "Enter your first and last name."
+msgstr ""
+
+#: includes/class-nabta-account.php:59
+#: includes/class-nabta-contact.php:99
+#: includes/class-nabta-localization.php:138
+msgid "Enter an Egyptian mobile number (11 digits starting with 010, 011, 012 or 015)."
+msgstr ""
+
+#: includes/class-nabta-account.php:96
+msgid "View order"
+msgstr ""
+
+#: includes/class-nabta-commerce.php:68
+#: includes/class-nabta-commerce.php:86
+msgid "Out of stock"
+msgstr ""
+
+#: includes/class-nabta-commerce.php:70
+msgid "Choose options"
+msgstr ""
+
+#: includes/class-nabta-commerce.php:70
+#: includes/class-nabta-commerce.php:74
+msgid "Add to cart"
+msgstr ""
+
+#: includes/class-nabta-commerce.php:78
+msgid "Confirm order"
+msgstr ""
+
+#. translators: %d: units left
+#: includes/class-nabta-commerce.php:93
+#, php-format
+msgid "Only %d left"
+msgid_plural "Only %d left"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-nabta-commerce.php:97
+msgid "Available on backorder"
+msgstr ""
+
+#: includes/class-nabta-commerce.php:99
+msgid "In stock"
+msgstr ""
+
+#: includes/class-nabta-commerce.php:108
+#: includes/class-nabta-shortcodes.php:327
+msgid "Sale"
+msgstr ""
+
+#. translators: %d: percentage
+#: includes/class-nabta-commerce.php:112
+#, php-format
+msgid "Up to %d%% off"
+msgstr ""
+
+#. translators: %d: percentage
+#: includes/class-nabta-commerce.php:114
+#: includes/class-nabta-shortcodes.php:142
+#: includes/class-nabta-shortcodes.php:327
+#, php-format
+msgid "%d%% off"
+msgstr ""
+
+#: includes/class-nabta-commerce.php:165
+msgid "Illustrative photo; it does not show the selected colour"
+msgstr ""
+
+#: includes/class-nabta-commerce.php:166
+#: includes/class-nabta-commerce.php:173
+msgid "Illustrative photo"
+msgstr ""
+
+#: includes/class-nabta-commerce.php:174
+msgid "Show a label telling customers that the photo is illustrative (demo content)."
+msgstr ""
+
+#: includes/class-nabta-commerce.php:188
+msgid "Breadcrumb"
+msgstr ""
+
+#: includes/class-nabta-commerce.php:192
+msgid "Home"
+msgstr ""
+
+#: includes/class-nabta-commerce.php:208
+msgid "Street name and building number"
+msgstr ""
+
+#: includes/class-nabta-commerce.php:211
+msgid "Floor, apartment, landmark (optional)"
+msgstr ""
+
+#: includes/class-nabta-commerce.php:220
+msgid "Delivery notes, e.g. preferred time or how to find the address"
+msgstr ""
+
+#: includes/class-nabta-contact.php:40
+msgid "WhatsApp"
+msgstr ""
+
+#: includes/class-nabta-contact.php:43
+#: includes/class-nabta-contact.php:109
+#: includes/class-nabta-contact.php:140
+msgid "E-mail"
+msgstr ""
+
+#: includes/class-nabta-contact.php:69
+msgid "The form expired. Please try again."
+msgstr ""
+
+#: includes/class-nabta-contact.php:74
+msgid "Thanks, your message was received."
+msgstr ""
+
+#: includes/class-nabta-contact.php:80
+msgid "Too many messages in a short time. Please try again later."
+msgstr ""
+
+#: includes/class-nabta-contact.php:93
+msgid "Enter your name."
+msgstr ""
+
+#: includes/class-nabta-contact.php:96
+msgid "Enter a valid e-mail address."
+msgstr ""
+
+#: includes/class-nabta-contact.php:102
+msgid "Write a message of at least 10 characters."
+msgstr ""
+
+#: includes/class-nabta-contact.php:109
+#: includes/class-nabta-contact.php:139
+msgid "Name"
+msgstr ""
+
+#: includes/class-nabta-contact.php:109
+#: includes/class-nabta-contact.php:144
+msgid "Subject"
+msgstr ""
+
+#: includes/class-nabta-contact.php:110
+msgid "New contact message"
+msgstr ""
+
+#: includes/class-nabta-contact.php:115
+msgid "Thanks, your message was sent. We reply by e-mail or phone during working hours."
+msgstr ""
+
+#: includes/class-nabta-contact.php:118
+msgid "The message could not be sent. Please try again or contact us by phone."
+msgstr ""
+
+#: includes/class-nabta-contact.php:143
+msgid "Mobile number (optional)"
+msgstr ""
+
+#: includes/class-nabta-contact.php:146
+msgid "Message"
+msgstr ""
+
+#: includes/class-nabta-contact.php:147
+msgid "Send message"
+msgstr ""
+
+#: includes/class-nabta-localization.php:90
+msgid "Governorate"
+msgstr ""
+
+#: includes/class-nabta-localization.php:95
+msgid "City / area"
+msgstr ""
+
+#: includes/class-nabta-localization.php:100
+msgid "Postcode (optional)"
+msgstr ""
+
+#: includes/class-nabta-localization.php:144
+msgid "Specifications"
+msgstr ""
+
+#. translators: %d: number of reviews
+#: includes/class-nabta-localization.php:150
+#, php-format
+msgid "Reviews (%d)"
+msgstr ""
+
+#. translators: %d: number of reviews
+#: includes/class-nabta-localization.php:150
+msgid "Reviews"
+msgstr ""
+
+#: includes/class-nabta-setup.php:22
+msgid "Arabic language packs, site locale, timezone, admin locale"
+msgstr ""
+
+#: includes/class-nabta-setup.php:23
+msgid "WooCommerce store settings (units, currency format, address, registration)"
+msgstr ""
+
+#: includes/class-nabta-setup.php:24
+msgid "Shipping zone for Egypt (home delivery, free over threshold, pickup)"
+msgstr ""
+
+#: includes/class-nabta-setup.php:25
+msgid "Utility pages (about, contact, FAQ, policies, tracking) and homepage content"
+msgstr ""
+
+#: includes/class-nabta-setup.php:26
+msgid "Navigation menus and theme locations"
+msgstr ""
+
+#: includes/class-nabta-setup.php:27
+msgid "Catalogue data: attributes, brands, category images, demo products"
+msgstr ""
+
+#: includes/class-nabta-setup.php:28
+msgid "Demo coupons (valid, minimum spend, expired)"
+msgstr ""
+
+#: includes/class-nabta-setup.php:29
+msgid "Local test customers and a labelled test order"
+msgstr ""
+
+#: includes/class-nabta-setup.php:30
+msgid "Demo brand settings (hero slides, contact details)"
+msgstr ""
+
+#: includes/class-nabta-shortcodes.php:39
+msgid "View all"
+msgstr ""
+
+#: includes/class-nabta-shortcodes.php:101
+#: includes/class-nabta-shortcodes.php:112
+#: includes/class-nabta-shortcodes.php:413
+msgid "Shop now"
+msgstr ""
+
+#: includes/class-nabta-shortcodes.php:134
+msgid "Featured offers"
+msgstr ""
+
+#: includes/class-nabta-shortcodes.php:148
+#, php-format
+msgid "Offer ends %s"
+msgstr ""
+
+#: includes/class-nabta-shortcodes.php:165
+msgid "Previous slide"
+msgstr ""
+
+#: includes/class-nabta-shortcodes.php:166
+msgid "Slides"
+msgstr ""
+
+#: includes/class-nabta-shortcodes.php:168
+#, php-format
+msgid "Go to slide %d"
+msgstr ""
+
+#: includes/class-nabta-shortcodes.php:171
+msgid "Next slide"
+msgstr ""
+
+#: includes/class-nabta-shortcodes.php:178
+msgid "Deal"
+msgstr ""
+
+#: includes/class-nabta-shortcodes.php:178
+msgid "New arrival"
+msgstr ""
+
+#: includes/class-nabta-shortcodes.php:182
+msgid "View product"
+msgstr ""
+
+#. translators: %d: number of products
+#: includes/class-nabta-shortcodes.php:220
+#, php-format
+msgid "%d product"
+msgid_plural "%d products"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-nabta-shortcodes.php:329
+msgid "Time left on this offer"
+msgstr ""
+
+#: includes/class-nabta-shortcodes.php:351
+msgid "Shopping facts"
+msgstr ""
+
+#: includes/class-nabta-shortcodes.php:359
+#, php-format
+msgid "Why %s?"
+msgstr ""
+
+#: includes/class-nabta-shortcodes.php:377
+msgid "Frequently asked questions"
+msgstr ""
+
+#: includes/class-nabta-shortcodes.php:386
+msgid "All questions"
+msgstr ""
+
+#: includes/class-nabta-shortcodes.php:397
+msgid "Brands"
+msgstr ""
+
+#: includes/class-nabta-shortcodes.php:451
+msgid "Track your order"
+msgstr ""
+
+#: includes/class-nabta-shortcodes.php:452
+msgid "Contact us"
+msgstr ""
+
+#: includes/class-nabta-shortcodes.php:453
+msgid "FAQ"
+msgstr ""
+
+#: includes/class-nabta-shortcodes.php:454
+msgid "Returns policy"
+msgstr ""
+
+#: nabta-core.php:88
+msgid "Nabta Core: WooCommerce is not active. Brand settings work, but shop rules, shortcodes and the setup command need WooCommerce."
+msgstr ""

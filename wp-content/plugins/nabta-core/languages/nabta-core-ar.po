@@ -1,0 +1,247 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: nabta-core\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Generator: tools/i18n/build-ar.py\n"
+
+msgid "First name"
+msgstr "الاسم الأول"
+
+msgid "Last name"
+msgstr "اسم العائلة"
+
+msgid "Mobile number"
+msgstr "رقم الموبايل"
+
+msgid "Enter your first and last name."
+msgstr "أدخل اسمك الأول واسم العائلة."
+
+msgid "Enter an Egyptian mobile number (11 digits starting with 010, 011, 012 or 015)."
+msgstr "أدخل رقم موبايل مصري (11 رقماً يبدأ بـ 010 أو 011 أو 012 أو 015)."
+
+msgid "View order"
+msgstr "عرض الطلب"
+
+msgid "Out of stock"
+msgstr "غير متوفر"
+
+msgid "Choose options"
+msgstr "اختر الخيارات"
+
+msgid "Add to cart"
+msgstr "أضف إلى السلة"
+
+msgid "Confirm order"
+msgstr "تأكيد الطلب"
+
+msgid "Only %d left"
+msgid_plural "Only %d left"
+msgstr[0] "نفد المخزون"
+msgstr[1] "بقيت قطعة واحدة"
+msgstr[2] "بقيت قطعتان"
+msgstr[3] "بقيت %d قطع"
+msgstr[4] "بقيت %d قطعة"
+msgstr[5] "بقيت %d قطعة"
+
+msgid "Available on backorder"
+msgstr "متاح للطلب المسبق"
+
+msgid "In stock"
+msgstr "متوفر"
+
+msgid "Sale"
+msgstr "عرض"
+
+msgid "Up to %d%% off"
+msgstr "خصم حتى %d%%"
+
+msgid "%d%% off"
+msgstr "خصم %d%%"
+
+msgid "Illustrative photo; it does not show the selected colour"
+msgstr "صورة توضيحية لا تعرض اللون المحدد"
+
+msgid "Illustrative photo"
+msgstr "صورة توضيحية"
+
+msgid "Breadcrumb"
+msgstr "مسار التصفح"
+
+msgid "Home"
+msgstr "الرئيسية"
+
+msgid "Street name and building number"
+msgstr "اسم الشارع ورقم المبنى"
+
+msgid "Floor, apartment, landmark (optional)"
+msgstr "الدور، الشقة، علامة مميزة (اختياري)"
+
+msgid "Delivery notes, e.g. preferred time or how to find the address"
+msgstr "ملاحظات التوصيل، مثل الوقت المناسب أو وصف العنوان"
+
+msgid "WhatsApp"
+msgstr "واتساب"
+
+msgid "E-mail"
+msgstr "البريد الإلكتروني"
+
+msgid "The form expired. Please try again."
+msgstr "انتهت صلاحية النموذج. حاول مرة أخرى."
+
+msgid "Thanks, your message was received."
+msgstr "شكراً، وصلتنا رسالتك."
+
+msgid "Too many messages in a short time. Please try again later."
+msgstr "رسائل كثيرة في وقت قصير. حاول لاحقاً."
+
+msgid "Enter your name."
+msgstr "أدخل اسمك."
+
+msgid "Enter a valid e-mail address."
+msgstr "أدخل بريداً إلكترونياً صحيحاً."
+
+msgid "Write a message of at least 10 characters."
+msgstr "اكتب رسالة من 10 أحرف على الأقل."
+
+msgid "Name"
+msgstr "الاسم"
+
+msgid "Subject"
+msgstr "الموضوع"
+
+msgid "New contact message"
+msgstr "رسالة جديدة من نموذج التواصل"
+
+msgid "Thanks, your message was sent. We reply by e-mail or phone during working hours."
+msgstr "شكراً، تم إرسال رسالتك. نرد عبر البريد أو الهاتف خلال ساعات العمل."
+
+msgid "The message could not be sent. Please try again or contact us by phone."
+msgstr "تعذر إرسال الرسالة. حاول مرة أخرى أو اتصل بنا هاتفياً."
+
+msgid "Mobile number (optional)"
+msgstr "رقم الموبايل (اختياري)"
+
+msgid "Message"
+msgstr "الرسالة"
+
+msgid "Send message"
+msgstr "إرسال الرسالة"
+
+msgid "Phone"
+msgstr "الهاتف"
+
+msgid "Address"
+msgstr "العنوان"
+
+msgid "Working hours"
+msgstr "ساعات العمل"
+
+msgid "Governorate"
+msgstr "المحافظة"
+
+msgid "City / area"
+msgstr "المدينة / المنطقة"
+
+msgid "Postcode (optional)"
+msgstr "الرمز البريدي (اختياري)"
+
+msgid "Specifications"
+msgstr "المواصفات"
+
+msgid "Reviews (%d)"
+msgstr "المراجعات (%d)"
+
+msgid "Reviews"
+msgstr "المراجعات"
+
+msgid "View all"
+msgstr "عرض الكل"
+
+msgid "demo number"
+msgstr "رقم تجريبي"
+
+msgid "Shop now"
+msgstr "تسوق الآن"
+
+msgid "Featured offers"
+msgstr "عروض مميزة"
+
+msgid "Offer ends %s"
+msgstr "ينتهي العرض في %s"
+
+msgid "Previous slide"
+msgstr "الشريحة السابقة"
+
+msgid "Slides"
+msgstr "الشرائح"
+
+msgid "Go to slide %d"
+msgstr "الانتقال إلى الشريحة %d"
+
+msgid "Next slide"
+msgstr "الشريحة التالية"
+
+msgid "Deal"
+msgstr "عرض"
+
+msgid "New arrival"
+msgstr "وصل حديثاً"
+
+msgid "View product"
+msgstr "عرض المنتج"
+
+msgid "%d product"
+msgid_plural "%d products"
+msgstr[0] "لا منتجات"
+msgstr[1] "منتج واحد"
+msgstr[2] "منتجان"
+msgstr[3] "%d منتجات"
+msgstr[4] "%d منتجاً"
+msgstr[5] "%d منتج"
+
+msgid "Time left on this offer"
+msgstr "الوقت المتبقي على العرض"
+
+msgid "Shopping facts"
+msgstr "معلومات التسوق"
+
+msgid "Why %s?"
+msgstr "لماذا %s؟"
+
+msgid "Frequently asked questions"
+msgstr "الأسئلة الشائعة"
+
+msgid "All questions"
+msgstr "كل الأسئلة"
+
+msgid "Brands"
+msgstr "الماركات"
+
+msgid "Track your order"
+msgstr "تتبع طلبك"
+
+msgid "Contact us"
+msgstr "اتصل بنا"
+
+msgid "FAQ"
+msgstr "الأسئلة الشائعة"
+
+msgid "Returns policy"
+msgstr "سياسة الاسترجاع"
+
+msgid "Coupons"
+msgstr "القسائم"
+
+msgid "Nabta Core"
+msgstr "نَبْضة الأساسية"
+
+msgid "%s support"
+msgstr "دعم %s"
+
+msgid "WooChat demo settings (Arabic texts, hours, quick replies) when the plugin is active"
+msgstr "إعدادات WooChat التجريبية (نصوص عربية، ساعات العمل، ردود جاهزة) عند تفعيل الإضافة"
+

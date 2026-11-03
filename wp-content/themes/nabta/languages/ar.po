@@ -1,0 +1,1076 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: nabta\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Generator: tools/i18n/build-ar.py\n"
+
+msgid "This page does not exist"
+msgstr "هذه الصفحة غير موجودة"
+
+msgid "The link may be old or mistyped. Search for what you need or go back to the store."
+msgstr "قد يكون الرابط قديماً أو مكتوباً بشكل خاطئ. ابحث عما تريد أو عد إلى المتجر."
+
+msgid "Search products"
+msgstr "ابحث في المنتجات"
+
+msgid "Search"
+msgstr "بحث"
+
+msgid "Home"
+msgstr "الرئيسية"
+
+msgid "All products"
+msgstr "كل المنتجات"
+
+msgid "Contact us"
+msgstr "اتصل بنا"
+
+msgid "Skip to content"
+msgstr "تخطي إلى المحتوى"
+
+msgid "Added to your cart"
+msgstr "تمت الإضافة إلى السلة"
+
+msgid "Could not add this product. Please try again."
+msgstr "تعذرت إضافة المنتج. حاول مرة أخرى."
+
+msgid "View cart"
+msgstr "عرض السلة"
+
+msgid "No matching products"
+msgstr "لا توجد منتجات مطابقة"
+
+msgid "Searching…"
+msgstr "جارٍ البحث…"
+
+msgid "Products"
+msgstr "المنتجات"
+
+msgid "Show all results"
+msgstr "عرض كل النتائج"
+
+msgid "d"
+msgstr "ي"
+
+msgid "h"
+msgstr "س"
+
+msgid "m"
+msgstr "د"
+
+msgid "s"
+msgstr "ث"
+
+msgid "Offer ended"
+msgstr "انتهى العرض"
+
+msgid "Removed from your cart"
+msgstr "تمت الإزالة من السلة"
+
+msgid "Updating…"
+msgstr "جارٍ التحديث…"
+
+msgid "Link copied"
+msgstr "تم نسخ الرابط"
+
+msgid "%s, home page"
+msgstr "%s، الصفحة الرئيسية"
+
+msgid "Open the %s menu"
+msgstr "فتح قائمة %s"
+
+msgid "Deals in this category"
+msgstr "عروض هذا القسم"
+
+msgid "New arrivals"
+msgstr "وصل حديثاً"
+
+msgid "Lowest price first"
+msgstr "الأقل سعراً أولاً"
+
+msgid "Brands"
+msgstr "الماركات"
+
+msgid "All %s"
+msgstr "كل %s"
+
+msgid "Latest"
+msgstr "الأحدث"
+
+msgid "Categories"
+msgstr "الأقسام"
+
+msgid "Deals"
+msgstr "العروض"
+
+msgid "Help"
+msgstr "المساعدة"
+
+msgid "Primary menu (categories)"
+msgstr "القائمة الرئيسية (الأقسام)"
+
+msgid "Footer: shop"
+msgstr "التذييل: تسوق"
+
+msgid "Footer: help"
+msgstr "التذييل: المساعدة"
+
+msgid "Footer: account"
+msgstr "التذييل: الحساب"
+
+msgid "Out of stock"
+msgstr "غير متوفر"
+
+msgid "Available on backorder"
+msgstr "متاح للطلب المسبق"
+
+msgid "Only %d left"
+msgid_plural "Only %d left"
+msgstr[0] "نفد المخزون"
+msgstr[1] "بقيت قطعة واحدة"
+msgstr[2] "بقيت قطعتان"
+msgstr[3] "بقيت %d قطع"
+msgstr[4] "بقيت %d قطعة"
+msgstr[5] "بقيت %d قطعة"
+
+msgid "In stock"
+msgstr "متوفر"
+
+msgid "Up to %d%% off"
+msgstr "خصم حتى %d%%"
+
+msgid "%d%% off"
+msgstr "خصم %d%%"
+
+msgid "Ends in %d day"
+msgid_plural "Ends in %d days"
+msgstr[0] "ينتهي اليوم"
+msgstr[1] "ينتهي خلال يوم"
+msgstr[2] "ينتهي خلال يومين"
+msgstr[3] "ينتهي خلال %d أيام"
+msgstr[4] "ينتهي خلال %d يوماً"
+msgstr[5] "ينتهي خلال %d يوم"
+
+msgid "Ends today"
+msgstr "ينتهي اليوم"
+
+msgid "%d review"
+msgid_plural "%d reviews"
+msgstr[0] "لا مراجعات"
+msgstr[1] "مراجعة واحدة"
+msgstr[2] "مراجعتان"
+msgstr[3] "%d مراجعات"
+msgstr[4] "%d مراجعة"
+msgstr[5] "%d مراجعة"
+
+msgid "Breadcrumb"
+msgstr "مسار التصفح"
+
+msgid "Cart"
+msgstr "السلة"
+
+msgid "Checkout"
+msgstr "الدفع"
+
+msgid "Confirmation"
+msgstr "تأكيد الطلب"
+
+msgid "Checkout progress"
+msgstr "خطوات إتمام الطلب"
+
+msgid "Previous page"
+msgstr "الصفحة السابقة"
+
+msgid "Next page"
+msgstr "الصفحة التالية"
+
+msgid "Default sorting"
+msgstr "الترتيب الافتراضي"
+
+msgid "Best sellers"
+msgstr "الأكثر مبيعاً"
+
+msgid "Top rated"
+msgstr "الأعلى تقييماً"
+
+msgid "Newest"
+msgstr "الأحدث"
+
+msgid "Price: low to high"
+msgstr "السعر: من الأقل للأعلى"
+
+msgid "Price: high to low"
+msgstr "السعر: من الأعلى للأقل"
+
+msgid "Search results for: %s"
+msgstr "نتائج البحث عن: %s"
+
+msgid "Nothing found"
+msgstr "لم نجد شيئاً"
+
+msgid "Try another word, or browse the categories."
+msgstr "جرّب كلمة أخرى أو تصفح الأقسام."
+
+msgid "Browse the store"
+msgstr "تصفح المتجر"
+
+msgid "Your cart"
+msgstr "سلتك"
+
+msgid "Close"
+msgstr "إغلاق"
+
+msgid "Quick navigation"
+msgstr "تنقل سريع"
+
+msgid "Shop"
+msgstr "تسوق"
+
+msgid "Chat"
+msgstr "دردشة"
+
+msgid "Account"
+msgstr "حسابي"
+
+msgid "My account"
+msgstr "حسابي"
+
+msgid "Payment: %s"
+msgstr "الدفع: %s"
+
+msgid "© %1$s %2$s. All rights reserved."
+msgstr "© %1$s %2$s. جميع الحقوق محفوظة."
+
+msgid "Open the menu"
+msgstr "فتح القائمة"
+
+msgid "Search for a phone, laptop, headphones…"
+msgstr "ابحث عن موبايل، لابتوب، سماعة…"
+
+msgid "Close search"
+msgstr "إغلاق البحث"
+
+msgid "Suggestions"
+msgstr "اقتراحات"
+
+msgid "Account and cart"
+msgstr "الحساب والسلة"
+
+msgid "Log in"
+msgstr "تسجيل الدخول"
+
+msgid "Wishlist"
+msgstr "المفضلة"
+
+msgid "Back to the store"
+msgstr "العودة إلى المتجر"
+
+msgid "Browse"
+msgstr "تصفح"
+
+msgid "Log in or register"
+msgstr "تسجيل الدخول أو إنشاء حساب"
+
+msgid "Track your order"
+msgstr "تتبع طلبك"
+
+msgid "Remove %s from cart"
+msgstr "إزالة %s من السلة"
+
+msgid "%s removed from cart"
+msgstr "تمت إزالة %s من السلة"
+
+msgid "Shipping is calculated at checkout after you choose your governorate."
+msgstr "تُحسب تكلفة الشحن عند إتمام الطلب بعد اختيار المحافظة."
+
+msgid "Your cart is empty."
+msgstr "سلتك فارغة."
+
+msgid "Start shopping"
+msgstr "ابدأ التسوق"
+
+msgid "%d photo"
+msgid_plural "%d photos"
+msgstr[0] "بلا صور"
+msgstr[1] "صورة واحدة"
+msgstr[2] "صورتان"
+msgstr[3] "%d صور"
+msgstr[4] "%d صورة"
+msgstr[5] "%d صورة"
+
+msgid "Quantity of %s"
+msgstr "كمية %s"
+
+msgid "Quantity"
+msgstr "الكمية"
+
+msgid "Decrease quantity"
+msgstr "تقليل الكمية"
+
+msgctxt "Product quantity input tooltip"
+msgid "Qty"
+msgstr "الكمية"
+
+msgid "Increase quantity"
+msgstr "زيادة الكمية"
+
+msgid "Illustrative photo"
+msgstr "صورة توضيحية"
+
+msgid "Nabta"
+msgstr "نَبْضة"
+
+msgid "Empty the cart"
+msgstr "حذف الكل"
+
+msgid "Remove all items from your cart?"
+msgstr "هل تريد حذف كل المنتجات من السلة؟"
+
+msgid "This cannot be undone, but you can add the products again from the store."
+msgstr "لا يمكن التراجع عن ذلك، لكن يمكنك إضافة المنتجات مرة أخرى من المتجر."
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "Yes, empty the cart"
+msgstr "نعم، احذف الكل"
+
+msgid "Your cart was emptied."
+msgstr "تم إفراغ السلة."
+
+msgid "Proceed to checkout"
+msgstr "إتمام الطلب"
+
+msgid "Continue shopping"
+msgstr "متابعة التسوق"
+
+msgid "Have a coupon?"
+msgstr "لديك كود خصم؟"
+
+msgid "Coupon code"
+msgstr "كود الخصم"
+
+msgid "Enter a coupon code first."
+msgstr "أدخل كود الخصم أولاً."
+
+msgid "Could not apply the coupon. Please try again."
+msgstr "تعذر تطبيق الكود. حاول مرة أخرى."
+
+msgid "Undo"
+msgstr "تراجع"
+
+msgid "Unit price"
+msgstr "سعر القطعة"
+
+msgid "Line total"
+msgstr "إجمالي البند"
+
+msgid "Update cart"
+msgstr "تحديث السلة"
+
+msgid "Your cart is empty"
+msgstr "سلتك فارغة"
+
+msgid "Browse the store and add what you like; it will show up here."
+msgstr "تصفح المتجر وأضف ما يعجبك، وستجده هنا."
+
+msgid "View deals"
+msgstr "عرض العروض"
+
+msgid "Order summary"
+msgstr "ملخص الطلب"
+
+msgid "Items"
+msgstr "عدد المنتجات"
+
+msgid "Subtotal"
+msgstr "المجموع الفرعي"
+
+msgid "Shipping to: %s"
+msgstr "الشحن إلى: %s"
+
+msgid "Change address"
+msgstr "تغيير العنوان"
+
+msgid "Shipping options will be updated during checkout."
+msgstr "سيتم تحديث طرق الشحن عند إتمام الطلب."
+
+msgid "Shipping costs are calculated at checkout."
+msgstr "تُحسب تكلفة الشحن عند إتمام الطلب."
+
+msgid "Enter your governorate to see shipping options."
+msgstr "اختر المحافظة لحساب الشحن."
+
+msgid "No shipping options were found for %s."
+msgstr "لا توجد طرق شحن متاحة إلى %s."
+
+msgid "Enter a different address"
+msgstr "أدخل عنواناً آخر"
+
+msgid "Mobile number"
+msgstr "رقم الموبايل"
+
+msgid "Enter your address to see the available shipping methods."
+msgstr "أدخل عنوانك لعرض طرق الشحن المتاحة."
+
+msgid "No shipping method is available for this address. Check the address or contact us."
+msgstr "لا توجد طريقة شحن متاحة لهذا العنوان. تأكد من العنوان أو تواصل معنا."
+
+msgid "Delivery time may vary by location and availability."
+msgstr "قد تختلف مدة التوصيل حسب الموقع والتوفر."
+
+msgid "Complete your order"
+msgstr "إتمام الطلب"
+
+msgid "Back to cart"
+msgstr "العودة إلى السلة"
+
+msgid "Order total"
+msgstr "إجمالي الطلب"
+
+msgid "Shipping method"
+msgstr "طريقة الشحن"
+
+msgid "Choose how you want to pay."
+msgstr "اختر طريقة الدفع المناسبة لك."
+
+msgid "Edit cart"
+msgstr "تعديل السلة"
+
+msgid "Have an account? Log in"
+msgstr "لديك حساب؟ سجّل الدخول"
+
+msgid "Log in to use your saved address and follow your orders from your account. New here? Just continue below."
+msgstr "سجّل الدخول لاستخدام عنوانك المحفوظ ومتابعة طلباتك من حسابك. عميل جديد؟ تابع بالأسفل."
+
+msgid "Delivery details"
+msgstr "بيانات التوصيل"
+
+msgid "Your details"
+msgstr "بياناتك"
+
+msgid "We use these details to contact you and deliver your order."
+msgstr "نستخدم هذه البيانات للتواصل معك وتوصيل طلبك."
+
+msgid "Create an account with these details?"
+msgstr "إنشاء حساب بهذه البيانات؟"
+
+msgid "Save your address and follow your orders from your account."
+msgstr "احفظ عنوانك وتابع طلباتك من حسابك."
+
+msgid "Deliver to a different address?"
+msgstr "التوصيل إلى عنوان آخر؟"
+
+msgid "Order notes"
+msgstr "ملاحظات الطلب"
+
+msgid "Choose a shipping method"
+msgstr "اختر طريقة الشحن"
+
+msgid "Your order could not be completed"
+msgstr "تعذر إتمام طلبك"
+
+msgid "View order"
+msgstr "عرض الطلب"
+
+msgid "Payment instructions"
+msgstr "تعليمات الدفع"
+
+msgid "%d product"
+msgid_plural "%d products"
+msgstr[0] "لا منتجات"
+msgstr[1] "منتج واحد"
+msgstr[2] "منتجان"
+msgstr[3] "%d منتجات"
+msgstr[4] "%d منتجاً"
+msgstr[5] "%d منتج"
+
+msgid "Show %d product"
+msgid_plural "Show %d products"
+msgstr[0] "لا منتجات لعرضها"
+msgstr[1] "عرض منتج واحد"
+msgstr[2] "عرض منتجين"
+msgstr[3] "عرض %d منتجات"
+msgstr[4] "عرض %d منتجاً"
+msgstr[5] "عرض %d منتج"
+
+msgid "%d active filter"
+msgid_plural "%d active filters"
+msgstr[0] "لا فلاتر مفعّلة"
+msgstr[1] "فلتر واحد مفعّل"
+msgstr[2] "فلتران مفعّلان"
+msgstr[3] "%d فلاتر مفعّلة"
+msgstr[4] "%d فلتراً مفعّلاً"
+msgstr[5] "%d فلتر مفعّل"
+
+msgid "Category: %s"
+msgstr "القسم: %s"
+
+msgid "%1$s to %2$s"
+msgstr "%1$s إلى %2$s"
+
+msgid "From %s"
+msgstr "من %s"
+
+msgid "Up to %s"
+msgstr "حتى %s"
+
+msgid "Price: %s"
+msgstr "السعر: %s"
+
+msgid "In stock only"
+msgstr "المتوفر فقط"
+
+msgid "On sale only"
+msgstr "العروض فقط"
+
+msgid "Sub-categories"
+msgstr "الأقسام الفرعية"
+
+msgid "Filters"
+msgstr "تصفية"
+
+msgid "Filter products"
+msgstr "تصفية المنتجات"
+
+msgid "Active filters"
+msgstr "الفلاتر المفعّلة"
+
+msgid "Remove filter: %s"
+msgstr "إزالة الفلتر: %s"
+
+msgid "Reset all"
+msgstr "إعادة تعيين الكل"
+
+msgid "Reset"
+msgstr "إعادة تعيين"
+
+msgid "Reset filters"
+msgstr "إعادة تعيين الفلاتر"
+
+msgid "Apply"
+msgstr "تطبيق"
+
+msgid "Apply filters"
+msgstr "تطبيق الفلاتر"
+
+msgid "Updating results…"
+msgstr "جارٍ تحديث النتائج…"
+
+msgid "Show more"
+msgstr "عرض المزيد"
+
+msgid "Show less"
+msgstr "عرض أقل"
+
+msgid "Price"
+msgstr "السعر"
+
+msgid "Minimum price"
+msgstr "أقل سعر"
+
+msgid "Maximum price"
+msgstr "أعلى سعر"
+
+msgid "Availability"
+msgstr "التوفر"
+
+msgid "Brand"
+msgstr "الماركة"
+
+msgid "No filters available"
+msgstr "لا توجد خيارات تصفية"
+
+msgid "Try removing some filters, or browse a category."
+msgstr "جرّب إزالة بعض الفلاتر أو تصفح قسماً آخر."
+
+msgid "We could not find anything for \"%s\"."
+msgstr "لم نجد أي نتائج لـ «%s»."
+
+msgid "Check the spelling or try a shorter word."
+msgstr "تأكد من الإملاء أو جرّب كلمة أقصر."
+
+msgid "Nothing here yet"
+msgstr "لا شيء هنا بعد"
+
+msgid "This category has no products yet."
+msgstr "لا توجد منتجات في هذا القسم بعد."
+
+msgid "Browse categories"
+msgstr "تصفح الأقسام"
+
+msgid "Your account at %s"
+msgstr "حسابك في %s"
+
+msgid "Create your account"
+msgstr "أنشئ حسابك"
+
+msgid "An e-mail address and a password are all you need."
+msgstr "يكفي بريد إلكتروني وكلمة مرور."
+
+msgid "Save your addresses"
+msgstr "احفظ عناوينك"
+
+msgid "Your billing and shipping addresses are filled in automatically at checkout."
+msgstr "تُملأ عناوين الفاتورة والشحن تلقائياً عند إتمام الطلب."
+
+msgid "Follow your orders"
+msgstr "تابع طلباتك"
+
+msgid "See the status of every order from your account."
+msgstr "تابع حالة كل طلب من حسابك."
+
+msgid "Account forms"
+msgstr "نماذج الحساب"
+
+msgid "Create an account"
+msgstr "إنشاء حساب"
+
+msgid "Welcome back"
+msgstr "أهلاً بعودتك"
+
+msgid "Log in to follow your orders and manage your addresses."
+msgstr "سجّل الدخول لمتابعة طلباتك وإدارة عناوينك."
+
+msgid "Email or username"
+msgstr "البريد الإلكتروني أو اسم المستخدم"
+
+msgid "Required"
+msgstr "مطلوب"
+
+msgid "Password"
+msgstr "كلمة المرور"
+
+msgid "Remember me"
+msgstr "تذكرني"
+
+msgid "Forgot your password?"
+msgstr "نسيت كلمة المرور؟"
+
+msgid "No account yet?"
+msgstr "ليس لديك حساب؟"
+
+msgid "One account for your orders, addresses and wishlist."
+msgstr "حساب واحد لطلباتك وعناوينك ومفضلتك."
+
+msgid "Username"
+msgstr "اسم المستخدم"
+
+msgid "Email address"
+msgstr "البريد الإلكتروني"
+
+msgid "A link to set a new password will be sent to your email address."
+msgstr "سيصلك رابط لتعيين كلمة المرور على بريدك الإلكتروني."
+
+msgid "Create account"
+msgstr "إنشاء الحساب"
+
+msgid "Already have an account?"
+msgstr "لديك حساب بالفعل؟"
+
+msgid "Reset your password"
+msgstr "استعادة كلمة المرور"
+
+msgid "Enter the e-mail address or username of your account and we will send you a link to choose a new password."
+msgstr "أدخل البريد الإلكتروني أو اسم المستخدم لحسابك وسنرسل لك رابطاً لاختيار كلمة مرور جديدة."
+
+msgid "Send reset link"
+msgstr "إرسال رابط الاستعادة"
+
+msgid "Back to login"
+msgstr "العودة لتسجيل الدخول"
+
+msgid "Choose a new password"
+msgstr "اختر كلمة مرور جديدة"
+
+msgid "Enter your new password twice, then save it to log in."
+msgstr "أدخل كلمة المرور الجديدة مرتين ثم احفظها لتسجيل الدخول."
+
+msgid "New password"
+msgstr "كلمة المرور الجديدة"
+
+msgid "Confirm new password"
+msgstr "تأكيد كلمة المرور الجديدة"
+
+msgid "Save password"
+msgstr "حفظ كلمة المرور"
+
+msgid "Check your inbox"
+msgstr "تحقق من بريدك الإلكتروني"
+
+msgid "Password reset email has been sent."
+msgstr "تم إرسال رسالة استعادة كلمة المرور."
+
+msgid "A password reset email has been sent to the email address on file for your account, but may take several minutes to show up in your inbox. Please wait at least 10 minutes before attempting another reset."
+msgstr "أُرسلت رسالة استعادة كلمة المرور إلى البريد الإلكتروني المسجل في حسابك، وقد تستغرق بضع دقائق للوصول. انتظر 10 دقائق على الأقل قبل المحاولة مرة أخرى."
+
+msgid "Account pages"
+msgstr "صفحات الحساب"
+
+msgid "Hello, %s"
+msgstr "أهلاً، %s"
+
+msgid "Not %s?"
+msgstr "لست %s؟"
+
+msgid "Log out"
+msgstr "تسجيل الخروج"
+
+msgid "Orders"
+msgstr "الطلبات"
+
+msgid "%d order"
+msgid_plural "%d orders"
+msgstr[0] "لا طلبات"
+msgstr[1] "طلب واحد"
+msgstr[2] "طلبان"
+msgstr[3] "%d طلبات"
+msgstr[4] "%d طلباً"
+msgstr[5] "%d طلب"
+
+msgid "No orders yet"
+msgstr "لا توجد طلبات بعد"
+
+msgid "Addresses"
+msgstr "العناوين"
+
+msgid "Billing address saved"
+msgstr "عنوان الفاتورة محفوظ"
+
+msgid "Add your address"
+msgstr "أضف عنوانك"
+
+msgid "Account details"
+msgstr "بيانات الحساب"
+
+msgid "Name, e-mail and password"
+msgstr "الاسم والبريد وكلمة المرور"
+
+msgid "Saved products"
+msgstr "المنتجات المحفوظة"
+
+msgid "End this session"
+msgstr "إنهاء هذه الجلسة"
+
+msgid "Latest order"
+msgstr "آخر طلب"
+
+msgid "View all orders"
+msgstr "كل الطلبات"
+
+msgid "Order #%s"
+msgstr "الطلب #%s"
+
+msgid "You have not placed any orders yet."
+msgstr "لم تقم بأي طلب بعد."
+
+msgid "View order number %s"
+msgstr "عرض الطلب رقم %s"
+
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "لا عناصر"
+msgstr[1] "عنصر واحد"
+msgstr[2] "عنصران"
+msgstr[3] "%d عناصر"
+msgstr[4] "%d عنصراً"
+msgstr[5] "%d عنصر"
+
+msgid "%1$s order number %2$s"
+msgstr "%1$s الطلب رقم %2$s"
+
+msgid "Previous"
+msgstr "السابق"
+
+msgid "Next"
+msgstr "التالي"
+
+msgid "You have not placed any orders yet. Everything you buy will show up here with its status."
+msgstr "لم تقم بأي طلب بعد. كل ما تشتريه سيظهر هنا مع حالته."
+
+msgid "Browse products"
+msgstr "تصفح المنتجات"
+
+msgid "Order #%1$s was placed on %2$s and is currently %3$s."
+msgstr "تم تقديم الطلب #%1$s في %2$s وحالته الآن %3$s."
+
+msgid "Back to orders"
+msgstr "العودة إلى الطلبات"
+
+msgid "Order number"
+msgstr "رقم الطلب"
+
+msgid "Date"
+msgstr "التاريخ"
+
+msgid "Status"
+msgstr "الحالة"
+
+msgid "Total"
+msgstr "الإجمالي"
+
+msgid "Payment method"
+msgstr "طريقة الدفع"
+
+msgid "Order updates"
+msgstr "تحديثات الطلب"
+
+msgid "Billing address"
+msgstr "عنوان الفاتورة"
+
+msgid "Shipping address"
+msgstr "عنوان الشحن"
+
+msgid "The following addresses are used by default at checkout."
+msgstr "تُستخدم العناوين التالية افتراضياً عند إتمام الطلب."
+
+msgid "No address saved yet."
+msgstr "لم يُحفظ عنوان بعد."
+
+msgid "Edit %s"
+msgstr "تعديل %s"
+
+msgid "Add %s"
+msgstr "إضافة %s"
+
+msgid "Back to addresses"
+msgstr "العودة إلى العناوين"
+
+msgid "Remove %s from your wishlist"
+msgstr "إزالة %s من المفضلة"
+
+msgid "Your wishlist is empty"
+msgstr "مفضلتك فارغة"
+
+msgid "This wishlist is empty."
+msgstr "هذه القائمة فارغة."
+
+msgid "Tap the heart on any product to save it here and come back to it later."
+msgstr "اضغط على القلب في أي منتج لحفظه هنا والعودة إليه لاحقاً."
+
+msgid "Browse deals"
+msgstr "تصفح العروض"
+
+msgid "Removed from your wishlist"
+msgstr "تمت الإزالة من المفضلة"
+
+msgid "Added to your wishlist"
+msgstr "تمت الإضافة إلى المفضلة"
+
+msgid "Something went wrong. Please try again."
+msgstr "حدث خطأ ما. حاول مرة أخرى."
+
+msgid "Contact details"
+msgstr "بيانات التواصل"
+
+msgid "Other ways to get help"
+msgstr "طرق أخرى للمساعدة"
+
+msgid "Chat with us"
+msgstr "تحدث معنا عبر الدردشة"
+
+msgid "FAQ"
+msgstr "الأسئلة الشائعة"
+
+msgid "Track another order"
+msgstr "تتبع طلباً آخر"
+
+msgid "On this page"
+msgstr "في هذه الصفحة"
+
+msgid "Table of contents"
+msgstr "محتويات الصفحة"
+
+msgid "This field is required."
+msgstr "هذا الحقل مطلوب."
+
+msgid "%s is a required field."
+msgstr "حقل %s مطلوب."
+
+msgid "Enter your name."
+msgstr "أدخل اسمك."
+
+msgid "Enter a valid e-mail address."
+msgstr "أدخل بريداً إلكترونياً صحيحاً."
+
+msgid "Enter an Egyptian mobile number (11 digits starting with 010, 011, 012 or 015)."
+msgstr "أدخل رقم موبايل مصري (11 رقماً يبدأ بـ 010 أو 011 أو 012 أو 015)."
+
+msgid "Write a message of at least 10 characters."
+msgstr "اكتب رسالة من 10 أحرف على الأقل."
+
+msgid "By %s"
+msgstr "بقلم %s"
+
+msgid "%d comment"
+msgid_plural "%d comments"
+msgstr[0] "لا تعليقات"
+msgstr[1] "تعليق واحد"
+msgstr[2] "تعليقان"
+msgstr[3] "%d تعليقات"
+msgstr[4] "%d تعليقاً"
+msgstr[5] "%d تعليق"
+
+msgid "Post pages"
+msgstr "صفحات المقال"
+
+msgid "Pages:"
+msgstr "الصفحات:"
+
+msgid "Tags:"
+msgstr "الوسوم:"
+
+msgid "Post navigation"
+msgstr "التنقل بين المقالات"
+
+msgid "Previous post"
+msgstr "المقال السابق"
+
+msgid "Next post"
+msgstr "المقال التالي"
+
+msgid "Posts navigation"
+msgstr "التنقل بين صفحات المقالات"
+
+msgid "No posts yet"
+msgstr "لا مقالات بعد"
+
+msgid "Nothing has been published here yet. Browse the store in the meantime."
+msgstr "لم يُنشر شيء هنا بعد. تصفح المتجر في هذه الأثناء."
+
+msgid "Comments"
+msgstr "التعليقات"
+
+msgid "Older comments"
+msgstr "تعليقات أقدم"
+
+msgid "Newer comments"
+msgstr "تعليقات أحدث"
+
+msgid "Comments navigation"
+msgstr "التنقل بين التعليقات"
+
+msgid "Comments are closed."
+msgstr "التعليقات مغلقة."
+
+msgid "Leave a comment"
+msgstr "اترك تعليقاً"
+
+msgid "Reply to %s"
+msgstr "الرد على %s"
+
+msgid "Cancel reply"
+msgstr "إلغاء الرد"
+
+msgid "Post comment"
+msgstr "نشر التعليق"
+
+msgid "Your e-mail address will not be published."
+msgstr "لن يُنشر بريدك الإلكتروني."
+
+msgid "Comment"
+msgstr "التعليق"
+
+msgid "Name"
+msgstr "الاسم"
+
+msgid "E-mail"
+msgstr "البريد الإلكتروني"
+
+msgid "Save my name and e-mail in this browser for the next time I comment."
+msgstr "احفظ اسمي وبريدي الإلكتروني في هذا المتصفح للمرة القادمة."
+
+msgid "Share"
+msgstr "مشاركة"
+
+msgid "Buy now"
+msgstr "اشترِ الآن"
+
+msgid "Delivery in %s"
+msgstr "التوصيل في %s"
+
+msgid "Shipping"
+msgstr "الشحن"
+
+msgid "Shipping is calculated at checkout."
+msgstr "تُحسب تكلفة الشحن عند إتمام الطلب."
+
+msgid "Free"
+msgstr "مجاناً"
+
+msgid "For orders over %s"
+msgstr "للطلبات فوق %s"
+
+msgid "Calculated at checkout"
+msgstr "تُحسب عند إتمام الطلب"
+
+msgid "Payment"
+msgstr "الدفع"
+
+msgid "Returns and exchanges"
+msgstr "الاسترجاع والاستبدال"
+
+msgid "Read the returns policy before you buy."
+msgstr "اقرأ سياسة الاسترجاع قبل الشراء."
+
+msgid "Returns policy"
+msgstr "سياسة الاسترجاع"
+
+msgid "Delivery and payment"
+msgstr "التوصيل والدفع"
+
+msgid "Category"
+msgstr "القسم"
+
+msgid "SKU"
+msgstr "رمز المنتج"
+
+msgid "You may also like"
+msgstr "قد يعجبك أيضاً"
+
+msgid "Currently unavailable"
+msgstr "غير متوفر حالياً"
+
+msgid "Add it to your wishlist to find it easily when it is back."
+msgstr "أضفه إلى المفضلة لتجده بسهولة عند توفره."
+
+msgid "Ask us about availability"
+msgstr "اسألنا عن التوفر"
+
+msgid "Choose the options first"
+msgstr "اختر الخيارات أولاً"
+
+msgid "Image %1$d of %2$d"
+msgstr "صورة %1$d من %2$d"
+
+msgid "Average rating"
+msgstr "متوسط التقييم"
+
+msgid "out of 5"
+msgstr "من 5"
+
+msgid "Rating breakdown"
+msgstr "توزيع التقييمات"
+
+msgid "%d star"
+msgid_plural "%d stars"
+msgstr[0] "لا نجوم"
+msgstr[1] "نجمة واحدة"
+msgstr[2] "نجمتان"
+msgstr[3] "%d نجوم"
+msgstr[4] "%d نجمة"
+msgstr[5] "%d نجمة"
+
+msgid "View all"
+msgstr "عرض الكل"
+
+msgid "demo number"
+msgstr "رقم تجريبي"
+
+msgid "View all in %s"
+msgstr "عرض الكل في %s"
+

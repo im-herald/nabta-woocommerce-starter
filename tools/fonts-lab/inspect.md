@@ -1,0 +1,1538 @@
+## alexandria/Alexandria[wght].ttf
+
+- file: "alexandria/Alexandria[wght].ttf"
+- bytes: 332488
+- version: "Version 5.100"
+- glyphs: 1935
+- upem: 1000
+- variable: true
+- axes: [{"tag": "wght", "min": 100.0, "def": 400.0, "max": 900.0}]
+- instances: ["Thin", "ExtraLight", "Light", "Regular", "Medium", "SemiBold", "Bold", "ExtraBold", "Black"]
+- ratio_xHeight: 0.531
+- ratio_capHeight: 0.7
+- ratio_digitHeight: 0.705
+- digits_lining_default: true
+- ratio_arabic_tooth_beh: 0.482
+- ratio_alef_height: 0.82
+- ratio_jeem_descender: -0.368
+- cov_basicLatin_0020_007E: "95/95"
+- cov_latin1_00A0_00FF: "96/96"
+- cov_latinExtA_0100_017F: "127/128"
+- cov_arabic_0600_06FF: "101/256"
+- cov_arabicSupp_0750_077F: "0/48"
+- westernDigits: "YYYYYYYYYY"
+- arabicIndicDigits_0660: "YYYYYYYYYY"
+- extArabicIndicDigits_06F0: "YYYYYYYYYY"
+- arabicSeparators_066B_066C: "YY"
+- symbols_TM_R_deg_x_endash_emdash_quotes_ellipsis_bullet: "YYYYYYYYYYYY"
+- westernDigits_tabularByDefault: false
+- westernDigitWidths: [707, 375, 585, 589, 597, 618, 634, 571, 633, 632]
+- arabicIndicDigits_tabularByDefault: false
+- tnum_scripts: ["DFLT", "arab", "latn"]
+- lnum_scripts: ["DFLT", "arab", "latn"]
+- onum_scripts: ["DFLT", "arab", "latn"]
+- pnum_scripts: ["DFLT", "arab", "latn"]
+- locl_scripts: ["arab", "latn"]
+- scripts: ["DFLT", "arab", "latn"]
+- GSUB: ["aalt", "c2sc", "case", "ccmp", "dlig", "dnom", "fina", "frac", "init", "liga", "lnum", "locl", "medi", "numr", "onum", "ordn", "pnum", "rlig", "rvrn", "salt", "sinf", "smcp", "ss01", "subs", "sups", "tnum"]
+- GPOS: ["abvm", "blwm", "kern", "mark", "mkmk"]
+- typoAsc: 968
+- typoDesc: -251
+- typoLineGap: 0
+- hheaAsc: 968
+- hheaDesc: -251
+- useTypoMetrics: true
+- copyright: "Copyright 2022 The Alexandria Project Authors (https://github.com/Gue3bara/Alexandria)"
+- license_url: "http://scripts.sil.org/OFL"
+- manufacturer_nameID8: "Kief Type Foundry"
+- designer_nameID9: "Mohamed Gaber"
+
+## almarai/Almarai-Bold.ttf
+
+- file: "almarai/Almarai-Bold.ttf"
+- bytes: 156672
+- version: "Version 1.10"
+- glyphs: 579
+- upem: 1000
+- variable: false
+- ratio_xHeight: 0.53
+- ratio_capHeight: 0.716
+- ratio_digitHeight: 0.732
+- digits_lining_default: true
+- ratio_arabic_tooth_beh: 0.46
+- ratio_alef_height: 0.716
+- ratio_jeem_descender: -0.378
+- cov_basicLatin_0020_007E: "95/95"
+- cov_latin1_00A0_00FF: "96/96"
+- cov_latinExtA_0100_017F: "0/128"
+- cov_arabic_0600_06FF: "104/256"
+- cov_arabicSupp_0750_077F: "0/48"
+- westernDigits: "YYYYYYYYYY"
+- arabicIndicDigits_0660: "YYYYYYYYYY"
+- extArabicIndicDigits_06F0: "YYYYYYYYYY"
+- arabicSeparators_066B_066C: "YY"
+- symbols_TM_R_deg_x_endash_emdash_quotes_ellipsis_bullet: "YYYYYYYYYYYY"
+- westernDigits_tabularByDefault: false
+- westernDigitWidths: [553, 397, 493, 499, 536, 449, 537, 514, 547, 525]
+- arabicIndicDigits_tabularByDefault: false
+- tnum_scripts: []
+- lnum_scripts: []
+- onum_scripts: []
+- pnum_scripts: []
+- locl_scripts: []
+- scripts: ["DFLT", "arab", "latn"]
+- GSUB: ["ccmp", "fina", "frac", "init", "liga", "medi", "rlig", "ss01"]
+- GPOS: ["kern", "mark", "mkmk"]
+- typoAsc: 905
+- typoDesc: -211
+- typoLineGap: 0
+- hheaAsc: 905
+- hheaDesc: -211
+- useTypoMetrics: false
+- copyright: "Copyright (c) 2019 by Almarai. All rights reserved."
+- license_url: "http://scripts.sil.org/OFL"
+- manufacturer_nameID8: "Created by Boutros International 2019"
+- designer_nameID9: "Boutros International 2019"
+
+## almarai/Almarai-ExtraBold.ttf
+
+- file: "almarai/Almarai-ExtraBold.ttf"
+- bytes: 168292
+- version: "Version 1.10"
+- glyphs: 579
+- upem: 1000
+- variable: false
+- ratio_xHeight: 0.519
+- ratio_capHeight: 0.716
+- ratio_digitHeight: 0.729
+- digits_lining_default: true
+- ratio_arabic_tooth_beh: 0.46
+- ratio_alef_height: 0.716
+- ratio_jeem_descender: -0.378
+- cov_basicLatin_0020_007E: "95/95"
+- cov_latin1_00A0_00FF: "96/96"
+- cov_latinExtA_0100_017F: "0/128"
+- cov_arabic_0600_06FF: "104/256"
+- cov_arabicSupp_0750_077F: "0/48"
+- westernDigits: "YYYYYYYYYY"
+- arabicIndicDigits_0660: "YYYYYYYYYY"
+- extArabicIndicDigits_06F0: "YYYYYYYYYY"
+- arabicSeparators_066B_066C: "YY"
+- symbols_TM_R_deg_x_endash_emdash_quotes_ellipsis_bullet: "YYYYYYYYYYYY"
+- westernDigits_tabularByDefault: false
+- westernDigitWidths: [574, 434, 503, 520, 541, 517, 557, 531, 561, 537]
+- arabicIndicDigits_tabularByDefault: false
+- tnum_scripts: []
+- lnum_scripts: []
+- onum_scripts: []
+- pnum_scripts: []
+- locl_scripts: []
+- scripts: ["DFLT", "arab", "latn"]
+- GSUB: ["ccmp", "fina", "frac", "init", "liga", "medi", "rlig", "ss01"]
+- GPOS: ["kern", "mark", "mkmk"]
+- typoAsc: 905
+- typoDesc: -211
+- typoLineGap: 0
+- hheaAsc: 905
+- hheaDesc: -211
+- useTypoMetrics: true
+- copyright: "Copyright (c) 2019 by Almarai. All rights reserved."
+- license_url: "http://scripts.sil.org/OFL"
+- manufacturer_nameID8: "Created by Boutros International 2019"
+- designer_nameID9: "Boutros International 2019"
+
+## almarai/Almarai-Light.ttf
+
+- file: "almarai/Almarai-Light.ttf"
+- bytes: 149480
+- version: "Version 1.10"
+- glyphs: 579
+- upem: 1000
+- variable: false
+- ratio_xHeight: 0.519
+- ratio_capHeight: 0.716
+- ratio_digitHeight: 0.728
+- digits_lining_default: true
+- ratio_arabic_tooth_beh: 0.46
+- ratio_alef_height: 0.716
+- ratio_jeem_descender: -0.378
+- cov_basicLatin_0020_007E: "95/95"
+- cov_latin1_00A0_00FF: "96/96"
+- cov_latinExtA_0100_017F: "0/128"
+- cov_arabic_0600_06FF: "104/256"
+- cov_arabicSupp_0750_077F: "0/48"
+- westernDigits: "YYYYYYYYYY"
+- arabicIndicDigits_0660: "YYYYYYYYYY"
+- extArabicIndicDigits_06F0: "YYYYYYYYYY"
+- arabicSeparators_066B_066C: "YY"
+- symbols_TM_R_deg_x_endash_emdash_quotes_ellipsis_bullet: "YYYYYYYYYYYY"
+- westernDigits_tabularByDefault: false
+- westernDigitWidths: [510, 324, 472, 452, 526, 452, 498, 481, 519, 498]
+- arabicIndicDigits_tabularByDefault: false
+- tnum_scripts: []
+- lnum_scripts: []
+- onum_scripts: []
+- pnum_scripts: []
+- locl_scripts: []
+- scripts: ["DFLT", "arab", "latn"]
+- GSUB: ["ccmp", "fina", "frac", "init", "liga", "medi", "rlig", "ss01"]
+- GPOS: ["kern", "mark", "mkmk"]
+- typoAsc: 905
+- typoDesc: -211
+- typoLineGap: 0
+- hheaAsc: 905
+- hheaDesc: -211
+- useTypoMetrics: true
+- copyright: "Copyright (c) 2019 by Almarai. All rights reserved."
+- license_url: "http://scripts.sil.org/OFL"
+- manufacturer_nameID8: "Created by Boutros International 2019"
+- designer_nameID9: "Boutros International 2019"
+
+## almarai/Almarai-Regular.ttf
+
+- file: "almarai/Almarai-Regular.ttf"
+- bytes: 152824
+- version: "Version 1.10"
+- glyphs: 579
+- upem: 1000
+- variable: false
+- ratio_xHeight: 0.514
+- ratio_capHeight: 0.716
+- ratio_digitHeight: 0.729
+- digits_lining_default: true
+- ratio_arabic_tooth_beh: 0.46
+- ratio_alef_height: 0.716
+- ratio_jeem_descender: -0.378
+- cov_basicLatin_0020_007E: "95/95"
+- cov_latin1_00A0_00FF: "96/96"
+- cov_latinExtA_0100_017F: "0/128"
+- cov_arabic_0600_06FF: "104/256"
+- cov_arabicSupp_0750_077F: "0/48"
+- westernDigits: "YYYYYYYYYY"
+- arabicIndicDigits_0660: "YYYYYYYYYY"
+- extArabicIndicDigits_06F0: "YYYYYYYYYY"
+- arabicSeparators_066B_066C: "YY"
+- symbols_TM_R_deg_x_endash_emdash_quotes_ellipsis_bullet: "YYYYYYYYYYYY"
+- westernDigits_tabularByDefault: false
+- westernDigitWidths: [528, 355, 482, 475, 530, 474, 513, 495, 531, 512]
+- arabicIndicDigits_tabularByDefault: false
+- tnum_scripts: []
+- lnum_scripts: []
+- onum_scripts: []
+- pnum_scripts: []
+- locl_scripts: []
+- scripts: ["DFLT", "arab", "latn"]
+- GSUB: ["ccmp", "fina", "frac", "init", "liga", "medi", "rlig", "ss01"]
+- GPOS: ["kern", "mark", "mkmk"]
+- typoAsc: 905
+- typoDesc: -211
+- typoLineGap: 0
+- hheaAsc: 905
+- hheaDesc: -211
+- useTypoMetrics: true
+- copyright: "Copyright (c) 2019 by Almarai. All rights reserved."
+- license_url: "http://scripts.sil.org/OFL"
+- manufacturer_nameID8: "Created by Boutros International 2019"
+- designer_nameID9: "Boutros International 2019"
+
+## amiri/Amiri-Bold.ttf
+
+- file: "amiri/Amiri-Bold.ttf"
+- bytes: 413480
+- version: "Version 1.002"
+- glyphs: 6551
+- upem: 1000
+- variable: false
+- ratio_xHeight: 0.433
+- ratio_capHeight: 0.646
+- ratio_digitHeight: 0.61
+- digits_lining_default: false
+- ratio_arabic_tooth_beh: 0.386
+- ratio_alef_height: 0.709
+- ratio_jeem_descender: -0.531
+- cov_basicLatin_0020_007E: "95/95"
+- cov_latin1_00A0_00FF: "96/96"
+- cov_latinExtA_0100_017F: "128/128"
+- cov_arabic_0600_06FF: "255/256"
+- cov_arabicSupp_0750_077F: "48/48"
+- westernDigits: "YYYYYYYYYY"
+- arabicIndicDigits_0660: "YYYYYYYYYY"
+- extArabicIndicDigits_06F0: "YYYYYYYYYY"
+- arabicSeparators_066B_066C: "YY"
+- symbols_TM_R_deg_x_endash_emdash_quotes_ellipsis_bullet: "-YYYYYYYYYYY"
+- westernDigits_tabularByDefault: true
+- westernDigitWidths: [532, 532, 532, 532, 532, 532, 532, 532, 532, 532]
+- arabicIndicDigits_tabularByDefault: true
+- tnum_scripts: []
+- lnum_scripts: []
+- onum_scripts: []
+- pnum_scripts: ["DFLT", "arab", "latn"]
+- locl_scripts: ["arab", "latn"]
+- scripts: ["DFLT", "arab", "latn"]
+- GSUB: ["ccmp", "dnom", "fina", "init", "liga", "locl", "mark", "medi", "numr", "pnum", "rlig", "rtlm", "ss01", "ss02", "ss03", "ss04", "ss05", "ss06", "ss07", "ss08"]
+- GPOS: ["curs", "kern", "mark", "mkmk", "ss05"]
+- typoAsc: 1124
+- typoDesc: -634
+- typoLineGap: 0
+- hheaAsc: 1124
+- hheaDesc: -634
+- useTypoMetrics: true
+- copyright: "Copyright 2010-2022 The Amiri Project Authors (https://github.com/aliftype/amiri)."
+- license_url: "https://openfontlicense.org"
+- manufacturer_nameID8: "Alif Type"
+- designer_nameID9: "Khaled Hosny"
+
+## amiri/Amiri-Regular.ttf
+
+- file: "amiri/Amiri-Regular.ttf"
+- bytes: 431116
+- version: "Version 1.002"
+- glyphs: 6710
+- upem: 1000
+- variable: false
+- ratio_xHeight: 0.42
+- ratio_capHeight: 0.646
+- ratio_digitHeight: 0.626
+- digits_lining_default: true
+- ratio_arabic_tooth_beh: 0.379
+- ratio_alef_height: 0.695
+- ratio_jeem_descender: -0.514
+- cov_basicLatin_0020_007E: "95/95"
+- cov_latin1_00A0_00FF: "96/96"
+- cov_latinExtA_0100_017F: "128/128"
+- cov_arabic_0600_06FF: "255/256"
+- cov_arabicSupp_0750_077F: "48/48"
+- westernDigits: "YYYYYYYYYY"
+- arabicIndicDigits_0660: "YYYYYYYYYY"
+- extArabicIndicDigits_06F0: "YYYYYYYYYY"
+- arabicSeparators_066B_066C: "YY"
+- symbols_TM_R_deg_x_endash_emdash_quotes_ellipsis_bullet: "-YYYYYYYYYYY"
+- westernDigits_tabularByDefault: true
+- westernDigitWidths: [532, 532, 532, 532, 532, 532, 532, 532, 532, 532]
+- arabicIndicDigits_tabularByDefault: true
+- tnum_scripts: []
+- lnum_scripts: []
+- onum_scripts: []
+- pnum_scripts: ["DFLT", "arab", "latn"]
+- locl_scripts: ["arab", "latn"]
+- scripts: ["DFLT", "arab", "latn"]
+- GSUB: ["ccmp", "dnom", "fina", "init", "liga", "locl", "mark", "medi", "numr", "pnum", "rlig", "rtlm", "ss01", "ss02", "ss03", "ss04", "ss05", "ss06", "ss07", "ss08"]
+- GPOS: ["curs", "kern", "mark", "mkmk", "ss05"]
+- typoAsc: 1124
+- typoDesc: -634
+- typoLineGap: 0
+- hheaAsc: 1124
+- hheaDesc: -634
+- useTypoMetrics: true
+- copyright: "Copyright 2010-2022 The Amiri Project Authors (https://github.com/aliftype/amiri)."
+- license_url: "https://openfontlicense.org"
+- manufacturer_nameID8: "Alif Type"
+- designer_nameID9: "Khaled Hosny"
+
+## baloobhaijaan2/BalooBhaijaan2[wght].ttf
+
+- file: "baloobhaijaan2/BalooBhaijaan2[wght].ttf"
+- bytes: 285508
+- version: "Version 1.701"
+- glyphs: 1278
+- upem: 1000
+- variable: true
+- axes: [{"tag": "wght", "min": 400.0, "def": 400.0, "max": 800.0}]
+- instances: ["Regular", "Medium", "SemiBold", "Bold", "ExtraBold"]
+- ratio_xHeight: 0.469
+- ratio_capHeight: 0.613
+- ratio_digitHeight: 0.62
+- digits_lining_default: true
+- ratio_arabic_tooth_beh: 0.385
+- ratio_alef_height: 0.672
+- ratio_jeem_descender: -0.324
+- cov_basicLatin_0020_007E: "95/95"
+- cov_latin1_00A0_00FF: "96/96"
+- cov_latinExtA_0100_017F: "127/128"
+- cov_arabic_0600_06FF: "103/256"
+- cov_arabicSupp_0750_077F: "0/48"
+- westernDigits: "YYYYYYYYYY"
+- arabicIndicDigits_0660: "YYYYYYYYYY"
+- extArabicIndicDigits_06F0: "YYYYYYYYYY"
+- arabicSeparators_066B_066C: "YY"
+- symbols_TM_R_deg_x_endash_emdash_quotes_ellipsis_bullet: "YYYYYYYYYYYY"
+- westernDigits_tabularByDefault: false
+- westernDigitWidths: [583, 357, 508, 506, 548, 538, 550, 458, 569, 552]
+- arabicIndicDigits_tabularByDefault: false
+- tnum_scripts: ["DFLT", "arab", "latn"]
+- lnum_scripts: []
+- onum_scripts: []
+- pnum_scripts: []
+- locl_scripts: ["arab", "latn"]
+- scripts: ["DFLT", "arab", "latn"]
+- GSUB: ["aalt", "ccmp", "dnom", "fina", "frac", "init", "liga", "locl", "medi", "numr", "ordn", "rlig", "sinf", "ss01", "subs", "sups", "tnum"]
+- GPOS: ["kern", "mark", "mkmk"]
+- typoAsc: 1080
+- typoDesc: -632
+- typoLineGap: 0
+- hheaAsc: 1080
+- hheaDesc: -632
+- useTypoMetrics: true
+- copyright: "Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)"
+- license_url: "http://scripts.sil.org/OFL"
+- manufacturer_nameID8: "Ek Type"
+- designer_nameID9: "Sanskriti Dholi, Noopur Datye and Ek Type"
+
+## beiruti/Beiruti[wght].ttf
+
+- file: "beiruti/Beiruti[wght].ttf"
+- bytes: 678740
+- version: "Version 1.41"
+- glyphs: 1459
+- upem: 1000
+- variable: true
+- axes: [{"tag": "wght", "min": 200.0, "def": 400.0, "max": 900.0}]
+- instances: ["ExtraLight", "Light", "Regular", "Medium", "SemiBold", "Bold", "ExtraBold", "Black"]
+- ratio_xHeight: 0.39
+- ratio_capHeight: 0.605
+- ratio_digitHeight: 0.606
+- digits_lining_default: true
+- ratio_arabic_tooth_beh: 0.388
+- ratio_alef_height: 0.631
+- ratio_jeem_descender: -0.289
+- cov_basicLatin_0020_007E: "95/95"
+- cov_latin1_00A0_00FF: "95/96"
+- cov_latinExtA_0100_017F: "128/128"
+- cov_arabic_0600_06FF: "149/256"
+- cov_arabicSupp_0750_077F: "0/48"
+- westernDigits: "YYYYYYYYYY"
+- arabicIndicDigits_0660: "YYYYYYYYYY"
+- extArabicIndicDigits_06F0: "YYYYYYYYYY"
+- arabicSeparators_066B_066C: "YY"
+- symbols_TM_R_deg_x_endash_emdash_quotes_ellipsis_bullet: "YYYYYYYYYYYY"
+- westernDigits_tabularByDefault: true
+- westernDigitWidths: [480, 480, 480, 480, 480, 480, 480, 480, 480, 480]
+- arabicIndicDigits_tabularByDefault: false
+- tnum_scripts: ["DFLT", "arab", "latn"]
+- lnum_scripts: ["DFLT", "arab", "latn"]
+- onum_scripts: ["DFLT", "arab", "latn"]
+- pnum_scripts: ["DFLT", "arab", "latn"]
+- locl_scripts: ["arab", "latn"]
+- scripts: ["DFLT", "arab", "latn"]
+- GSUB: ["aalt", "ccmp", "dnom", "fina", "frac", "init", "liga", "lnum", "locl", "medi", "numr", "onum", "ordn", "pnum", "rlig", "sinf", "sups", "tnum"]
+- GPOS: ["kern", "mark", "mkmk"]
+- typoAsc: 900
+- typoDesc: -300
+- typoLineGap: 0
+- hheaAsc: 900
+- hheaDesc: -300
+- useTypoMetrics: true
+- copyright: "Copyright 2024 The Beiruti Project Authors (https://github.com/googlefonts/beiruti)"
+- license_url: "https://openfontlicense.org"
+- manufacturer_nameID8: "Boutros"
+- designer_nameID9: "Arlette Boutros"
+
+## cairo/Cairo[slnt,wght].ttf
+
+- file: "cairo/Cairo[slnt,wght].ttf"
+- bytes: 599548
+- version: "Version 3.130;gftools[0.9.24]"
+- glyphs: 1956
+- upem: 1000
+- variable: true
+- axes: [{"tag": "wght", "min": 200.0, "def": 400.0, "max": 1000.0}, {"tag": "slnt", "min": -11.0, "def": 0.0, "max": 11.0}]
+- instances: ["ExtraLight", "Light", "Regular", "Medium", "SemiBold", "Bold", "ExtraBold", "Black"]
+- ratio_xHeight: 0.5
+- ratio_capHeight: 0.691
+- ratio_digitHeight: 0.671
+- digits_lining_default: true
+- ratio_arabic_tooth_beh: 0.5
+- ratio_alef_height: 0.717
+- ratio_jeem_descender: -0.318
+- cov_basicLatin_0020_007E: "95/95"
+- cov_latin1_00A0_00FF: "96/96"
+- cov_latinExtA_0100_017F: "121/128"
+- cov_arabic_0600_06FF: "102/256"
+- cov_arabicSupp_0750_077F: "0/48"
+- westernDigits: "YYYYYYYYYY"
+- arabicIndicDigits_0660: "YYYYYYYYYY"
+- extArabicIndicDigits_06F0: "YYYYYYYYYY"
+- arabicSeparators_066B_066C: "YY"
+- symbols_TM_R_deg_x_endash_emdash_quotes_ellipsis_bullet: "YYYYYYYYYYYY"
+- westernDigits_tabularByDefault: true
+- westernDigitWidths: [560, 560, 560, 560, 560, 560, 560, 560, 560, 560]
+- arabicIndicDigits_tabularByDefault: false
+- tnum_scripts: []
+- lnum_scripts: []
+- onum_scripts: []
+- pnum_scripts: []
+- locl_scripts: ["arab", "latn"]
+- scripts: ["DFLT", "arab", "latn"]
+- GSUB: ["aalt", "ccmp", "dlig", "dnom", "fina", "frac", "init", "locl", "medi", "numr", "ordn", "rlig", "rvrn", "sinf", "subs", "sups"]
+- GPOS: ["kern", "mark", "mkmk"]
+- typoAsc: 1303
+- typoDesc: -571
+- typoLineGap: 0
+- hheaAsc: 1303
+- hheaDesc: -571
+- useTypoMetrics: true
+- copyright: "Copyright 2009 The Cairo Project Authors (https://github.com/Gue3bara/Cairo)"
+- license_url: "http://scripts.sil.org/OFL"
+- manufacturer_nameID8: "Kief Type Foundry, Accademia di Belle Arti di Urbino"
+- designer_nameID9: "Mohamed Gaber, Accademia di Belle Arti di Urbino"
+
+## changa/Changa[wght].ttf
+
+- file: "changa/Changa[wght].ttf"
+- bytes: 132140
+- version: "Version 3.003"
+- glyphs: 797
+- upem: 1000
+- variable: true
+- axes: [{"tag": "wght", "min": 200.0, "def": 400.0, "max": 800.0}]
+- instances: ["ExtraLight", "Light", "Regular", "Medium", "SemiBold", "Bold", "ExtraBold"]
+- ratio_xHeight: 0.5
+- ratio_capHeight: 0.625
+- ratio_digitHeight: 0.64
+- digits_lining_default: true
+- ratio_arabic_tooth_beh: 0.47
+- ratio_alef_height: 0.63
+- ratio_jeem_descender: -0.277
+- cov_basicLatin_0020_007E: "95/95"
+- cov_latin1_00A0_00FF: "95/96"
+- cov_latinExtA_0100_017F: "126/128"
+- cov_arabic_0600_06FF: "101/256"
+- cov_arabicSupp_0750_077F: "0/48"
+- westernDigits: "YYYYYYYYYY"
+- arabicIndicDigits_0660: "YYYYYYYYYY"
+- extArabicIndicDigits_06F0: "YYYYYYYYYY"
+- arabicSeparators_066B_066C: "YY"
+- symbols_TM_R_deg_x_endash_emdash_quotes_ellipsis_bullet: "YYYYYYYYYYYY"
+- westernDigits_tabularByDefault: false
+- westernDigitWidths: [623, 435, 550, 501, 574, 530, 564, 467, 580, 564]
+- arabicIndicDigits_tabularByDefault: false
+- tnum_scripts: []
+- lnum_scripts: []
+- onum_scripts: []
+- pnum_scripts: []
+- locl_scripts: ["arab", "cyrl", "latn"]
+- scripts: ["DFLT", "arab", "cyrl", "latn"]
+- GSUB: ["aalt", "ccmp", "dlig", "dnom", "fina", "frac", "init", "liga", "locl", "medi", "numr", "ordn", "rlig", "rvrn", "sinf", "subs", "sups"]
+- GPOS: ["kern", "mark", "mkmk"]
+- typoAsc: 1227
+- typoDesc: -613
+- typoLineGap: 0
+- hheaAsc: 1227
+- hheaDesc: -613
+- useTypoMetrics: true
+- copyright: "Copyright 2018 The Changa Project Authors (https://github.com/eliheuer/changa-vf)"
+- license_url: "http://scripts.sil.org/OFL"
+- manufacturer_nameID8: "Eduardo Rodriguez Tunni"
+- designer_nameID9: "Eduardo Rodriguez Tunni"
+
+## elmessiri/ElMessiri[wght].ttf
+
+- file: "elmessiri/ElMessiri[wght].ttf"
+- bytes: 138664
+- version: "Version 2.020"
+- glyphs: 648
+- upem: 1000
+- variable: true
+- axes: [{"tag": "wght", "min": 400.0, "def": 400.0, "max": 700.0}]
+- instances: ["Regular", "Medium", "SemiBold", "Bold"]
+- ratio_xHeight: 0.47
+- ratio_capHeight: 0.66
+- ratio_digitHeight: 0.68
+- digits_lining_default: true
+- ratio_arabic_tooth_beh: 0.48
+- ratio_alef_height: 0.66
+- ratio_jeem_descender: -0.269
+- cov_basicLatin_0020_007E: "95/95"
+- cov_latin1_00A0_00FF: "96/96"
+- cov_latinExtA_0100_017F: "13/128"
+- cov_arabic_0600_06FF: "101/256"
+- cov_arabicSupp_0750_077F: "0/48"
+- westernDigits: "YYYYYYYYYY"
+- arabicIndicDigits_0660: "YYYYYYYYYY"
+- extArabicIndicDigits_06F0: "YYYYYYYYYY"
+- arabicSeparators_066B_066C: "YY"
+- symbols_TM_R_deg_x_endash_emdash_quotes_ellipsis_bullet: "YYYYYYYYYYYY"
+- westernDigits_tabularByDefault: false
+- westernDigitWidths: [584, 305, 530, 530, 546, 530, 537, 474, 554, 536]
+- arabicIndicDigits_tabularByDefault: false
+- tnum_scripts: []
+- lnum_scripts: []
+- onum_scripts: []
+- pnum_scripts: []
+- locl_scripts: ["arab"]
+- scripts: ["DFLT", "arab"]
+- GSUB: ["aalt", "ccmp", "dlig", "fina", "frac", "init", "locl", "medi", "ordn", "rlig", "sups"]
+- GPOS: ["kern", "mark", "mkmk"]
+- typoAsc: 1019
+- typoDesc: -544
+- typoLineGap: 0
+- hheaAsc: 1019
+- hheaDesc: -544
+- useTypoMetrics: true
+- copyright: "Copyright 2015 The El Messiri Project Authors (https://github.com/Gue3bara/El-Messiri)"
+- license_url: "http://scripts.sil.org/OFL"
+- manufacturer_nameID8: "Kief Type Foundry"
+- designer_nameID9: "Mohamed Gaber"
+
+## ibmplexsansarabic/IBMPlexSansArabic-Bold.ttf
+
+- file: "ibmplexsansarabic/IBMPlexSansArabic-Bold.ttf"
+- bytes: 246992
+- version: "Version 1.101"
+- glyphs: 1706
+- upem: 1000
+- variable: false
+- ratio_xHeight: 0.525
+- ratio_capHeight: 0.698
+- ratio_digitHeight: 0.71
+- digits_lining_default: true
+- ratio_arabic_tooth_beh: 0.422
+- ratio_alef_height: 0.74
+- ratio_jeem_descender: -0.304
+- cov_basicLatin_0020_007E: "95/95"
+- cov_latin1_00A0_00FF: "96/96"
+- cov_latinExtA_0100_017F: "15/128"
+- cov_arabic_0600_06FF: "252/256"
+- cov_arabicSupp_0750_077F: "48/48"
+- westernDigits: "YYYYYYYYYY"
+- arabicIndicDigits_0660: "YYYYYYYYYY"
+- extArabicIndicDigits_06F0: "YYYYYYYYYY"
+- arabicSeparators_066B_066C: "YY"
+- symbols_TM_R_deg_x_endash_emdash_quotes_ellipsis_bullet: "YYYYYYYYYYYY"
+- westernDigits_tabularByDefault: true
+- westernDigitWidths: [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+- arabicIndicDigits_tabularByDefault: false
+- tnum_scripts: []
+- lnum_scripts: []
+- onum_scripts: []
+- pnum_scripts: []
+- locl_scripts: ["arab"]
+- scripts: ["DFLT", "arab", "latn"]
+- GSUB: ["aalt", "calt", "ccmp", "dlig", "dnom", "fina", "frac", "init", "liga", "locl", "medi", "numr", "ordn", "rlig", "salt", "sinf", "ss01", "ss02", "ss03", "ss04", "ss05", "ss06", "subs", "sups", "zero"]
+- GPOS: ["kern", "mark", "mkmk"]
+- typoAsc: 1085
+- typoDesc: -415
+- typoLineGap: 0
+- hheaAsc: 1085
+- hheaDesc: -415
+- useTypoMetrics: true
+- copyright: "Copyright 2019 IBM Corp. All rights reserved."
+- license_url: "http://scripts.sil.org/OFL"
+- manufacturer_nameID8: "Bold Monday"
+- designer_nameID9: "Mike Abbink, Paul van der Laan, Pieter van Rosmalen, Wael Morcos, Khajak Apelian"
+
+## ibmplexsansarabic/IBMPlexSansArabic-Medium.ttf
+
+- file: "ibmplexsansarabic/IBMPlexSansArabic-Medium.ttf"
+- bytes: 242100
+- version: "Version 1.101"
+- glyphs: 1706
+- upem: 1000
+- variable: false
+- ratio_xHeight: 0.52
+- ratio_capHeight: 0.698
+- ratio_digitHeight: 0.71
+- digits_lining_default: true
+- ratio_arabic_tooth_beh: 0.398
+- ratio_alef_height: 0.74
+- ratio_jeem_descender: -0.304
+- cov_basicLatin_0020_007E: "95/95"
+- cov_latin1_00A0_00FF: "96/96"
+- cov_latinExtA_0100_017F: "15/128"
+- cov_arabic_0600_06FF: "252/256"
+- cov_arabicSupp_0750_077F: "48/48"
+- westernDigits: "YYYYYYYYYY"
+- arabicIndicDigits_0660: "YYYYYYYYYY"
+- extArabicIndicDigits_06F0: "YYYYYYYYYY"
+- arabicSeparators_066B_066C: "YY"
+- symbols_TM_R_deg_x_endash_emdash_quotes_ellipsis_bullet: "YYYYYYYYYYYY"
+- westernDigits_tabularByDefault: true
+- westernDigitWidths: [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+- arabicIndicDigits_tabularByDefault: false
+- tnum_scripts: []
+- lnum_scripts: []
+- onum_scripts: []
+- pnum_scripts: []
+- locl_scripts: ["arab"]
+- scripts: ["DFLT", "arab", "latn"]
+- GSUB: ["aalt", "calt", "ccmp", "dlig", "dnom", "fina", "frac", "init", "liga", "locl", "medi", "numr", "ordn", "rlig", "salt", "sinf", "ss01", "ss02", "ss03", "ss04", "ss05", "ss06", "subs", "sups", "zero"]
+- GPOS: ["kern", "mark", "mkmk"]
+- typoAsc: 1085
+- typoDesc: -415
+- typoLineGap: 0
+- hheaAsc: 1085
+- hheaDesc: -415
+- useTypoMetrics: true
+- copyright: "Copyright 2019 IBM Corp. All rights reserved."
+- license_url: "http://scripts.sil.org/OFL"
+- manufacturer_nameID8: "Bold Monday"
+- designer_nameID9: "Mike Abbink, Paul van der Laan, Pieter van Rosmalen, Wael Morcos, Khajak Apelian"
+
+## ibmplexsansarabic/IBMPlexSansArabic-Regular.ttf
+
+- file: "ibmplexsansarabic/IBMPlexSansArabic-Regular.ttf"
+- bytes: 235924
+- version: "Version 1.101"
+- glyphs: 1706
+- upem: 1000
+- variable: false
+- ratio_xHeight: 0.516
+- ratio_capHeight: 0.698
+- ratio_digitHeight: 0.71
+- digits_lining_default: true
+- ratio_arabic_tooth_beh: 0.38
+- ratio_alef_height: 0.74
+- ratio_jeem_descender: -0.304
+- cov_basicLatin_0020_007E: "95/95"
+- cov_latin1_00A0_00FF: "96/96"
+- cov_latinExtA_0100_017F: "15/128"
+- cov_arabic_0600_06FF: "252/256"
+- cov_arabicSupp_0750_077F: "48/48"
+- westernDigits: "YYYYYYYYYY"
+- arabicIndicDigits_0660: "YYYYYYYYYY"
+- extArabicIndicDigits_06F0: "YYYYYYYYYY"
+- arabicSeparators_066B_066C: "YY"
+- symbols_TM_R_deg_x_endash_emdash_quotes_ellipsis_bullet: "YYYYYYYYYYYY"
+- westernDigits_tabularByDefault: true
+- westernDigitWidths: [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+- arabicIndicDigits_tabularByDefault: false
+- tnum_scripts: []
+- lnum_scripts: []
+- onum_scripts: []
+- pnum_scripts: []
+- locl_scripts: ["arab"]
+- scripts: ["DFLT", "arab", "latn"]
+- GSUB: ["aalt", "calt", "ccmp", "dlig", "dnom", "fina", "frac", "init", "liga", "locl", "medi", "numr", "ordn", "rlig", "salt", "sinf", "ss01", "ss02", "ss03", "ss04", "ss05", "ss06", "subs", "sups", "zero"]
+- GPOS: ["kern", "mark", "mkmk"]
+- typoAsc: 1085
+- typoDesc: -415
+- typoLineGap: 0
+- hheaAsc: 1085
+- hheaDesc: -415
+- useTypoMetrics: true
+- copyright: "Copyright 2019 IBM Corp. All rights reserved."
+- license_url: "http://scripts.sil.org/OFL"
+- manufacturer_nameID8: "Bold Monday"
+- designer_nameID9: "Mike Abbink, Paul van der Laan, Pieter van Rosmalen, Wael Morcos, Khajak Apelian"
+
+## ibmplexsansarabic/IBMPlexSansArabic-SemiBold.ttf
+
+- file: "ibmplexsansarabic/IBMPlexSansArabic-SemiBold.ttf"
+- bytes: 244616
+- version: "Version 1.101"
+- glyphs: 1706
+- upem: 1000
+- variable: false
+- ratio_xHeight: 0.522
+- ratio_capHeight: 0.698
+- ratio_digitHeight: 0.71
+- digits_lining_default: true
+- ratio_arabic_tooth_beh: 0.41
+- ratio_alef_height: 0.74
+- ratio_jeem_descender: -0.304
+- cov_basicLatin_0020_007E: "95/95"
+- cov_latin1_00A0_00FF: "96/96"
+- cov_latinExtA_0100_017F: "15/128"
+- cov_arabic_0600_06FF: "252/256"
+- cov_arabicSupp_0750_077F: "48/48"
+- westernDigits: "YYYYYYYYYY"
+- arabicIndicDigits_0660: "YYYYYYYYYY"
+- extArabicIndicDigits_06F0: "YYYYYYYYYY"
+- arabicSeparators_066B_066C: "YY"
+- symbols_TM_R_deg_x_endash_emdash_quotes_ellipsis_bullet: "YYYYYYYYYYYY"
+- westernDigits_tabularByDefault: true
+- westernDigitWidths: [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+- arabicIndicDigits_tabularByDefault: false
+- tnum_scripts: []
+- lnum_scripts: []
+- onum_scripts: []
+- pnum_scripts: []
+- locl_scripts: ["arab"]
+- scripts: ["DFLT", "arab", "latn"]
+- GSUB: ["aalt", "calt", "ccmp", "dlig", "dnom", "fina", "frac", "init", "liga", "locl", "medi", "numr", "ordn", "rlig", "salt", "sinf", "ss01", "ss02", "ss03", "ss04", "ss05", "ss06", "subs", "sups", "zero"]
+- GPOS: ["kern", "mark", "mkmk"]
+- typoAsc: 1085
+- typoDesc: -415
+- typoLineGap: 0
+- hheaAsc: 1085
+- hheaDesc: -415
+- useTypoMetrics: true
+- copyright: "Copyright 2019 IBM Corp. All rights reserved."
+- license_url: "http://scripts.sil.org/OFL"
+- manufacturer_nameID8: "Bold Monday"
+- designer_nameID9: "Mike Abbink, Paul van der Laan, Pieter van Rosmalen, Wael Morcos, Khajak Apelian"
+
+## kufam/Kufam[wght].ttf
+
+- file: "kufam/Kufam[wght].ttf"
+- bytes: 428544
+- version: "Version 1.301; ttfautohint (v1.8.3)"
+- glyphs: 2332
+- upem: 1000
+- variable: true
+- axes: [{"tag": "wght", "min": 400.0, "def": 400.0, "max": 900.0}]
+- instances: ["Regular", "Medium", "SemiBold", "Bold", "Black"]
+- ratio_xHeight: 0.544
+- ratio_capHeight: 0.72
+- ratio_digitHeight: 0.732
+- digits_lining_default: true
+- ratio_arabic_tooth_beh: 0.504
+- ratio_alef_height: 0.76
+- ratio_jeem_descender: -0.256
+- cov_basicLatin_0020_007E: "95/95"
+- cov_latin1_00A0_00FF: "96/96"
+- cov_latinExtA_0100_017F: "128/128"
+- cov_arabic_0600_06FF: "207/256"
+- cov_arabicSupp_0750_077F: "47/48"
+- westernDigits: "YYYYYYYYYY"
+- arabicIndicDigits_0660: "YYYYYYYYYY"
+- extArabicIndicDigits_06F0: "YYYYYYYYYY"
+- arabicSeparators_066B_066C: "YY"
+- symbols_TM_R_deg_x_endash_emdash_quotes_ellipsis_bullet: "YYYYYYYYYYYY"
+- westernDigits_tabularByDefault: true
+- westernDigitWidths: [616, 616, 616, 616, 616, 616, 616, 616, 616, 616]
+- arabicIndicDigits_tabularByDefault: false
+- tnum_scripts: ["DFLT", "arab", "latn"]
+- lnum_scripts: ["DFLT", "arab", "latn"]
+- onum_scripts: ["DFLT", "arab", "latn"]
+- pnum_scripts: ["DFLT", "arab", "latn"]
+- locl_scripts: ["arab", "latn"]
+- scripts: ["DFLT", "arab", "latn"]
+- GSUB: ["aalt", "c2sc", "calt", "case", "ccmp", "dlig", "dnom", "fina", "frac", "hist", "init", "liga", "lnum", "locl", "medi", "mgrk", "numr", "onum", "ordn", "pnum", "rlig", "salt", "sinf", "smcp", "ss01", "subs", "sups", "tnum", "zero"]
+- GPOS: ["kern", "mark", "mkmk"]
+- typoAsc: 900
+- typoDesc: -400
+- typoLineGap: 0
+- hheaAsc: 900
+- hheaDesc: -400
+- useTypoMetrics: true
+- copyright: "Copyright 2019 The Kufam Project Authors (https://github.com/originaltype/kufam)"
+- license_url: "https://scripts.sil.org/OFL"
+- manufacturer_nameID8: "Original Type"
+- designer_nameID9: "Wael Morcos, Artur Schmal"
+
+## lemonada/Lemonada[wght].ttf
+
+- file: "lemonada/Lemonada[wght].ttf"
+- bytes: 189204
+- version: "Version 4.005"
+- glyphs: 827
+- upem: 1000
+- variable: true
+- axes: [{"tag": "wght", "min": 300.0, "def": 400.0, "max": 700.0}]
+- instances: ["Light", "Regular", "Medium", "SemiBold", "Bold"]
+- ratio_xHeight: 0.601
+- ratio_capHeight: 0.726
+- ratio_digitHeight: 0.7
+- digits_lining_default: true
+- ratio_arabic_tooth_beh: 0.53
+- ratio_alef_height: 0.775
+- ratio_jeem_descender: -0.474
+- cov_basicLatin_0020_007E: "95/95"
+- cov_latin1_00A0_00FF: "96/96"
+- cov_latinExtA_0100_017F: "126/128"
+- cov_arabic_0600_06FF: "101/256"
+- cov_arabicSupp_0750_077F: "0/48"
+- westernDigits: "YYYYYYYYYY"
+- arabicIndicDigits_0660: "YYYYYYYYYY"
+- extArabicIndicDigits_06F0: "YYYYYYYYYY"
+- arabicSeparators_066B_066C: "YY"
+- symbols_TM_R_deg_x_endash_emdash_quotes_ellipsis_bullet: "YYYYYYYYYYYY"
+- westernDigits_tabularByDefault: false
+- westernDigitWidths: [730, 465, 656, 662, 676, 619, 705, 565, 660, 685]
+- arabicIndicDigits_tabularByDefault: false
+- tnum_scripts: []
+- lnum_scripts: []
+- onum_scripts: []
+- pnum_scripts: []
+- locl_scripts: ["arab", "latn"]
+- scripts: ["DFLT", "arab", "latn"]
+- GSUB: ["aalt", "ccmp", "dlig", "dnom", "fina", "frac", "init", "locl", "medi", "numr", "ordn", "rlig", "sups"]
+- GPOS: ["kern", "mark", "mkmk"]
+- typoAsc: 1345
+- typoDesc: -653
+- typoLineGap: 0
+- hheaAsc: 1345
+- hheaDesc: -653
+- useTypoMetrics: true
+- copyright: "Copyright 2011 The Lemonada Project Authors (https://github.com/Gue3bara/Lemonada)"
+- license_url: "http://scripts.sil.org/OFL"
+- manufacturer_nameID8: "Kief Type Foundry"
+- designer_nameID9: "Mohamed Gaber (Arabic), Eduardo Tunni (Latin)"
+
+## mada/Mada[wght].ttf
+
+- file: "mada/Mada[wght].ttf"
+- bytes: 181408
+- version: "Version 1.5"
+- glyphs: 986
+- upem: 1000
+- variable: true
+- axes: [{"tag": "wght", "min": 200.0, "def": 400.0, "max": 900.0}]
+- instances: ["ExtraLight", "Light", "Regular", "Medium", "SemiBold", "Bold", "ExtraBold", "Black"]
+- ratio_xHeight: 0.486
+- ratio_capHeight: 0.656
+- ratio_digitHeight: 0.65
+- digits_lining_default: true
+- ratio_arabic_tooth_beh: null
+- ratio_alef_height: 0.624
+- ratio_jeem_descender: null
+- cov_basicLatin_0020_007E: "95/95"
+- cov_latin1_00A0_00FF: "86/96"
+- cov_latinExtA_0100_017F: "127/128"
+- cov_arabic_0600_06FF: "225/256"
+- cov_arabicSupp_0750_077F: "25/48"
+- westernDigits: "YYYYYYYYYY"
+- arabicIndicDigits_0660: "YYYYYYYYYY"
+- extArabicIndicDigits_06F0: "YYYYYYYYYY"
+- arabicSeparators_066B_066C: "YY"
+- symbols_TM_R_deg_x_endash_emdash_quotes_ellipsis_bullet: "YYYYYYYYYYYY"
+- westernDigits_tabularByDefault: true
+- westernDigitWidths: [497, 497, 497, 497, 497, 497, 497, 497, 497, 497]
+- arabicIndicDigits_tabularByDefault: true
+- tnum_scripts: []
+- lnum_scripts: []
+- onum_scripts: []
+- pnum_scripts: []
+- locl_scripts: ["arab"]
+- scripts: ["DFLT", "arab"]
+- GSUB: ["ccmp", "dnom", "fina", "init", "isol", "locl", "medi", "numr", "rlig", "ss03", "ss04"]
+- GPOS: ["kern", "mark", "mkmk", "ss01"]
+- typoAsc: 950
+- typoDesc: -350
+- typoLineGap: 0
+- hheaAsc: 950
+- hheaDesc: -350
+- useTypoMetrics: true
+- copyright: "Copyright 2015-2022 The Mada Project Authors (https://github.com/aliftype/mada), with Reserved Font Name \"Source\"."
+- license_url: "https://scripts.sil.org/OFL"
+- manufacturer_nameID8: ""
+- designer_nameID9: "Khaled Hosny"
+
+## markazitext/MarkaziText[wght].ttf
+
+- file: "markazitext/MarkaziText[wght].ttf"
+- bytes: 296896
+- version: "Version 1.001"
+- glyphs: 1239
+- upem: 2048
+- variable: true
+- axes: [{"tag": "wght", "min": 400.0, "def": 400.0, "max": 700.0}]
+- instances: ["Regular", "Medium", "SemiBold", "Bold"]
+- ratio_xHeight: 0.364
+- ratio_capHeight: 0.483
+- ratio_digitHeight: 0.478
+- digits_lining_default: true
+- ratio_arabic_tooth_beh: 0.277
+- ratio_alef_height: 0.512
+- ratio_jeem_descender: -0.334
+- cov_basicLatin_0020_007E: "95/95"
+- cov_latin1_00A0_00FF: "96/96"
+- cov_latinExtA_0100_017F: "127/128"
+- cov_arabic_0600_06FF: "100/256"
+- cov_arabicSupp_0750_077F: "0/48"
+- westernDigits: "YYYYYYYYYY"
+- arabicIndicDigits_0660: "YYYYYYYYYY"
+- extArabicIndicDigits_06F0: "YYYYYYYYYY"
+- arabicSeparators_066B_066C: "YY"
+- symbols_TM_R_deg_x_endash_emdash_quotes_ellipsis_bullet: "YYYYYYYYYYYY"
+- westernDigits_tabularByDefault: false
+- westernDigitWidths: [918, 672, 790, 790, 843, 788, 823, 718, 845, 823]
+- arabicIndicDigits_tabularByDefault: true
+- tnum_scripts: []
+- lnum_scripts: []
+- onum_scripts: []
+- pnum_scripts: []
+- locl_scripts: ["arab", "latn"]
+- scripts: ["DFLT", "arab", "latn"]
+- GSUB: ["aalt", "case", "ccmp", "dnom", "fina", "frac", "init", "liga", "locl", "medi", "numr", "ordn", "rlig", "sinf", "ss03", "subs", "sups", "zero"]
+- GPOS: ["kern", "mark", "mkmk"]
+- typoAsc: 1718
+- typoDesc: -740
+- typoLineGap: 0
+- hheaAsc: 1718
+- hheaDesc: -740
+- useTypoMetrics: true
+- copyright: "Copyright 2017 The Markazi Text Project Authors (https://github.com/BornaIz/markazitext)"
+- license_url: "http://scripts.sil.org/OFL"
+- manufacturer_nameID8: "Borna Izadpanah and Florian Runge"
+- designer_nameID9: "Borna Izadpanah (Arabic designer), Fiona Ross (Arabic design director) and Florian Runge (Latin designer)"
+
+## notokufiarabic/NotoKufiArabic[wght].ttf
+
+- file: "notokufiarabic/NotoKufiArabic[wght].ttf"
+- bytes: 434204
+- version: "Version 2.109"
+- glyphs: 1706
+- upem: 1000
+- variable: true
+- axes: [{"tag": "wght", "min": 100.0, "def": 400.0, "max": 900.0}]
+- instances: ["Thin", "ExtraLight", "Light", "Regular", "Medium", "SemiBold", "Bold", "ExtraBold", "Black"]
+- ratio_xHeight: 0.536
+- ratio_capHeight: 0.714
+- ratio_digitHeight: 0.725
+- digits_lining_default: true
+- ratio_arabic_tooth_beh: 0.485
+- ratio_alef_height: 0.76
+- ratio_jeem_descender: -0.321
+- cov_basicLatin_0020_007E: "95/95"
+- cov_latin1_00A0_00FF: "84/96"
+- cov_latinExtA_0100_017F: "97/128"
+- cov_arabic_0600_06FF: "256/256"
+- cov_arabicSupp_0750_077F: "48/48"
+- westernDigits: "YYYYYYYYYY"
+- arabicIndicDigits_0660: "YYYYYYYYYY"
+- extArabicIndicDigits_06F0: "YYYYYYYYYY"
+- arabicSeparators_066B_066C: "YY"
+- symbols_TM_R_deg_x_endash_emdash_quotes_ellipsis_bullet: "YYYYYYYYYYYY"
+- westernDigits_tabularByDefault: true
+- westernDigitWidths: [572, 572, 572, 572, 572, 572, 572, 572, 572, 572]
+- arabicIndicDigits_tabularByDefault: true
+- tnum_scripts: ["DFLT", "arab", "cyrl", "grek", "latn"]
+- lnum_scripts: []
+- onum_scripts: []
+- pnum_scripts: ["DFLT", "arab", "cyrl", "grek", "latn"]
+- locl_scripts: ["arab", "latn"]
+- scripts: ["DFLT", "arab", "cyrl", "grek", "latn"]
+- GSUB: ["aalt", "ccmp", "dlig", "fina", "init", "liga", "locl", "medi", "ordn", "pnum", "rlig", "rtlm", "tnum"]
+- GPOS: ["kern", "mark", "mkmk"]
+- typoAsc: 1282
+- typoDesc: -615
+- typoLineGap: 0
+- hheaAsc: 1282
+- hheaDesc: -615
+- useTypoMetrics: true
+- copyright: "Copyright 2019-2022 Google LLC. All Rights Reserved."
+- license_url: "https://openfontlicense.org"
+- manufacturer_nameID8: "Google LLC"
+- designer_nameID9: "Monotype Design Team, David Williams, Khaled Hosny"
+
+## notonaskharabic/NotoNaskhArabic[wght].ttf
+
+- file: "notonaskharabic/NotoNaskhArabic[wght].ttf"
+- bytes: 307592
+- version: "Version 2.021"
+- glyphs: 1719
+- upem: 1000
+- variable: true
+- axes: [{"tag": "wght", "min": 400.0, "def": 400.0, "max": 700.0}]
+- instances: ["Regular", "Medium", "SemiBold", "Bold"]
+- ratio_xHeight: 0.536
+- ratio_capHeight: 0.714
+- ratio_digitHeight: 0.724
+- digits_lining_default: true
+- ratio_arabic_tooth_beh: 0.408
+- ratio_alef_height: 0.671
+- ratio_jeem_descender: -0.287
+- cov_basicLatin_0020_007E: "95/95"
+- cov_latin1_00A0_00FF: "84/96"
+- cov_latinExtA_0100_017F: "89/128"
+- cov_arabic_0600_06FF: "256/256"
+- cov_arabicSupp_0750_077F: "48/48"
+- westernDigits: "YYYYYYYYYY"
+- arabicIndicDigits_0660: "YYYYYYYYYY"
+- extArabicIndicDigits_06F0: "YYYYYYYYYY"
+- arabicSeparators_066B_066C: "YY"
+- symbols_TM_R_deg_x_endash_emdash_quotes_ellipsis_bullet: "YYYYYYYYYYYY"
+- westernDigits_tabularByDefault: true
+- westernDigitWidths: [559, 559, 559, 559, 559, 559, 559, 559, 559, 559]
+- arabicIndicDigits_tabularByDefault: true
+- tnum_scripts: ["DFLT", "arab", "cyrl", "grek", "latn"]
+- lnum_scripts: []
+- onum_scripts: []
+- pnum_scripts: ["DFLT", "arab", "cyrl", "grek", "latn"]
+- locl_scripts: ["arab", "latn"]
+- scripts: ["DFLT", "arab", "cyrl", "grek", "latn"]
+- GSUB: ["aalt", "ccmp", "dlig", "fina", "init", "liga", "locl", "medi", "ordn", "pnum", "rlig", "rtlm", "tnum"]
+- GPOS: ["kern", "mark", "mkmk"]
+- typoAsc: 1069
+- typoDesc: -634
+- typoLineGap: 0
+- hheaAsc: 1069
+- hheaDesc: -634
+- useTypoMetrics: true
+- copyright: "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic)"
+- license_url: "https://openfontlicense.org"
+- manufacturer_nameID8: "Monotype Imaging Inc."
+- designer_nameID9: "Monotype Design Team, David Williams, Mohamad Dakak and Nizar Qandah"
+
+## notosansarabic/NotoSansArabic[wdth,wght].ttf
+
+- file: "notosansarabic/NotoSansArabic[wdth,wght].ttf"
+- bytes: 844676
+- version: "Version 2.012"
+- glyphs: 1711
+- upem: 1000
+- variable: true
+- axes: [{"tag": "wght", "min": 100.0, "def": 400.0, "max": 900.0}, {"tag": "wdth", "min": 62.5, "def": 100.0, "max": 100.0}]
+- instances: ["Thin", "ExtraLight", "Light", "Regular", "Medium", "SemiBold", "Bold", "ExtraBold", "Black"]
+- ratio_xHeight: 0.536
+- ratio_capHeight: 0.714
+- ratio_digitHeight: 0.725
+- digits_lining_default: true
+- ratio_arabic_tooth_beh: 0.403
+- ratio_alef_height: 0.714
+- ratio_jeem_descender: -0.394
+- cov_basicLatin_0020_007E: "95/95"
+- cov_latin1_00A0_00FF: "84/96"
+- cov_latinExtA_0100_017F: "97/128"
+- cov_arabic_0600_06FF: "256/256"
+- cov_arabicSupp_0750_077F: "48/48"
+- westernDigits: "YYYYYYYYYY"
+- arabicIndicDigits_0660: "YYYYYYYYYY"
+- extArabicIndicDigits_06F0: "YYYYYYYYYY"
+- arabicSeparators_066B_066C: "YY"
+- symbols_TM_R_deg_x_endash_emdash_quotes_ellipsis_bullet: "YYYYYYYYYYYY"
+- westernDigits_tabularByDefault: true
+- westernDigitWidths: [572, 572, 572, 572, 572, 572, 572, 572, 572, 572]
+- arabicIndicDigits_tabularByDefault: true
+- tnum_scripts: ["DFLT", "arab", "cyrl", "dev2", "grek", "latn"]
+- lnum_scripts: []
+- onum_scripts: []
+- pnum_scripts: ["DFLT", "arab", "cyrl", "dev2", "grek", "latn"]
+- locl_scripts: ["arab", "latn"]
+- scripts: ["DFLT", "arab", "cyrl", "dev2", "grek", "latn"]
+- GSUB: ["aalt", "ccmp", "dlig", "fina", "init", "liga", "locl", "medi", "ordn", "pnum", "rlig", "rtlm", "tnum"]
+- GPOS: ["kern", "mark", "mkmk"]
+- typoAsc: 1374
+- typoDesc: -738
+- typoLineGap: 0
+- hheaAsc: 1374
+- hheaDesc: -738
+- useTypoMetrics: true
+- copyright: "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic)"
+- license_url: "https://scripts.sil.org/OFL"
+- manufacturer_nameID8: "Monotype Imaging Inc."
+- designer_nameID9: "Monotype Design Team, Nadine Chahine, Nizar Qandah and Khaled Hosny"
+
+## readexpro/ReadexPro[HEXP,wght].ttf
+
+- file: "readexpro/ReadexPro[HEXP,wght].ttf"
+- bytes: 278544
+- version: "Version 1.205"
+- glyphs: 1061
+- upem: 1000
+- variable: true
+- axes: [{"tag": "wght", "min": 160.0, "def": 400.0, "max": 700.0}, {"tag": "HEXP", "min": 0.0, "def": 0.0, "max": 100.0}]
+- instances: ["ExtraLight", "Light", "Regular", "Medium", "SemiBold", "Bold"]
+- ratio_xHeight: 0.525
+- ratio_capHeight: 0.7
+- ratio_digitHeight: 0.71
+- digits_lining_default: true
+- ratio_arabic_tooth_beh: 0.438
+- ratio_alef_height: 0.74
+- ratio_jeem_descender: -0.456
+- cov_basicLatin_0020_007E: "95/95"
+- cov_latin1_00A0_00FF: "96/96"
+- cov_latinExtA_0100_017F: "127/128"
+- cov_arabic_0600_06FF: "73/256"
+- cov_arabicSupp_0750_077F: "0/48"
+- westernDigits: "YYYYYYYYYY"
+- arabicIndicDigits_0660: "YYYYYYYYYY"
+- extArabicIndicDigits_06F0: "----------"
+- arabicSeparators_066B_066C: "YY"
+- symbols_TM_R_deg_x_endash_emdash_quotes_ellipsis_bullet: "YYYYYYYYYYYY"
+- westernDigits_tabularByDefault: false
+- westernDigitWidths: [607, 500, 548, 529, 620, 568, 557, 542, 579, 551]
+- arabicIndicDigits_tabularByDefault: false
+- tnum_scripts: []
+- lnum_scripts: []
+- onum_scripts: []
+- pnum_scripts: []
+- locl_scripts: ["latn"]
+- scripts: ["DFLT", "arab", "grek", "latn"]
+- GSUB: ["aalt", "calt", "case", "ccmp", "dlig", "dnom", "fina", "frac", "init", "liga", "locl", "medi", "numr", "ordn", "rlig", "sinf", "ss01", "ss02", "ss03", "subs", "sups", "zero"]
+- GPOS: ["kern", "mark", "mkmk"]
+- typoAsc: 1000
+- typoDesc: -250
+- typoLineGap: 0
+- hheaAsc: 1000
+- hheaDesc: -250
+- useTypoMetrics: true
+- copyright: "Copyright 2019 The Readex Pro Project Authors (https://github.com/ThomasJockin/readexpro)"
+- license_url: "https://openfontlicense.org"
+- manufacturer_nameID8: "Lexend"
+- designer_nameID9: "Bonnie Shaver-Troup, Thomas Jockin"
+
+## reemkufi/ReemKufi[wght].ttf
+
+- file: "reemkufi/ReemKufi[wght].ttf"
+- bytes: 127152
+- version: "Version 2.000"
+- glyphs: 815
+- upem: 1000
+- variable: true
+- axes: [{"tag": "wght", "min": 400.0, "def": 400.0, "max": 700.0}]
+- instances: ["Regular", "Medium", "SemiBold", "Bold"]
+- ratio_xHeight: 0.418
+- ratio_capHeight: 0.725
+- ratio_digitHeight: 0.666
+- digits_lining_default: false
+- ratio_arabic_tooth_beh: 0.3
+- ratio_alef_height: 0.8
+- ratio_jeem_descender: -0.209
+- cov_basicLatin_0020_007E: "95/95"
+- cov_latin1_00A0_00FF: "96/96"
+- cov_latinExtA_0100_017F: "122/128"
+- cov_arabic_0600_06FF: "118/256"
+- cov_arabicSupp_0750_077F: "1/48"
+- westernDigits: "YYYYYYYYYY"
+- arabicIndicDigits_0660: "YYYYYYYYYY"
+- extArabicIndicDigits_06F0: "YYYYYYYYYY"
+- arabicSeparators_066B_066C: "--"
+- symbols_TM_R_deg_x_endash_emdash_quotes_ellipsis_bullet: "YYYYYYYYYYYY"
+- westernDigits_tabularByDefault: false
+- westernDigitWidths: [624, 332, 551, 524, 538, 522, 548, 492, 524, 539]
+- arabicIndicDigits_tabularByDefault: true
+- tnum_scripts: []
+- lnum_scripts: []
+- onum_scripts: []
+- pnum_scripts: []
+- locl_scripts: ["arab", "latn"]
+- scripts: ["DFLT", "arab", "latn"]
+- GSUB: ["aalt", "case", "ccmp", "cv01", "cv02", "cv03", "fina", "frac", "init", "locl", "medi", "ordn", "rclt", "rlig", "sups", "zero"]
+- GPOS: ["kern", "mark", "mkmk", "rclt"]
+- typoAsc: 1100
+- typoDesc: -400
+- typoLineGap: 0
+- hheaAsc: 1100
+- hheaDesc: -400
+- useTypoMetrics: true
+- copyright: "Copyright 2015-2022 The Reem Kufi Project Authors (https://github.com/aliftype/reem-kufi)."
+- license_url: "https://scripts.sil.org/OFL"
+- manufacturer_nameID8: ""
+- designer_nameID9: "Khaled Hosny"
+
+## rubik/Rubik[wght].ttf
+
+- file: "rubik/Rubik[wght].ttf"
+- bytes: 359804
+- version: "Version 2.300;gftools[0.9.30]"
+- glyphs: 1174
+- upem: 1000
+- variable: true
+- axes: [{"tag": "wght", "min": 300.0, "def": 300.0, "max": 900.0}]
+- instances: ["Light", "Regular", "Medium", "SemiBold", "Bold", "ExtraBold", "Black"]
+- ratio_xHeight: 0.52
+- ratio_capHeight: 0.7
+- ratio_digitHeight: 0.71
+- digits_lining_default: true
+- ratio_arabic_tooth_beh: 0.364
+- ratio_alef_height: 0.75
+- ratio_jeem_descender: -0.34
+- cov_basicLatin_0020_007E: "95/95"
+- cov_latin1_00A0_00FF: "96/96"
+- cov_latinExtA_0100_017F: "126/128"
+- cov_arabic_0600_06FF: "89/256"
+- cov_arabicSupp_0750_077F: "0/48"
+- westernDigits: "YYYYYYYYYY"
+- arabicIndicDigits_0660: "YYYYYYYYYY"
+- extArabicIndicDigits_06F0: "YYYYYYYYYY"
+- arabicSeparators_066B_066C: "YY"
+- symbols_TM_R_deg_x_endash_emdash_quotes_ellipsis_bullet: "YYYYYYYYYYYY"
+- westernDigits_tabularByDefault: false
+- westernDigitWidths: [616, 398, 560, 576, 595, 572, 582, 487, 618, 572]
+- arabicIndicDigits_tabularByDefault: false
+- tnum_scripts: ["DFLT", "arab", "cyrl", "hebr", "latn"]
+- lnum_scripts: []
+- onum_scripts: []
+- pnum_scripts: ["DFLT", "arab", "cyrl", "hebr", "latn"]
+- locl_scripts: ["latn"]
+- scripts: ["DFLT", "arab", "cyrl", "hebr", "latn"]
+- GSUB: ["aalt", "case", "ccmp", "dlig", "dnom", "fina", "frac", "init", "liga", "locl", "medi", "numr", "ordn", "pnum", "rlig", "rvrn", "sinf", "subs", "sups", "tnum", "zero"]
+- GPOS: ["kern", "mark", "mkmk"]
+- typoAsc: 935
+- typoDesc: -250
+- typoLineGap: 0
+- hheaAsc: 935
+- hheaDesc: -250
+- useTypoMetrics: true
+- copyright: "Copyright 2015 The Rubik Project Authors (https://github.com/googlefonts/rubik)"
+- license_url: "https://scripts.sil.org/OFL"
+- manufacturer_nameID8: "Hubert and Fischer"
+- designer_nameID9: "Hubert and Fischer"
+
+## tajawal/Tajawal-Bold.ttf
+
+- file: "tajawal/Tajawal-Bold.ttf"
+- bytes: 59988
+- version: "Version 1.700"
+- glyphs: 474
+- upem: 1000
+- variable: false
+- ratio_xHeight: 0.454
+- ratio_capHeight: 0.633
+- ratio_digitHeight: 0.645
+- digits_lining_default: true
+- ratio_arabic_tooth_beh: 0.444
+- ratio_alef_height: 0.645
+- ratio_jeem_descender: -0.375
+- cov_basicLatin_0020_007E: "95/95"
+- cov_latin1_00A0_00FF: "95/96"
+- cov_latinExtA_0100_017F: "10/128"
+- cov_arabic_0600_06FF: "67/256"
+- cov_arabicSupp_0750_077F: "0/48"
+- westernDigits: "YYYYYYYYYY"
+- arabicIndicDigits_0660: "YYYYYYYYYY"
+- extArabicIndicDigits_06F0: "----------"
+- arabicSeparators_066B_066C: "--"
+- symbols_TM_R_deg_x_endash_emdash_quotes_ellipsis_bullet: "YYYYYYYYYYYY"
+- westernDigits_tabularByDefault: false
+- westernDigitWidths: [563, 369, 466, 503, 563, 497, 518, 421, 528, 518]
+- arabicIndicDigits_tabularByDefault: false
+- tnum_scripts: []
+- lnum_scripts: []
+- onum_scripts: []
+- pnum_scripts: []
+- locl_scripts: []
+- scripts: ["DFLT", "arab", "latn"]
+- GSUB: ["aalt", "calt", "ccmp", "dlig", "fina", "frac", "init", "liga", "medi", "rlig"]
+- GPOS: ["kern", "mark", "mkmk"]
+- typoAsc: 643
+- typoDesc: -357
+- typoLineGap: 200
+- hheaAsc: 643
+- hheaDesc: -357
+- useTypoMetrics: false
+- copyright: "(c) 2017 by Boutros International. All rights reserved."
+- license_url: "http://scripts.sil.org/OFL"
+- manufacturer_nameID8: "Created by Boutros International 2017"
+- designer_nameID9: "Boutros Fonts"
+
+## tajawal/Tajawal-Medium.ttf
+
+- file: "tajawal/Tajawal-Medium.ttf"
+- bytes: 62280
+- version: "Version 1.700"
+- glyphs: 474
+- upem: 1000
+- variable: false
+- ratio_xHeight: 0.454
+- ratio_capHeight: 0.633
+- ratio_digitHeight: 0.645
+- digits_lining_default: true
+- ratio_arabic_tooth_beh: 0.434
+- ratio_alef_height: 0.645
+- ratio_jeem_descender: -0.375
+- cov_basicLatin_0020_007E: "95/95"
+- cov_latin1_00A0_00FF: "95/96"
+- cov_latinExtA_0100_017F: "10/128"
+- cov_arabic_0600_06FF: "67/256"
+- cov_arabicSupp_0750_077F: "0/48"
+- westernDigits: "YYYYYYYYYY"
+- arabicIndicDigits_0660: "YYYYYYYYYY"
+- extArabicIndicDigits_06F0: "----------"
+- arabicSeparators_066B_066C: "--"
+- symbols_TM_R_deg_x_endash_emdash_quotes_ellipsis_bullet: "YYYYYYYYYYYY"
+- westernDigits_tabularByDefault: false
+- westernDigitWidths: [565, 375, 480, 496, 555, 503, 511, 432, 524, 511]
+- arabicIndicDigits_tabularByDefault: false
+- tnum_scripts: []
+- lnum_scripts: []
+- onum_scripts: []
+- pnum_scripts: []
+- locl_scripts: []
+- scripts: ["DFLT", "arab", "latn"]
+- GSUB: ["aalt", "calt", "ccmp", "dlig", "fina", "frac", "init", "liga", "medi", "rlig"]
+- GPOS: ["kern", "mark", "mkmk"]
+- typoAsc: 643
+- typoDesc: -357
+- typoLineGap: 200
+- hheaAsc: 643
+- hheaDesc: -357
+- useTypoMetrics: false
+- copyright: "(c) 2017 by Boutros International. All rights reserved."
+- license_url: "http://scripts.sil.org/OFL"
+- manufacturer_nameID8: "Created by Boutros International 2017"
+- designer_nameID9: "Boutros Fonts"
+
+## tajawal/Tajawal-Regular.ttf
+
+- file: "tajawal/Tajawal-Regular.ttf"
+- bytes: 60364
+- version: "Version 1.700"
+- glyphs: 465
+- upem: 1000
+- variable: false
+- ratio_xHeight: 0.454
+- ratio_capHeight: 0.633
+- ratio_digitHeight: 0.645
+- digits_lining_default: true
+- ratio_arabic_tooth_beh: 0.428
+- ratio_alef_height: 0.645
+- ratio_jeem_descender: -0.375
+- cov_basicLatin_0020_007E: "95/95"
+- cov_latin1_00A0_00FF: "95/96"
+- cov_latinExtA_0100_017F: "10/128"
+- cov_arabic_0600_06FF: "67/256"
+- cov_arabicSupp_0750_077F: "0/48"
+- westernDigits: "YYYYYYYYYY"
+- arabicIndicDigits_0660: "YYYYYYYYYY"
+- extArabicIndicDigits_06F0: "----------"
+- arabicSeparators_066B_066C: "--"
+- symbols_TM_R_deg_x_endash_emdash_quotes_ellipsis_bullet: "YYYYYYYYYYYY"
+- westernDigits_tabularByDefault: false
+- westernDigitWidths: [552, 375, 480, 496, 553, 515, 523, 423, 536, 523]
+- arabicIndicDigits_tabularByDefault: false
+- tnum_scripts: []
+- lnum_scripts: []
+- onum_scripts: []
+- pnum_scripts: []
+- locl_scripts: []
+- scripts: ["DFLT", "arab", "latn"]
+- GSUB: ["aalt", "ccmp", "dlig", "fina", "frac", "init", "liga", "medi", "rlig"]
+- GPOS: ["kern", "mark", "mkmk"]
+- typoAsc: 643
+- typoDesc: -357
+- typoLineGap: 200
+- hheaAsc: 643
+- hheaDesc: -357
+- useTypoMetrics: false
+- copyright: "(c) 2017 by Boutros International. All rights reserved."
+- license_url: "http://scripts.sil.org/OFL"
+- manufacturer_nameID8: "Created by Boutros International 2017"
+- designer_nameID9: "Boutros Fonts"
+
+## vazirmatn/Vazirmatn[wght].ttf
+
+- file: "vazirmatn/Vazirmatn[wght].ttf"
+- bytes: 241328
+- version: "Version 33.003"
+- glyphs: 1333
+- upem: 2048
+- variable: true
+- axes: [{"tag": "wght", "min": 100.0, "def": 400.0, "max": 900.0}]
+- instances: ["Thin", "ExtraLight", "Light", "Regular", "Medium", "SemiBold", "Bold", "ExtraBold", "Black"]
+- ratio_xHeight: 0.528
+- ratio_capHeight: 0.711
+- ratio_digitHeight: 0.721
+- digits_lining_default: true
+- ratio_arabic_tooth_beh: 0.351
+- ratio_alef_height: 0.672
+- ratio_jeem_descender: -0.337
+- cov_basicLatin_0020_007E: "95/95"
+- cov_latin1_00A0_00FF: "96/96"
+- cov_latinExtA_0100_017F: "128/128"
+- cov_arabic_0600_06FF: "142/256"
+- cov_arabicSupp_0750_077F: "2/48"
+- westernDigits: "YYYYYYYYYY"
+- arabicIndicDigits_0660: "YYYYYYYYYY"
+- extArabicIndicDigits_06F0: "YYYYYYYYYY"
+- arabicSeparators_066B_066C: "YY"
+- symbols_TM_R_deg_x_endash_emdash_quotes_ellipsis_bullet: "YYYYYYYYYYYY"
+- westernDigits_tabularByDefault: true
+- westernDigitWidths: [1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151]
+- arabicIndicDigits_tabularByDefault: false
+- tnum_scripts: ["DFLT", "arab", "latn"]
+- lnum_scripts: ["DFLT", "cyrl", "grek", "latn"]
+- onum_scripts: ["DFLT", "cyrl", "grek", "latn"]
+- pnum_scripts: []
+- locl_scripts: ["arab", "latn"]
+- scripts: ["DFLT", "arab", "cyrl", "grek", "latn"]
+- GSUB: ["c2sc", "calt", "ccmp", "dlig", "dnom", "fina", "frac", "init", "liga", "lnum", "locl", "medi", "numr", "onum", "rlig", "salt", "smcp", "ss01", "tnum", "unic"]
+- GPOS: ["cpsp", "kern", "mark", "mkmk"]
+- typoAsc: 2100
+- typoDesc: -1100
+- typoLineGap: 0
+- hheaAsc: 2100
+- hheaDesc: -1100
+- useTypoMetrics: true
+- copyright: "Copyright 2015 The Vazirmatn Project Authors (https://github.com/rastikerdar/vazirmatn)"
+- license_url: "https://scripts.sil.org/OFL"
+- manufacturer_nameID8: "Saber Rastikerdar"
+- designer_nameID9: "Saber Rastikerdar"
+
+## zain/Zain-Bold.ttf
+
+- file: "zain/Zain-Bold.ttf"
+- bytes: 189816
+- version: "Version 2.000; ttfautohint (v1.8.4)"
+- glyphs: 610
+- upem: 800
+- variable: false
+- ratio_xHeight: 0.47
+- ratio_capHeight: 0.695
+- ratio_digitHeight: 0.708
+- digits_lining_default: true
+- ratio_arabic_tooth_beh: 0.458
+- ratio_alef_height: 0.695
+- ratio_jeem_descender: -0.414
+- cov_basicLatin_0020_007E: "95/95"
+- cov_latin1_00A0_00FF: "93/96"
+- cov_latinExtA_0100_017F: "10/128"
+- cov_arabic_0600_06FF: "109/256"
+- cov_arabicSupp_0750_077F: "0/48"
+- westernDigits: "YYYYYYYYYY"
+- arabicIndicDigits_0660: "YYYYYYYYYY"
+- extArabicIndicDigits_06F0: "YYYYYYYYYY"
+- arabicSeparators_066B_066C: "YY"
+- symbols_TM_R_deg_x_endash_emdash_quotes_ellipsis_bullet: "YYYYYYYYYYYY"
+- westernDigits_tabularByDefault: false
+- westernDigitWidths: [502, 363, 456, 447, 481, 456, 474, 421, 476, 474]
+- arabicIndicDigits_tabularByDefault: false
+- tnum_scripts: ["DFLT", "arab", "latn"]
+- lnum_scripts: ["DFLT", "arab", "latn"]
+- onum_scripts: []
+- pnum_scripts: ["DFLT", "arab", "latn"]
+- locl_scripts: ["arab"]
+- scripts: ["DFLT", "arab", "latn"]
+- GSUB: ["aalt", "ccmp", "fina", "frac", "init", "liga", "lnum", "locl", "medi", "ordn", "pnum", "rlig", "ss01", "ss02", "ss03", "sups", "tnum"]
+- GPOS: ["kern", "mark", "mkmk"]
+- typoAsc: 869
+- typoDesc: -459
+- typoLineGap: 0
+- hheaAsc: 869
+- hheaDesc: -459
+- useTypoMetrics: true
+- copyright: "Copyright 2024 The Zain Project Authors (https://github.com/googlefonts/zain)"
+- license_url: "https://openfontlicense.org"
+- manufacturer_nameID8: "Mobile Telecommunications Company (Zain), 2024"
+- designer_nameID9: "Zain,Boutros"
+
+## zain/Zain-Regular.ttf
+
+- file: "zain/Zain-Regular.ttf"
+- bytes: 188468
+- version: "Version 2.000; ttfautohint (v1.8.4)"
+- glyphs: 610
+- upem: 800
+- variable: false
+- ratio_xHeight: 0.46
+- ratio_capHeight: 0.695
+- ratio_digitHeight: 0.709
+- digits_lining_default: true
+- ratio_arabic_tooth_beh: 0.448
+- ratio_alef_height: 0.695
+- ratio_jeem_descender: -0.414
+- cov_basicLatin_0020_007E: "95/95"
+- cov_latin1_00A0_00FF: "93/96"
+- cov_latinExtA_0100_017F: "10/128"
+- cov_arabic_0600_06FF: "109/256"
+- cov_arabicSupp_0750_077F: "0/48"
+- westernDigits: "YYYYYYYYYY"
+- arabicIndicDigits_0660: "YYYYYYYYYY"
+- extArabicIndicDigits_06F0: "YYYYYYYYYY"
+- arabicSeparators_066B_066C: "YY"
+- symbols_TM_R_deg_x_endash_emdash_quotes_ellipsis_bullet: "YYYYYYYYYYYY"
+- westernDigits_tabularByDefault: false
+- westernDigitWidths: [502, 353, 446, 441, 458, 448, 463, 423, 462, 463]
+- arabicIndicDigits_tabularByDefault: false
+- tnum_scripts: ["DFLT", "arab", "latn"]
+- lnum_scripts: ["DFLT", "arab", "latn"]
+- onum_scripts: []
+- pnum_scripts: ["DFLT", "arab", "latn"]
+- locl_scripts: ["arab"]
+- scripts: ["DFLT", "arab", "latn"]
+- GSUB: ["aalt", "ccmp", "fina", "frac", "init", "liga", "lnum", "locl", "medi", "ordn", "pnum", "rlig", "ss01", "ss02", "ss03", "sups", "tnum"]
+- GPOS: ["kern", "mark", "mkmk"]
+- typoAsc: 869
+- typoDesc: -459
+- typoLineGap: 0
+- hheaAsc: 869
+- hheaDesc: -459
+- useTypoMetrics: true
+- copyright: "Copyright 2024 The Zain Project Authors (https://github.com/googlefonts/zain)"
+- license_url: "https://openfontlicense.org"
+- manufacturer_nameID8: "Mobile Telecommunications Company (Zain), 2024"
+- designer_nameID9: "Zain,Boutros"
+

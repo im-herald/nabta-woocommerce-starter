@@ -1,0 +1,186 @@
+/* WooChat bridge: maps the plugin's --woochat-* tokens to the theme tokens and docks the launcher.
+   The plugin ships its CSS inside the `woochat` cascade layer, which is declared before the theme
+   layers, so these `pages` rules win without !important.
+   Layer order today (tokens.css line 1): woochat < tokens < base < components < layout < pages.
+   Consequence: the theme's base reset `button { background: none; border: 0; padding: 0; color: inherit }`
+   also outranks the plugin's own button rules, so every WooChat control that needs a fill, border or
+   padding is restated below (launcher, text buttons, guest prompt, rating, send). */
+@layer pages {
+	:root {
+		--woochat-accent: var(--primary);
+		--woochat-accent-hover: var(--primary-hover);
+		--woochat-accent-ink: var(--primary-ink);
+		--woochat-accent-light: var(--primary-soft-2);
+		--woochat-accent-subtle: var(--primary-soft);
+		--woochat-success: var(--ok);
+		--woochat-warning: var(--warn);
+		--woochat-danger: var(--danger);
+		--woochat-ai: var(--info);
+		--woochat-text-900: var(--ink);
+		--woochat-text-700: var(--ink-2);
+		--woochat-text-600: var(--ink-2);
+		--woochat-text-500: var(--ink-3);
+		--woochat-text-400: var(--ink-3);
+		--woochat-text-300: var(--ink-4);
+		--woochat-border: var(--line);
+		--woochat-border-subtle: var(--well-2);
+		--woochat-border-strong: var(--line-strong);
+		--woochat-surface: var(--surface);
+		--woochat-surface-raised: var(--well);
+		--woochat-page-bg: var(--well);
+		--woochat-shadow-raise: var(--shadow-1);
+		--woochat-shadow-float: var(--shadow-2);
+		--woochat-shadow-lift: var(--shadow-2);
+		--woochat-shadow-widget: var(--shadow-3);
+		--woochat-radius-sm: var(--r-sm);
+		--woochat-radius-md: var(--r);
+		--woochat-radius-lg: var(--r-lg);
+		--woochat-radius-xl: var(--r-xl);
+		--woochat-radius-full: var(--r-pill);
+		--woochat-duration-fast: var(--t-fast);
+		--woochat-duration-normal: var(--t);
+		--woochat-duration-smooth: var(--t-slow);
+		--woochat-ease-default: var(--ease-out);
+		--woochat-ease-spring: var(--ease-spring);
+		--woochat-font: var(--font-text);
+		--woochat-font-display: var(--font-display);
+		--woochat-text-base: var(--fs-sm);
+		--woochat-text-sm: var(--fs-xs);
+		--woochat-control: var(--control-h);
+		--woochat-launcher-size: 56px;
+		--woochat-offset-x: var(--s-5);
+		--woochat-offset-y: var(--s-5);
+		--woochat-panel-width: 390px;
+		--woochat-panel-height: 640px;
+		--woochat-z: 1100; /* above the sticky header (900), bottom nav (910) and mega panels (940); under toasts (1200) and <dialog> drawers */
+	}
+
+	/* ---------- Launcher states (closed online / closed offline / open) ----------
+	   Closed + online: brand fill, white glyph. Closed + offline: ink-2 disc, white glyph.
+	   Open (either): surface disc with the ink close glyph, so the "×" reads on both
+	   backgrounds and the open launcher looks the same whether the team is online or not. */
+	.woochat-widget__bubble {
+		background: var(--primary);
+		color: var(--primary-ink);
+		border: 0;
+		padding: 0;
+		box-shadow: var(--shadow-primary);
+	}
+	.woochat-widget__bubble:hover { background: var(--primary-hover); box-shadow: var(--shadow-2); }
+	.woochat-widget__bubble--offline { background: var(--ink-2); color: var(--surface); box-shadow: var(--shadow-2); }
+	.woochat-widget__bubble--offline:hover { background: var(--ink); }
+	.woochat-widget__bubble--open,
+	.woochat-widget__bubble--open:hover,
+	.woochat-widget__bubble--offline.woochat-widget__bubble--open,
+	.woochat-widget__bubble--offline.woochat-widget__bubble--open:hover {
+		background: var(--surface);
+		color: var(--ink);
+		border: 1px solid var(--line);
+		box-shadow: var(--shadow-2);
+	}
+	.woochat-widget__bubble--open:hover,
+	.woochat-widget__bubble--offline.woochat-widget__bubble--open:hover { background: var(--well); }
+	.woochat-widget__bubble-badge { background: var(--accent); color: var(--accent-ink); font-family: var(--font-display); }
+
+	/* ---------- Controls the base button reset would strip ---------- */
+	.woochat-widget__button,
+	.woochat-widget__guest-prompt-skip,
+	.woochat-widget__guest-prompt-continue {
+		padding: 0 var(--s-4);
+		border: 1px solid var(--line-strong);
+		background: var(--surface);
+		color: var(--ink);
+		font-size: var(--fs-sm);
+	}
+	.woochat-widget__button:hover,
+	.woochat-widget__guest-prompt-skip:hover { background: var(--well); border-color: var(--ink-3); }
+	.woochat-widget__button--primary,
+	.woochat-widget__guest-prompt-continue {
+		background: var(--primary);
+		border-color: var(--primary);
+		color: var(--primary-ink);
+		box-shadow: var(--shadow-primary);
+	}
+	.woochat-widget__button--primary:hover,
+	.woochat-widget__guest-prompt-continue:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+	.woochat-widget__status-action { padding-inline: var(--s-3); font-size: var(--fs-xs); }
+	.woochat-widget__order-card-actions .woochat-widget__button { padding-inline: var(--s-3); font-size: var(--fs-xs); }
+	.woochat-widget__rating-btn { padding: 0; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-2); }
+	.woochat-widget__rating-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft-2); }
+	.woochat-widget__send-btn { padding: 0; border: 0; background: var(--primary); color: var(--primary-ink); }
+	.woochat-widget__send-btn:hover { background: var(--primary-hover); }
+	.woochat-widget__upload-btn,
+	.woochat-widget__header-close { padding: 0; border: 0; background: transparent; color: var(--ink-2); }
+	.woochat-widget__upload-btn:hover,
+	.woochat-widget__header-close:hover { background: var(--well); color: var(--ink); }
+	.woochat-widget__new-messages { padding: 0 var(--s-4); border: 0; background: var(--ink); color: var(--surface); }
+
+	/* Header and thread typography follow the theme scale. */
+	.woochat-widget__title { font-size: var(--fs); }
+	.woochat-widget__header-status { font-size: var(--fs-xs); }
+	.woochat-widget__message-bubble { font-size: var(--fs-sm); line-height: 1.6; }
+	.woochat-widget__message--system .woochat-widget__message-bubble { font-size: var(--fs-xs); }
+	.woochat-widget__message-meta { font-size: 12px; color: var(--ink-3); }
+	.woochat-widget__empty-title { font-size: var(--fs-md); }
+
+	/* The sale accent is reserved for discounts: unread uses it only as the count badge. */
+	.woochat-widget__history-status--open { background: var(--primary-soft); color: var(--primary); }
+
+	/* Tablet: narrower panel inside the viewport. */
+	@media (max-width: 1023px) {
+		:root { --woochat-panel-height: 580px; }
+	}
+
+	/* Mobile: the launcher docks above the bottom navigation; the open panel is a full-height sheet
+	   with its own close button, so it never sits on top of the checkout "confirm order" button. */
+	@media (max-width: 767px) {
+		:root {
+			--woochat-offset-x: var(--s-4);
+			--woochat-offset-y: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + var(--s-4));
+			--woochat-launcher-size: 52px;
+		}
+
+		/* Product page: product.js adds body.has-product-sticky while the sticky buy bar is shown.
+		   The bar sits on the bottom nav and measures 88px at 390px wide (1px top border + 8px padding
+		   + 64px min-height row that grows to ~72px with the two-line name/price block + 8px padding;
+		   verified: top 516 / bottom 604 in a 664px viewport). The plugin positions the launcher with
+		   `bottom: var(--woochat-offset-y)`, so the variable is redefined on <body> (closer than :root,
+		   same layer) instead of fighting the rule itself: 60px nav + 88px bar + 16px gap = launcher
+		   bottom 164px above the viewport edge, i.e. the 52px disc spans y 448-500 and clears the
+		   bar's top edge (516) by 16px. */
+		body.has-product-sticky {
+			--woochat-offset-y: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 88px + var(--s-4));
+		}
+
+		.woochat-widget__panel,
+		#woochat-widget-root[dir="rtl"] .woochat-widget__panel,
+		#woochat-widget-root[data-position="bottom-left"] .woochat-widget__panel {
+			inset: 0;
+			width: 100%;
+			max-width: none;
+			height: 100dvh;
+			max-height: none;
+			border-radius: 0;
+			border: 0;
+			transform: translateY(24px);
+		}
+
+		.woochat-widget__panel--open { transform: none; }
+		.woochat-widget-root--open .woochat-widget__bubble { display: none; }
+		.woochat-widget__header { padding-top: calc(var(--s-3) + env(safe-area-inset-top, 0px)); }
+
+		/* Checkout and cart already offer the bottom-nav chat button; the floating launcher would crowd the sticky CTA. */
+		body.nabta-checkout .woochat-widget__bubble,
+		body.nabta-auth .woochat-widget__bubble,
+		body.home .woochat-widget__bubble, /* the bottom nav already carries the chat entry on the homepage */
+		body.woocommerce-cart .woochat-widget__bubble { display: none; } /* auth: the disc covered the remember-me row on phones */
+	}
+
+	/* Body scroll lock while the sheet is open on small screens. */
+	@media (max-width: 767px) {
+		html.woochat-open, html.woochat-open body { overflow: hidden; }
+	}
+
+	/* Bottom-nav unread dot (data-nabta-chat-unread) is shown by the theme script from woochat:unread. */
+	.bottom-nav__item[data-nabta-chat][aria-expanded="true"] { color: var(--primary); }
+}

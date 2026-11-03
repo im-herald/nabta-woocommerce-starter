@@ -1,0 +1,142 @@
+[
+    {
+        "slug": "sample-page",
+        "title": "Sample Page",
+        "content": "<!-- wp:paragraph -->\n<p>This is an example page. It's different from a blog post because it will stay in one place and will show up in your site navigation (in most themes). Most people start with an About page that introduces them to potential site visitors. It might say something like this:</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\">\n<!-- wp:paragraph -->\n<p>Hi there! I'm a bike messenger by day, aspiring actor by night, and this is my website. I live in Los Angeles, have a great dog named Jack, and I like pi&#241;a coladas. (And gettin' caught in the rain.)</p>\n<!-- /wp:paragraph -->\n</blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:paragraph -->\n<p>...or something like this:</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\">\n<!-- wp:paragraph -->\n<p>The XYZ Doohickey Company was founded in 1971, and has been providing quality doohickeys to the public ever since. Located in Gotham City, XYZ employs over 2,000 people and does all kinds of awesome things for the Gotham community.</p>\n<!-- /wp:paragraph -->\n</blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:paragraph -->\n<p>As a new WordPress user, you should go to <a href=\"http://store-demo.local/wp-admin/\">your dashboard</a> to delete this page and create new pages for your content. Have fun!</p>\n<!-- /wp:paragraph -->",
+        "status": "draft",
+        "template": "",
+        "menu_order": 0,
+        "parent": "",
+        "setup_hash": ""
+    },
+    {
+        "slug": "checkout",
+        "title": "إتمام الطلب",
+        "content": "[woocommerce_checkout]",
+        "status": "publish",
+        "template": "",
+        "menu_order": 0,
+        "parent": "",
+        "setup_hash": ""
+    },
+    {
+        "slug": "contact",
+        "title": "اتصل بنا",
+        "content": "<p class=\"lead\">راسلنا من النموذج أدناه أو استخدم بيانات التواصل المعلنة، ونرد خلال ساعات العمل.</p>\n[nabta_contact_details]\n[nabta_contact title=\"أرسل رسالة\"]\n",
+        "status": "publish",
+        "template": "",
+        "menu_order": 0,
+        "parent": "",
+        "setup_hash": "ba32a0ac3b5a341b97d121b5c489e9e3"
+    },
+    {
+        "slug": "faq",
+        "title": "الأسئلة الشائعة",
+        "content": "<p>إجابات مختصرة عن أكثر الأسئلة التي تصلنا. لم تجد سؤالك؟ راسلنا من صفحة <a href=\"/contact/\">اتصل بنا</a> أو عبر الدردشة في المتجر.</p>\n<div class=\"nabta-faq__list\">\n<details name=\"faq\"><summary>كيف أطلب من المتجر؟</summary><div><p>اختر المنتج، حدد الخيارات إن وجدت (مثل اللون أو السعة)، ثم اضغط «أضف إلى السلة». من السلة اضغط «إتمام الطلب»، أدخل بيانات التوصيل واختر طريقة الشحن ثم «تأكيد الطلب». ستصلك رسالة تأكيد على بريدك الإلكتروني.</p></div></details>\n<details name=\"faq\"><summary>هل أحتاج إلى حساب للشراء؟</summary><div><p>لا. يمكنك الطلب كزائر. إنشاء حساب اختياري ويتيح لك متابعة طلباتك وحفظ عناوينك.</p></div></details>\n<details name=\"faq\"><summary>ما طرق الدفع المتاحة؟</summary><div><p>الدفع عند الاستلام نقداً للمندوب. طرق الدفع تظهر دائماً في خطوة إتمام الطلب كما هي مفعّلة فعلياً في المتجر.</p></div></details>\n<details name=\"faq\"><summary>إلى أين توصلون وكم تكلفة الشحن؟</summary><div><p>نوصّل إلى جميع محافظات مصر. تكلفة الشحن وخيار الاستلام من الفرع تظهر في السلة وفي إتمام الطلب بعد اختيار المحافظة، وتُطبق قاعدة الشحن المجاني تلقائياً عند بلوغ الحد المعلن.</p></div></details>\n<details name=\"faq\"><summary>كيف أتابع طلبي؟</summary><div><p>من صفحة <a href=\"/order-tracking/\">تتبع الطلب</a> بإدخال رقم الطلب والبريد الإلكتروني، أو من «طلباتي» داخل حسابك.</p></div></details>\n<details name=\"faq\"><summary>هل يمكنني استخدام كود خصم؟</summary><div><p>نعم. أدخل الكود في خانة «كود الخصم» في السلة أو في إتمام الطلب. إذا كان الكود منتهياً أو لا تنطبق شروطه ستظهر رسالة توضح السبب.</p></div></details>\n<details name=\"faq\"><summary>ما سياسة الاسترجاع؟</summary><div><p>اقرأ التفاصيل والشروط في صفحة <a href=\"/refund_returns/\">سياسة الاسترجاع والاستبدال</a>.</p></div></details>\n<details name=\"faq\"><summary>هل الصور حقيقية للمنتجات؟</summary><div><p>الصور التي تحمل علامة «صورة توضيحية» تُعرض للتوضيح ولا تمثل بالضرورة اللون أو الطراز المحدد. راجع وصف المنتج ومواصفاته قبل الشراء.</p></div></details>\n<details name=\"faq\"><summary>كيف أتواصل مع الدعم؟</summary><div><p>عبر زر الدردشة أسفل الصفحة، أو من صفحة <a href=\"/contact/\">اتصل بنا</a>، أو بالهاتف خلال ساعات العمل المعلنة.</p></div></details>\n<details name=\"faq\"><summary>كيف تُحفظ بياناتي؟</summary><div><p>نستخدم بيانات الطلب لإتمامه فقط كما هو موضح في <a href=\"/privacy-policy/\">سياسة الخصوصية</a>.</p></div></details>\n</div>\n",
+        "status": "publish",
+        "template": "",
+        "menu_order": 0,
+        "parent": "",
+        "setup_hash": "5850970594fb57f705977ea1344d0748"
+    },
+    {
+        "slug": "home-demo",
+        "title": "الرئيسية",
+        "content": "[nabta_demo_notice]\n[nabta_hero]\n[nabta_categories title=\"تسوق حسب القسم\"]\n[nabta_spotlight title=\"صفقة الأسبوع\"]\n[nabta_products type=\"sale\" limit=\"4\" title=\"عروض اليوم\" id=\"offers\"]\n[nabta_products type=\"new\" limit=\"4\" title=\"وصل حديثاً\"]\n[nabta_trust]\n[nabta_banner title=\"لابتوبات للعمل والدراسة\" text=\"اختر من اللابتوبات المتاحة حالياً للعمل والدراسة.\" label=\"تصفح اللابتوبات\" cat=\"laptops\" image_file=\"nabta-laptop-illustrative.jpg\" note=\"صورة توضيحية\"]\n[nabta_products type=\"category\" cat=\"mobiles\" limit=\"4\" title=\"الموبايلات\"]\n[nabta_brands title=\"الماركات\"]\n[nabta_whyus]\n[nabta_faq limit=\"4\"]\n[nabta_quicklinks]\n",
+        "status": "publish",
+        "template": "",
+        "menu_order": 0,
+        "parent": "",
+        "setup_hash": "94e3cb71acf36774a0e4c21234823e82"
+    },
+    {
+        "slug": "cart",
+        "title": "السلة",
+        "content": "[woocommerce_cart]",
+        "status": "publish",
+        "template": "",
+        "menu_order": 0,
+        "parent": "",
+        "setup_hash": ""
+    },
+    {
+        "slug": "terms",
+        "title": "الشروط والأحكام",
+        "content": "<p class=\"lead\">باستخدامك متجر نَبْضة وإتمام طلب فيه فأنت توافق على الشروط التالية.</p>\n<h2>الأسعار والتوفر</h2>\n<p>الأسعار بالجنيه المصري وتشمل الضرائب المطبقة. قد تتغير الأسعار دون إشعار، ويُعتمد السعر الظاهر عند تأكيد الطلب. التوفر يُعرض من المخزون الفعلي؛ وإن تعذر توفير منتج بعد الطلب نتواصل معك لإلغائه أو استبداله.</p>\n<h2>الطلب والتأكيد</h2>\n<p>يُعد الطلب مؤكداً بعد استلامك رسالة التأكيد. يحق لنا إلغاء الطلب في حالات الاشتباه في الاحتيال أو الخطأ الواضح في السعر، مع إخطارك بذلك.</p>\n<h2>التوصيل</h2>\n<p>تُحدد تكلفة التوصيل ومدته حسب المحافظة وطريقة الشحن المختارة عند إتمام الطلب. تأكد من صحة العنوان ورقم الهاتف لتجنب تأخر التسليم.</p>\n<h2>الدفع</h2>\n<p>الدفع عند الاستلام نقداً للمندوب. أي طريقة دفع أخرى تظهر في خطوة إتمام الطلب فقط عندما تكون مفعّلة فعلياً.</p>\n<h2>الاسترجاع والضمان</h2>\n<p>تنطبق <a href=\"/refund_returns/\">سياسة الاسترجاع والاستبدال</a>. شروط ضمان كل منتج موضحة في صفحته أو في مستندات العبوة.</p>\n<h2>الحسابات</h2>\n<p>أنت مسؤول عن سرية بيانات دخولك. يمكنك تعديل بياناتك أو طلب حذف حسابك في أي وقت.</p>\n<p class=\"nabta-note\">هذا نموذج شروط يجب مراجعته قانونياً وتعديله قبل الإطلاق.</p>\n",
+        "status": "publish",
+        "template": "",
+        "menu_order": 0,
+        "parent": "",
+        "setup_hash": "082a80d0dd661cd50fcba23f31b78d84"
+    },
+    {
+        "slug": "shop",
+        "title": "المتجر",
+        "content": "",
+        "status": "publish",
+        "template": "",
+        "menu_order": 0,
+        "parent": "",
+        "setup_hash": ""
+    },
+    {
+        "slug": "wishlist",
+        "title": "المفضلة",
+        "content": "[ti_wishlistsview]",
+        "status": "publish",
+        "template": "",
+        "menu_order": 0,
+        "parent": "",
+        "setup_hash": ""
+    },
+    {
+        "slug": "order-tracking",
+        "title": "تتبع الطلب",
+        "content": "<p class=\"lead\">أدخل رقم الطلب والبريد الإلكتروني المستخدم عند الشراء لعرض حالة طلبك.</p>\n[woocommerce_order_tracking]\n<p class=\"nabta-note\">لديك حساب؟ تجد كل طلباتك في <a href=\"/my-account/orders/\">طلباتي</a>.</p>\n",
+        "status": "publish",
+        "template": "",
+        "menu_order": 0,
+        "parent": "",
+        "setup_hash": "17b8db39ff7af0b5fb2abeeb59292329"
+    },
+    {
+        "slug": "my-account",
+        "title": "حسابي",
+        "content": "[woocommerce_my_account]",
+        "status": "publish",
+        "template": "",
+        "menu_order": 0,
+        "parent": "",
+        "setup_hash": ""
+    },
+    {
+        "slug": "refund_returns",
+        "title": "سياسة الاسترجاع والاستبدال",
+        "content": "<p class=\"lead\">نريدك راضياً عن مشترياتك من نَبْضة. إليك شروط الاسترجاع والاستبدال وخطواتهما.</p>\n<h2>المدة</h2>\n<p>يمكنك طلب الاسترجاع أو الاستبدال خلال 14 يوماً من تاريخ الاستلام.</p>\n<h2>الشروط</h2>\n<ul>\n<li>أن يكون المنتج بحالته الأصلية مع العبوة وكل الملحقات والفاتورة.</li>\n<li>ألا تكون هناك آثار استخدام أو تلف غير ناتج عن عيب صناعة.</li>\n<li>المنتجات التي فُتح ختمها الصحي (مثل سماعات الأذن الداخلية) تُستبدل فقط في حالة العيب الصناعي.</li>\n</ul>\n<h2>الخطوات</h2>\n<ol>\n<li>تواصل معنا من صفحة <a href=\"/contact/\">اتصل بنا</a> أو عبر الدردشة مع رقم الطلب وسبب الطلب.</li>\n<li>نحدد معك موعد الاستلام من عنوانك أو تسليم المنتج في الفرع.</li>\n<li>بعد الفحص، يُرد المبلغ بنفس طريقة الدفع أو يُستبدل المنتج خلال مدة الفحص المعلنة.</li>\n</ol>\n<h2>تكلفة الشحن</h2>\n<p>في حالة العيب الصناعي أو الخطأ في الطلب نتحمل تكلفة الشحن. في غير ذلك يتحمل العميل تكلفة شحن الإرجاع.</p>\n<p class=\"nabta-note\">هذا نموذج سياسة يجب مراجعته وتعديله ليطابق التزاماتك الفعلية قبل الإطلاق.</p>\n",
+        "status": "publish",
+        "template": "",
+        "menu_order": 0,
+        "parent": "",
+        "setup_hash": "eb3393a1342e7897eeb92b0317940719"
+    },
+    {
+        "slug": "privacy-policy",
+        "title": "سياسة الخصوصية",
+        "content": "<p class=\"lead\">توضح هذه السياسة ما نجمعه من بيانات عند استخدامك متجر نَبْضة، ولماذا، وكيف نحفظها.</p>\n<h2>البيانات التي نجمعها</h2>\n<ul>\n<li><strong>بيانات الطلب:</strong> الاسم، رقم الهاتف، البريد الإلكتروني، عنوان التوصيل، وتفاصيل المنتجات المطلوبة.</li>\n<li><strong>بيانات الحساب:</strong> عند إنشاء حساب نحفظ بيانات الدخول والعناوين التي تختار حفظها.</li>\n<li><strong>الدردشة:</strong> محتوى محادثاتك مع فريق الدعم واسمك وبريدك إن أدخلتهما، لربط المحادثة بطلبك عند الحاجة.</li>\n<li><strong>بيانات تقنية:</strong> ملفات تعريف الارتباط الضرورية لعمل السلة وتسجيل الدخول، وسجلات الخادم الأساسية.</li>\n</ul>\n<h2>لماذا نستخدمها</h2>\n<p>لمعالجة طلبك وتوصيله، والرد على استفساراتك، وتحسين تجربة الاستخدام. لا نبيع بياناتك ولا نشاركها إلا مع من يلزم لإتمام الطلب (مثل مندوب التوصيل) أو عند طلب الجهات المختصة قانوناً.</p>\n<h2>مدة الحفظ</h2>\n<p>نحتفظ ببيانات الطلبات للمدة التي تقتضيها المحاسبة والضمان، وبمحادثات الدعم للمدة اللازمة لمتابعة الاستفسار، ثم تُحذف أو تُخفى هويتها.</p>\n<h2>حقوقك</h2>\n<p>يمكنك طلب نسخة من بياناتك أو تصحيحها أو حذفها بمراسلتنا من صفحة <a href=\"/contact/\">اتصل بنا</a>. يمكنك أيضاً تعديل بيانات حسابك وعناوينك من صفحة حسابي.</p>\n<p class=\"nabta-note\">هذا نموذج سياسة يجب مراجعته وتعديله ليطابق الوضع الفعلي لمتجرك قبل الإطلاق.</p>\n",
+        "status": "publish",
+        "template": "",
+        "menu_order": 0,
+        "parent": "",
+        "setup_hash": "00d96e3150307562788d99e3d31531f2"
+    },
+    {
+        "slug": "about",
+        "title": "عن نَبْضة",
+        "content": "<p class=\"lead\">نَبْضة متجر إلكترونيات للسوق المصري: موبايلات ولابتوبات وسماعات وإكسسوارات، بأسعار معلنة بالجنيه المصري وتوصيل لكل المحافظات.</p>\n<h2>ما الذي نلتزم به</h2>\n<ul>\n<li><strong>سعر واضح:</strong> السعر الظاهر على المنتج هو ما تدفعه، ويظهر إجمالي الشحن قبل تأكيد الطلب.</li>\n<li><strong>مخزون حقيقي:</strong> حالة التوفر تُعرض من المخزون الفعلي، وإن نفد المنتج نقول ذلك.</li>\n<li><strong>دعم مباشر:</strong> فريق الدعم يرد عبر الدردشة داخل المتجر وعبر الهاتف في ساعات العمل.</li>\n<li><strong>سياسات معلنة:</strong> الاسترجاع والاستبدال والخصوصية والشروط مكتوبة في صفحات مستقلة يمكنك قراءتها قبل الشراء.</li>\n</ul>\n<h2>كيف نعمل</h2>\n<p>نُدرج المنتجات بوصف ومواصفات واضحة، ونعرض الصور التوضيحية بعلامة صريحة عندما لا تمثل الصورة الطراز أو اللون المحدد. تصلك رسالة تأكيد عند إنشاء الطلب وعند تغيّر حالته.</p>\n<p class=\"nabta-note\">هذا النص نموذج قابل للتعديل من لوحة التحكم (الصفحات) ليعكس قصة متجرك الفعلية.</p>\n",
+        "status": "publish",
+        "template": "",
+        "menu_order": 0,
+        "parent": "",
+        "setup_hash": "4dfd1f1835b9b56586ecd4eefc50d896"
+    }
+]

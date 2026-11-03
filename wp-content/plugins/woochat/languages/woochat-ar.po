@@ -1,0 +1,1470 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: WooCHAT 1.0.1\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+"X-Generator: build-woochat-ar.py\n"
+
+#. Plugin Name of the plugin
+#: woochat.php
+msgid "WooCHAT — Live Support"
+msgstr "ووتشات — الدعم المباشر"
+
+#. Description of the plugin
+#: woochat.php
+msgid "Live chat support widget for WooCommerce stores"
+msgstr "ودجة دردشة ودعم مباشر لمتاجر ووكومرس"
+
+#. Author of the plugin
+#: woochat.php
+msgid "WooCHAT"
+msgstr "ووتشات"
+
+#: admin/class-woochat-admin.php:89
+#: admin/class-woochat-admin.php:90
+#: admin/class-woochat-admin.php:226
+msgid "Live Chat"
+msgstr "الدردشة المباشرة"
+
+#: admin/class-woochat-admin.php:100
+#: admin/class-woochat-admin.php:101
+#: admin/views/page-inbox.php:13
+msgid "Inbox"
+msgstr "صندوق الوارد"
+
+#: admin/class-woochat-admin.php:109
+#: admin/class-woochat-admin.php:110
+msgid "Conversations"
+msgstr "المحادثات"
+
+#: admin/class-woochat-admin.php:118
+#: admin/class-woochat-admin.php:119
+msgid "Settings"
+msgstr "الإعدادات"
+
+#: admin/class-woochat-admin.php:221
+#: admin/class-woochat-admin.php:296
+msgid "New message"
+msgstr "رسالة جديدة"
+
+#: admin/class-woochat-admin.php:222
+#: admin/class-woochat-admin.php:297
+msgid "View"
+msgstr "عرض"
+
+#. translators: %s: customer name
+#: admin/class-woochat-admin.php:224
+#, php-format
+msgid "View conversation with %s"
+msgstr "عرض المحادثة مع %s"
+
+#: admin/class-woochat-admin.php:225
+#: admin/class-woochat-admin.php:298
+#: admin/class-woochat-conversation.php:83
+#: includes/class-woochat-notifications.php:93
+msgid "Guest"
+msgstr "زائر"
+
+#: admin/class-woochat-admin.php:244
+msgid "Search conversations…"
+msgstr "ابحث في المحادثات…"
+
+#: admin/class-woochat-admin.php:245
+msgid "Last activity"
+msgstr "آخر نشاط"
+
+#: admin/class-woochat-admin.php:246
+msgid "Oldest first"
+msgstr "الأقدم أولاً"
+
+#: admin/class-woochat-admin.php:247
+#: admin/views/page-inbox.php:89
+msgid "Unread"
+msgstr "غير مقروء"
+
+#: admin/class-woochat-admin.php:248
+#: admin/views/page-inbox.php:74
+msgid "All"
+msgstr "الكل"
+
+#: admin/class-woochat-admin.php:249
+#: admin/class-woochat-admin.php:317
+#: admin/views/page-conversation.php:13
+#: admin/views/page-inbox.php:75
+#: admin/views/page-settings.php:255
+#: public/class-woochat-public.php:252
+msgid "Open"
+msgstr "مفتوحة"
+
+#: admin/class-woochat-admin.php:250
+#: admin/class-woochat-admin.php:265
+#: admin/class-woochat-admin.php:319
+#: admin/views/page-conversation.php:15
+#: admin/views/page-conversation.php:65
+msgid "Waiting for customer"
+msgstr "بانتظار العميل"
+
+#: admin/class-woochat-admin.php:251
+#: admin/class-woochat-admin.php:318
+#: admin/views/page-conversation.php:14
+#: public/class-woochat-public.php:249
+msgid "Pending close"
+msgstr "بانتظار الإغلاق"
+
+#: admin/class-woochat-admin.php:252
+#: admin/class-woochat-admin.php:320
+#: admin/views/page-conversation.php:16
+#: admin/views/page-inbox.php:78
+#: public/class-woochat-public.php:251
+msgid "Closed"
+msgstr "مغلقة"
+
+#: admin/class-woochat-admin.php:253
+msgid "AI-handled"
+msgstr "تمت معالجتها بالذكاء الاصطناعي"
+
+#: admin/class-woochat-admin.php:254
+#: admin/views/page-inbox.php:100
+msgid "No conversations found."
+msgstr "لا توجد محادثات."
+
+#: admin/class-woochat-admin.php:255
+msgid "Could not load conversations. Retrying…"
+msgstr "تعذر تحميل المحادثات. جارٍ إعادة المحاولة…"
+
+#: admin/class-woochat-admin.php:256
+msgid "The message could not be sent."
+msgstr "تعذر إرسال الرسالة."
+
+#: admin/class-woochat-admin.php:257
+msgid "The file could not be uploaded. Check the size and type."
+msgstr "تعذر رفع الملف. تحقق من الحجم والنوع."
+
+#: admin/class-woochat-admin.php:258
+#: admin/views/page-conversation.php:43
+msgid "Load older messages"
+msgstr "تحميل الرسائل الأقدم"
+
+#: admin/class-woochat-admin.php:259
+#: admin/class-woochat-admin.php:260
+#: admin/views/page-conversation.php:51
+msgid "Internal note"
+msgstr "ملاحظة داخلية"
+
+#: admin/class-woochat-admin.php:261
+#: admin/views/page-conversation.php:53
+msgid "Type your reply…"
+msgstr "اكتب ردك…"
+
+#: admin/class-woochat-admin.php:262
+#: admin/views/page-conversation.php:58
+#: public/class-woochat-public.php:216
+msgid "Send"
+msgstr "إرسال"
+
+#: admin/class-woochat-admin.php:263
+#: admin/views/page-conversation.php:55
+msgid "Attach file"
+msgstr "إرفاق ملف"
+
+#: admin/class-woochat-admin.php:264
+#: admin/views/page-conversation.php:64
+#: admin/views/page-settings.php:256
+msgid "Close"
+msgstr "إغلاق"
+
+#: admin/class-woochat-admin.php:266
+#: admin/views/page-conversation.php:67
+msgid "Reopen"
+msgstr "إعادة فتح"
+
+#: admin/class-woochat-admin.php:267
+#: admin/views/page-conversation.php:66
+msgid "Accept close request"
+msgstr "قبول طلب الإغلاق"
+
+#: admin/class-woochat-admin.php:268
+#: admin/views/partials/agent-assignment.php:13
+msgid "Assigned to"
+msgstr "مُسندة إلى"
+
+#: admin/class-woochat-admin.php:269
+#: admin/views/partials/agent-assignment.php:15
+msgid "Unassigned"
+msgstr "غير مُسندة"
+
+#: admin/class-woochat-admin.php:270
+msgid "Assignment saved."
+msgstr "تم حفظ الإسناد."
+
+#: admin/class-woochat-admin.php:271
+#: admin/views/partials/order-sidebar.php:15
+msgid "Order history"
+msgstr "سجل الطلبات"
+
+#: admin/class-woochat-admin.php:272
+#: admin/views/partials/order-sidebar.php:68
+msgid "No order history available."
+msgstr "لا يوجد سجل طلبات."
+
+#: admin/class-woochat-admin.php:273
+#: admin/views/partials/order-sidebar.php:58
+msgid "Order history is unavailable for guest customers."
+msgstr "سجل الطلبات غير متاح للزوار."
+
+#: admin/class-woochat-admin.php:274
+#: admin/views/partials/order-sidebar.php:52
+msgid "Send confirmation card"
+msgstr "إرسال بطاقة تأكيد"
+
+#: admin/class-woochat-admin.php:275
+msgid "Confirmation card sent."
+msgstr "تم إرسال بطاقة التأكيد."
+
+#: admin/class-woochat-admin.php:276
+msgid "Dismiss"
+msgstr "تجاهل"
+
+#: admin/class-woochat-admin.php:277
+#: admin/views/page-conversation.php:36
+msgid "Customer is typing…"
+msgstr "العميل يكتب…"
+
+#: admin/class-woochat-admin.php:278
+#: public/class-woochat-public.php:220
+msgid "Read"
+msgstr "تمت القراءة"
+
+#: admin/class-woochat-admin.php:279
+#: admin/views/page-conversation.php:23
+msgid "Back to inbox"
+msgstr "العودة إلى صندوق الوارد"
+
+#: admin/class-woochat-admin.php:280
+#: admin/views/page-inbox.php:101
+msgid "AI-handled conversations will be available in a future phase."
+msgstr "المحادثات المعالجة بالذكاء الاصطناعي ستتوفر في مرحلة لاحقة."
+
+#: admin/class-woochat-admin.php:281
+msgid "Open chats"
+msgstr "المحادثات المفتوحة"
+
+#: admin/class-woochat-admin.php:282
+msgid "Average first response today"
+msgstr "متوسط أول رد اليوم"
+
+#: admin/class-woochat-admin.php:283
+msgid "Closed today"
+msgstr "أُغلقت اليوم"
+
+#: admin/class-woochat-admin.php:284
+msgid "Agent performance"
+msgstr "أداء الوكلاء"
+
+#: admin/class-woochat-admin.php:285
+#: admin/views/page-inbox.php:69
+msgid "Ratings"
+msgstr "التقييمات"
+
+#: admin/class-woochat-admin.php:286
+msgid "just now"
+msgstr "الآن"
+
+#. translators: %d: number of minutes
+#: admin/class-woochat-admin.php:288
+#, php-format
+msgid "%d min ago"
+msgstr "قبل %d دقيقة"
+
+#. translators: %d: number of hours
+#: admin/class-woochat-admin.php:290
+#, php-format
+msgid "%d h ago"
+msgstr "قبل %d ساعة"
+
+#. translators: %d: number of days
+#: admin/class-woochat-admin.php:292
+#, php-format
+msgid "%d d ago"
+msgstr "قبل %d يوم"
+
+#. translators: 1: minutes, 2: seconds
+#: admin/class-woochat-admin.php:294
+#: admin/views/page-inbox.php:28
+#, php-format
+msgid "%1$d min %2$d s"
+msgstr "%1$d د %2$d ث"
+
+#: admin/class-woochat-admin.php:295
+msgid "File uploaded"
+msgstr "تم رفع الملف"
+
+#: admin/class-woochat-admin.php:299
+msgid "Agent"
+msgstr "وكيل الدعم"
+
+#: admin/class-woochat-admin.php:300
+#: public/class-woochat-public.php:258
+msgid "You"
+msgstr "أنت"
+
+#: admin/class-woochat-admin.php:301
+#: public/class-woochat-public.php:261
+msgid "Order"
+msgstr "الطلب"
+
+#: admin/class-woochat-admin.php:302
+#: public/class-woochat-public.php:263
+msgid "Total"
+msgstr "الإجمالي"
+
+#: admin/class-woochat-admin.php:303
+#: public/class-woochat-public.php:264
+msgid "Status"
+msgstr "الحالة"
+
+#: admin/class-woochat-admin.php:304
+msgid "Customer confirmed this order."
+msgstr "أكد العميل أن هذا طلبه."
+
+#: admin/class-woochat-admin.php:305
+msgid "Customer said this is not their order."
+msgstr "قال العميل إن هذا ليس طلبه."
+
+#: admin/class-woochat-admin.php:306
+msgid "Waiting for the customer to confirm."
+msgstr "بانتظار تأكيد العميل."
+
+#. translators: 1: order number, 2: date, 3: items, 4: total
+#: admin/class-woochat-admin.php:308
+#, php-format
+msgid "The customer may be asking about order %1$s (%2$s, %3$s, %4$s). Send a confirmation card?"
+msgstr "قد يكون العميل يسأل عن الطلب %1$s (%2$s، %3$s، %4$s). هل تريد إرسال بطاقة تأكيد؟"
+
+#: admin/class-woochat-admin.php:309
+#: admin/views/page-inbox.php:65
+msgid "Positive"
+msgstr "إيجابي"
+
+#: admin/class-woochat-admin.php:310
+#: admin/views/page-inbox.php:66
+msgid "Negative"
+msgstr "سلبي"
+
+#. translators: %s: customer name
+#: admin/class-woochat-admin.php:312
+#, php-format
+msgid "Open conversation with %s"
+msgstr "فتح المحادثة مع %s"
+
+#: admin/class-woochat-admin.php:313
+msgid "under 5 min"
+msgstr "أقل من 5 دقائق"
+
+#: admin/class-woochat-admin.php:314
+msgid "under 30 min"
+msgstr "أقل من 30 دقيقة"
+
+#: admin/class-woochat-admin.php:315
+msgid "over 30 min"
+msgstr "أكثر من 30 دقيقة"
+
+#: admin/class-woochat-admin.php:357
+msgid "Select avatar"
+msgstr "اختر صورة"
+
+#: admin/class-woochat-admin.php:358
+msgid "Select"
+msgstr "اختيار"
+
+#: admin/class-woochat-admin.php:359
+#: admin/views/page-settings.php:185
+msgid "Remove"
+msgstr "إزالة"
+
+#: admin/class-woochat-conversation.php:39
+#: admin/class-woochat-inbox.php:60
+msgid "You do not have permission to access this page."
+msgstr "ليست لديك صلاحية الوصول إلى هذه الصفحة."
+
+#: admin/class-woochat-settings.php:118
+#: admin/class-woochat-settings.php:312
+msgid "You do not have permission."
+msgstr "ليست لديك صلاحية."
+
+#: admin/class-woochat-settings.php:217
+msgid "Brand color must be a valid hex color (e.g., #2271b1)."
+msgstr "يجب أن يكون لون العلامة بصيغة hex صحيحة (مثل #2271b1)."
+
+#: admin/class-woochat-settings.php:224
+msgid "Alert delay must be between 1 and 120 minutes."
+msgstr "يجب أن يكون تأخير التنبيه بين 1 و120 دقيقة."
+
+#: admin/class-woochat-settings.php:231
+msgid "Max file size must be between 1 and 100 MB."
+msgstr "يجب أن يكون الحد الأقصى لحجم الملف بين 1 و100 ميجابايت."
+
+#: admin/class-woochat-settings.php:238
+msgid "Polling interval must be between 3 and 60 seconds."
+msgstr "يجب أن تكون فترة التحديث بين 3 و60 ثانية."
+
+#: admin/class-woochat-settings.php:245
+msgid "Inactivity threshold must be between 1 and 730 days."
+msgstr "يجب أن تكون مدة عدم النشاط بين 1 و730 يوماً."
+
+#: admin/class-woochat-settings.php:252
+msgid "Grace period must be between 1 and 90 days."
+msgstr "يجب أن تكون فترة السماح بين 1 و90 يوماً."
+
+#: admin/class-woochat-settings.php:259
+msgid "Invalid time format. Use HH:MM."
+msgstr "صيغة الوقت غير صحيحة. استخدم HH:MM."
+
+#: admin/class-woochat-settings.php:266
+msgid "Invalid API base URL."
+msgstr "عنوان API غير صحيح."
+
+#. translators: %s: list of invalid email addresses
+#: admin/class-woochat-settings.php:289
+#, php-format
+msgid "Invalid email address(es) removed: %s."
+msgstr "تمت إزالة عناوين بريد غير صحيحة: %s."
+
+#: admin/class-woochat-settings.php:308
+msgid "Security check failed."
+msgstr "فشل التحقق الأمني."
+
+#. translators: %s: field key
+#: admin/class-woochat-settings.php:363
+#, php-format
+msgid "Invalid value for %s."
+msgstr "قيمة غير صحيحة للحقل %s."
+
+#. translators: %s: day name
+#: admin/class-woochat-settings.php:445
+#, php-format
+msgid "Invalid time format for %s open time."
+msgstr "صيغة وقت الفتح غير صحيحة ليوم %s."
+
+#. translators: %s: day name
+#: admin/class-woochat-settings.php:454
+#, php-format
+msgid "Invalid time format for %s close time."
+msgstr "صيغة وقت الإغلاق غير صحيحة ليوم %s."
+
+#: admin/class-woochat-settings.php:546
+msgid "Settings not fully saved. Please fix the following errors:"
+msgstr "لم تُحفظ الإعدادات بالكامل. يرجى تصحيح الأخطاء التالية:"
+
+#: admin/class-woochat-settings.php:557
+msgid "Settings saved."
+msgstr "تم حفظ الإعدادات."
+
+#: admin/views/page-conversation.php:31
+msgid "Started on:"
+msgstr "بدأت من:"
+
+#: admin/views/page-conversation.php:42
+#: public/class-woochat-public.php:246
+msgid "Chat messages"
+msgstr "رسائل الدردشة"
+
+#: admin/views/page-conversation.php:47
+msgid "Quick replies"
+msgstr "الردود السريعة"
+
+#: admin/views/page-conversation.php:53
+msgid "Type your reply"
+msgstr "اكتب ردك"
+
+#: admin/views/page-conversation.php:58
+msgid "Send message"
+msgstr "إرسال الرسالة"
+
+#: admin/views/page-inbox.php:18
+msgid "Open Chats"
+msgstr "المحادثات المفتوحة"
+
+#: admin/views/page-inbox.php:34
+msgid "Avg Response Today"
+msgstr "متوسط الرد اليوم"
+
+#: admin/views/page-inbox.php:38
+msgid "Closed Today"
+msgstr "أُغلقت اليوم"
+
+#: admin/views/page-inbox.php:55
+msgid "Agent Performance"
+msgstr "أداء الوكلاء"
+
+#: admin/views/page-inbox.php:73
+msgid "Conversation filters"
+msgstr "تصفية المحادثات"
+
+#: admin/views/page-inbox.php:76
+msgid "Waiting for Customer"
+msgstr "بانتظار العميل"
+
+#: admin/views/page-inbox.php:77
+msgid "Pending Close"
+msgstr "بانتظار الإغلاق"
+
+#: admin/views/page-inbox.php:80
+msgid "AI-Handled"
+msgstr "تمت معالجتها بالذكاء الاصطناعي"
+
+#: admin/views/page-inbox.php:85
+msgid "Search conversations..."
+msgstr "ابحث في المحادثات…"
+
+#: admin/views/page-inbox.php:85
+msgid "Search conversations"
+msgstr "البحث في المحادثات"
+
+#: admin/views/page-inbox.php:86
+msgid "Sort conversations by"
+msgstr "ترتيب المحادثات حسب"
+
+#: admin/views/page-inbox.php:87
+msgid "Last Activity"
+msgstr "آخر نشاط"
+
+#: admin/views/page-inbox.php:88
+msgid "Oldest First"
+msgstr "الأقدم أولاً"
+
+#: admin/views/page-inbox.php:105
+msgid "Could not load conversations. Retrying..."
+msgstr "تعذر تحميل المحادثات. جارٍ إعادة المحاولة…"
+
+#: admin/views/page-settings.php:15
+msgid "WooChat Settings"
+msgstr "إعدادات الدردشة"
+
+#: admin/views/page-settings.php:21
+#: admin/views/page-settings.php:798
+msgid "Save Settings"
+msgstr "حفظ الإعدادات"
+
+#: admin/views/page-settings.php:64
+msgid "General"
+msgstr "عام"
+
+#: admin/views/page-settings.php:67
+#: admin/views/page-settings.php:129
+#: admin/views/page-settings.php:223
+#: admin/views/page-settings.php:254
+#: admin/views/page-settings.php:315
+#: admin/views/page-settings.php:447
+#: admin/views/page-settings.php:488
+#: admin/views/page-settings.php:564
+#: admin/views/page-settings.php:627
+msgid "Enabled"
+msgstr "مفعّل"
+
+#: admin/views/page-settings.php:74
+msgid "Plugin Enabled"
+msgstr "تفعيل الإضافة"
+
+#: admin/views/page-settings.php:79
+msgid "Enable plugin"
+msgstr "تفعيل الإضافة"
+
+#: admin/views/page-settings.php:85
+#: admin/views/page-settings.php:764
+msgid "License Key"
+msgstr "مفتاح الترخيص"
+
+#: admin/views/page-settings.php:93
+msgid "Locale Override"
+msgstr "تجاوز اللغة"
+
+#: admin/views/page-settings.php:97
+msgid "Use WordPress locale"
+msgstr "استخدام لغة ووردبريس"
+
+#: admin/views/page-settings.php:116
+msgid "Leave empty to use the WordPress locale."
+msgstr "اتركه فارغاً لاستخدام لغة ووردبريس."
+
+#: admin/views/page-settings.php:126
+msgid "Chat Widget Appearance"
+msgstr "مظهر ودجة الدردشة"
+
+#: admin/views/page-settings.php:136
+msgid "Widget Position"
+msgstr "موضع الودجة"
+
+#: admin/views/page-settings.php:139
+msgid "Bottom Right"
+msgstr "أسفل اليمين"
+
+#: admin/views/page-settings.php:140
+msgid "Bottom Left"
+msgstr "أسفل اليسار"
+
+#: admin/views/page-settings.php:145
+msgid "Brand Color"
+msgstr "لون العلامة"
+
+#: admin/views/page-settings.php:149
+msgid "Hex color code, e.g. #2271b1"
+msgstr "كود اللون بصيغة hex، مثل #2271b1"
+
+#: admin/views/page-settings.php:154
+msgid "Online Greeting"
+msgstr "رسالة الترحيب أثناء التوفر"
+
+#: admin/views/page-settings.php:162
+msgid "Offline Message"
+msgstr "رسالة عدم التوفر"
+
+#: admin/views/page-settings.php:170
+msgid "Avatar"
+msgstr "الصورة الرمزية"
+
+#: admin/views/page-settings.php:174
+msgid "Upload Avatar"
+msgstr "رفع صورة"
+
+#: admin/views/page-settings.php:182
+msgid "Avatar image not found. Please upload a new one."
+msgstr "الصورة غير موجودة. يرجى رفع صورة جديدة."
+
+#: admin/views/page-settings.php:194
+msgid "Widget Title"
+msgstr "عنوان الودجة"
+
+#: admin/views/page-settings.php:202
+msgid "Text direction"
+msgstr "اتجاه النص"
+
+#: admin/views/page-settings.php:207
+msgid "Follow the site language"
+msgstr "حسب لغة الموقع"
+
+#: admin/views/page-settings.php:208
+msgid "Right-to-left"
+msgstr "من اليمين إلى اليسار"
+
+#: admin/views/page-settings.php:209
+msgid "Left-to-right"
+msgstr "من اليسار إلى اليمين"
+
+#: admin/views/page-settings.php:220
+msgid "Agent Availability"
+msgstr "توفر فريق الدعم"
+
+#: admin/views/page-settings.php:230
+msgid "Manual Status"
+msgstr "الحالة اليدوية"
+
+#: admin/views/page-settings.php:235
+msgid "Follow business hours and agent presence"
+msgstr "حسب ساعات العمل وتواجد الوكلاء"
+
+#: admin/views/page-settings.php:236
+msgid "Always online"
+msgstr "متاح دائماً"
+
+#: admin/views/page-settings.php:237
+msgid "Always offline"
+msgstr "غير متاح دائماً"
+
+#. translators: %s: site timezone
+#: admin/views/page-settings.php:242
+#, php-format
+msgid "Business hours are evaluated in the site timezone (%s)."
+msgstr "تُحسب ساعات العمل حسب المنطقة الزمنية للموقع (%s)."
+
+#: admin/views/page-settings.php:248
+msgid "Business Hours"
+msgstr "ساعات العمل"
+
+#: admin/views/page-settings.php:253
+msgid "Day"
+msgstr "اليوم"
+
+#: admin/views/page-settings.php:262
+#: admin/views/page-settings.php:522
+msgid "Monday"
+msgstr "الاثنين"
+
+#: admin/views/page-settings.php:263
+#: admin/views/page-settings.php:523
+msgid "Tuesday"
+msgstr "الثلاثاء"
+
+#: admin/views/page-settings.php:264
+#: admin/views/page-settings.php:524
+msgid "Wednesday"
+msgstr "الأربعاء"
+
+#: admin/views/page-settings.php:265
+#: admin/views/page-settings.php:525
+msgid "Thursday"
+msgstr "الخميس"
+
+#: admin/views/page-settings.php:266
+#: admin/views/page-settings.php:526
+msgid "Friday"
+msgstr "الجمعة"
+
+#: admin/views/page-settings.php:267
+#: admin/views/page-settings.php:527
+msgid "Saturday"
+msgstr "السبت"
+
+#: admin/views/page-settings.php:268
+#: admin/views/page-settings.php:521
+msgid "Sunday"
+msgstr "الأحد"
+
+#: admin/views/page-settings.php:289
+msgid "Unanswered Alert Delay"
+msgstr "تأخير تنبيه الرسائل دون رد"
+
+#: admin/views/page-settings.php:293
+msgid "minutes (1&ndash;120)"
+msgstr "دقيقة (1–120)"
+
+#: admin/views/page-settings.php:298
+msgid "Alert Email Recipients"
+msgstr "مستلمو تنبيهات البريد"
+
+#: admin/views/page-settings.php:302
+msgid "Comma-separated email addresses."
+msgstr "عناوين بريد مفصولة بفواصل."
+
+#: admin/views/page-settings.php:312
+msgid "Chat Features"
+msgstr "مزايا الدردشة"
+
+#: admin/views/page-settings.php:322
+msgid "File Uploads"
+msgstr "رفع الملفات"
+
+#: admin/views/page-settings.php:327
+msgid "Enable file uploads"
+msgstr "السماح برفع الملفات"
+
+#: admin/views/page-settings.php:332
+msgid "Max File Size (MB)"
+msgstr "الحد الأقصى لحجم الملف (ميجابايت)"
+
+#: admin/views/page-settings.php:336
+msgid "Allowed File Types"
+msgstr "أنواع الملفات المسموحة"
+
+#: admin/views/page-settings.php:339
+msgid "Comma-separated extensions, e.g. jpg,png,pdf"
+msgstr "امتدادات مفصولة بفواصل، مثل jpg,png,pdf"
+
+#: admin/views/page-settings.php:348
+msgid "Typing Indicators"
+msgstr "مؤشر الكتابة"
+
+#: admin/views/page-settings.php:353
+msgid "Show typing indicators"
+msgstr "إظهار مؤشر الكتابة"
+
+#: admin/views/page-settings.php:359
+msgid "Read Receipts"
+msgstr "إشعارات القراءة"
+
+#: admin/views/page-settings.php:364
+msgid "Show read receipts"
+msgstr "إظهار إشعارات القراءة"
+
+#: admin/views/page-settings.php:370
+msgid "Chat Rating"
+msgstr "تقييم المحادثة"
+
+#: admin/views/page-settings.php:375
+msgid "Enable chat rating"
+msgstr "تفعيل تقييم المحادثة"
+
+#: admin/views/page-settings.php:381
+msgid "Quick Replies"
+msgstr "الردود السريعة"
+
+#: admin/views/page-settings.php:386
+msgid "Enable quick replies"
+msgstr "تفعيل الردود السريعة"
+
+#: admin/views/page-settings.php:389
+msgid "Manage quick replies in the Quick Replies admin page."
+msgstr "تُدار الردود السريعة من صفحة الردود السريعة."
+
+#: admin/views/page-settings.php:395
+msgid "Guest Prompt"
+msgstr "سؤال الزائر عن بياناته"
+
+#: admin/views/page-settings.php:400
+msgid "Prompt guests for contact info"
+msgstr "سؤال الزوار عن الاسم والبريد"
+
+#: admin/views/page-settings.php:406
+#: admin/views/page-settings.php:464
+msgid "Browser Push Notifications"
+msgstr "إشعارات المتصفح"
+
+#: admin/views/page-settings.php:411
+msgid "Enable push notifications"
+msgstr "تفعيل إشعارات المتصفح"
+
+#: admin/views/page-settings.php:417
+msgid "Order History"
+msgstr "سجل الطلبات"
+
+#: admin/views/page-settings.php:422
+msgid "Show order history in chat"
+msgstr "إظهار سجل الطلبات في المحادثة"
+
+#: admin/views/page-settings.php:428
+msgid "Order Confirmation"
+msgstr "تأكيد الطلب"
+
+#: admin/views/page-settings.php:433
+msgid "Show order confirmation in chat"
+msgstr "إظهار بطاقة تأكيد الطلب في المحادثة"
+
+#: admin/views/page-settings.php:444
+msgid "Notifications"
+msgstr "التنبيهات"
+
+#: admin/views/page-settings.php:454
+msgid "Email Notifications"
+msgstr "تنبيهات البريد"
+
+#: admin/views/page-settings.php:459
+msgid "Send email notifications"
+msgstr "إرسال تنبيهات بالبريد"
+
+#: admin/views/page-settings.php:466
+msgid "Controlled from the Chat Features section. Push delivery is not implemented in this build; keep it disabled."
+msgstr "يُتحكم بها من قسم مزايا الدردشة. إرسال إشعارات المتصفح غير مُنفذ في هذه النسخة؛ أبقِه معطلاً."
+
+#: admin/views/page-settings.php:471
+msgid "Heartbeat Interval"
+msgstr "فترة التحديث"
+
+#: admin/views/page-settings.php:475
+msgid "seconds (3&ndash;60)"
+msgstr "ثانية (3–60)"
+
+#: admin/views/page-settings.php:485
+msgid "Chat Lifecycle &amp; Cleanup"
+msgstr "دورة حياة المحادثات والتنظيف"
+
+#: admin/views/page-settings.php:495
+msgid "Auto Cleanup"
+msgstr "تنظيف تلقائي"
+
+#: admin/views/page-settings.php:500
+msgid "Enable automatic chat cleanup"
+msgstr "تفعيل التنظيف التلقائي للمحادثات"
+
+#: admin/views/page-settings.php:506
+msgid "Inactivity Threshold"
+msgstr "مدة عدم النشاط"
+
+#: admin/views/page-settings.php:510
+msgid "days (1&ndash;730)"
+msgstr "يوم (1–730)"
+
+#: admin/views/page-settings.php:515
+msgid "Digest Day"
+msgstr "يوم الملخص"
+
+#: admin/views/page-settings.php:538
+msgid "Digest Time"
+msgstr "وقت الملخص"
+
+#: admin/views/page-settings.php:542
+msgid "HH:MM format"
+msgstr "بصيغة HH:MM"
+
+#: admin/views/page-settings.php:547
+msgid "Auto-Delete Grace Period"
+msgstr "فترة السماح قبل الحذف"
+
+#: admin/views/page-settings.php:551
+msgid "days (1&ndash;90)"
+msgstr "يوم (1–90)"
+
+#: admin/views/page-settings.php:561
+msgid "Conditional Display"
+msgstr "شروط الظهور"
+
+#: admin/views/page-settings.php:570
+msgid "Show Widget On"
+msgstr "إظهار الودجة في"
+
+#: admin/views/page-settings.php:572
+msgid "All pages"
+msgstr "كل الصفحات"
+
+#: admin/views/page-settings.php:573
+msgid "Products only"
+msgstr "صفحات المنتجات فقط"
+
+#: admin/views/page-settings.php:574
+msgid "Specific categories"
+msgstr "أقسام محددة"
+
+#: admin/views/page-settings.php:578
+msgid "Categories"
+msgstr "الأقسام"
+
+#: admin/views/page-settings.php:587
+msgid "Select categories"
+msgstr "اختر الأقسام"
+
+#: admin/views/page-settings.php:595
+msgid "WooCommerce is not active. Product categories will be available when WooCommerce is activated."
+msgstr "ووكومرس غير مفعّل. ستتوفر أقسام المنتجات عند تفعيله."
+
+#: admin/views/page-settings.php:597
+msgid "Select product categories where the widget should appear."
+msgstr "اختر أقسام المنتجات التي تظهر فيها الودجة."
+
+#: admin/views/page-settings.php:601
+msgid "Exclude Pages"
+msgstr "استثناء صفحات"
+
+#: admin/views/page-settings.php:608
+msgid "Select pages"
+msgstr "اختر الصفحات"
+
+#: admin/views/page-settings.php:614
+msgid "Pages where the widget should NOT appear. Hold Ctrl (or Cmd) to select more than one."
+msgstr "الصفحات التي لا تظهر فيها الودجة. اضغط Ctrl (أو Cmd) باستمرار لاختيار أكثر من صفحة."
+
+#: admin/views/page-settings.php:150
+msgid "Pick a brand color"
+msgstr "اختر لون العلامة"
+
+#: admin/views/page-settings.php:624
+msgid "AI Integration"
+msgstr "تكامل الذكاء الاصطناعي"
+
+#: admin/views/page-settings.php:638
+msgid "Enable AI"
+msgstr "تفعيل الذكاء الاصطناعي"
+
+#: admin/views/page-settings.php:643
+msgid "Enable AI features"
+msgstr "تفعيل مزايا الذكاء الاصطناعي"
+
+#: admin/views/page-settings.php:649
+msgid "API Key"
+msgstr "مفتاح API"
+
+#: admin/views/page-settings.php:654
+msgid "Enter an API key to unlock AI configuration options."
+msgstr "أدخل مفتاح API لإتاحة خيارات الذكاء الاصطناعي."
+
+#: admin/views/page-settings.php:660
+msgid "API Base URL"
+msgstr "عنوان API الأساسي"
+
+#: admin/views/page-settings.php:672
+msgid "Model Name"
+msgstr "اسم النموذج"
+
+#: admin/views/page-settings.php:684
+msgid "Agent Assist Mode"
+msgstr "وضع مساعدة الوكيل"
+
+#: admin/views/page-settings.php:693
+msgid "AI suggests replies to agents"
+msgstr "يقترح الذكاء الاصطناعي ردوداً للوكلاء"
+
+#: admin/views/page-settings.php:699
+msgid "Auto-Reply Mode"
+msgstr "وضع الرد التلقائي"
+
+#: admin/views/page-settings.php:708
+msgid "AI replies automatically"
+msgstr "يرد الذكاء الاصطناعي تلقائياً"
+
+#: admin/views/page-settings.php:715
+msgid "When offline only"
+msgstr "عند عدم التوفر فقط"
+
+#: admin/views/page-settings.php:720
+msgid "Always"
+msgstr "دائماً"
+
+#: admin/views/page-settings.php:726
+msgid "Query WooCommerce Data"
+msgstr "الاستعلام عن بيانات ووكومرس"
+
+#: admin/views/page-settings.php:735
+msgid "Allow AI to query order/product data"
+msgstr "السماح للذكاء الاصطناعي بالاستعلام عن الطلبات والمنتجات"
+
+#: admin/views/page-settings.php:741
+msgid "System Prompt"
+msgstr "التعليمات الأساسية"
+
+#: admin/views/page-settings.php:758
+msgid "License"
+msgstr "الترخيص"
+
+#: admin/views/page-settings.php:771
+msgid "License Status"
+msgstr "حالة الترخيص"
+
+#: admin/views/page-settings.php:776
+msgid "Active"
+msgstr "نشط"
+
+#: admin/views/page-settings.php:778
+msgid "Inactive"
+msgstr "غير نشط"
+
+#: admin/views/page-settings.php:780
+msgid "Not Activated"
+msgstr "غير مفعّل"
+
+#: admin/views/page-settings.php:789
+msgid "Activate License"
+msgstr "تفعيل الترخيص"
+
+#: admin/views/page-settings.php:790
+msgid "License activation will be available in a future update."
+msgstr "سيتوفر تفعيل الترخيص في تحديث لاحق."
+
+#: admin/views/partials/order-sidebar.php:40
+msgid "Payment"
+msgstr "الدفع"
+
+#: admin/views/partials/order-sidebar.php:45
+msgid "Shipping method"
+msgstr "طريقة الشحن"
+
+#. translators: %s: e-mail address
+#: admin/views/partials/order-sidebar.php:63
+#, php-format
+msgid "Guest e-mail: %s. Orders placed with this e-mail are matched for confirmation cards."
+msgstr "بريد الزائر: %s. تُطابق الطلبات المسجلة بهذا البريد لبطاقات التأكيد."
+
+#: api/class-woochat-rest-agents.php:137
+#: api/class-woochat-rest-agents.php:216
+#: api/class-woochat-rest-messages.php:363
+#: api/class-woochat-rest-push.php:46
+#: api/class-woochat-rest-sessions.php:490
+#: api/class-woochat-rest-typing.php:46
+msgid "This feature is disabled."
+msgstr "هذه الميزة معطلة."
+
+#: api/class-woochat-rest-agents.php:148
+#: api/class-woochat-rest-agents.php:227
+#: api/class-woochat-rest-agents.php:288
+#: api/class-woochat-rest-agents.php:366
+#: api/class-woochat-rest-agents.php:423
+#: api/class-woochat-rest-agents.php:460
+#: api/class-woochat-rest-messages.php:118
+#: api/class-woochat-rest-messages.php:183
+#: api/class-woochat-rest-messages.php:383
+#: api/class-woochat-rest-push.php:56
+#: api/class-woochat-rest-sessions.php:141
+#: api/class-woochat-rest-stats.php:54
+#: api/class-woochat-rest-typing.php:57
+msgid "Invalid nonce."
+msgstr "رمز الأمان غير صالح."
+
+#: api/class-woochat-rest-agents.php:159
+#: api/class-woochat-rest-agents.php:238
+#: api/class-woochat-rest-agents.php:299
+#: api/class-woochat-rest-agents.php:329
+#: api/class-woochat-rest-agents.php:383
+#: api/class-woochat-rest-messages.php:204
+#: api/class-woochat-rest-messages.php:245
+#: api/class-woochat-rest-messages.php:399
+#: api/class-woochat-rest-push.php:107
+#: api/class-woochat-rest-sessions.php:414
+#: api/class-woochat-rest-typing.php:68
+#: includes/class-woochat-message.php:88
+msgid "Session not found."
+msgstr "المحادثة غير موجودة."
+
+#: api/class-woochat-rest-agents.php:170
+#: api/class-woochat-rest-agents.php:249
+#: api/class-woochat-rest-agents.php:310
+#: api/class-woochat-rest-messages.php:250
+#: api/class-woochat-rest-push.php:118
+#: api/class-woochat-rest-sessions.php:421
+#: api/class-woochat-rest-typing.php:79
+msgid "Unauthorized."
+msgstr "غير مصرح."
+
+#: api/class-woochat-rest-agents.php:328
+#: api/class-woochat-rest-messages.php:407
+#: api/class-woochat-rest-sessions.php:498
+msgid "Invalid status transition."
+msgstr "تغيير الحالة غير مسموح."
+
+#: api/class-woochat-rest-agents.php:374
+#: api/class-woochat-rest-agents.php:431
+#: api/class-woochat-rest-agents.php:468
+#: api/class-woochat-rest-messages.php:391
+#: api/class-woochat-rest-sessions.php:533
+#: api/class-woochat-rest-sessions.php:588
+#: api/class-woochat-rest-stats.php:62
+msgid "You do not have permission to access this resource."
+msgstr "ليست لديك صلاحية الوصول إلى هذا المورد."
+
+#: api/class-woochat-rest-agents.php:390
+msgid "Invalid agent."
+msgstr "وكيل غير صالح."
+
+#: api/class-woochat-rest-controller.php:117
+msgid "WooCHAT Live Support API"
+msgstr "واجهة برمجة الدعم المباشر"
+
+#: api/class-woochat-rest-messages.php:225
+#: api/class-woochat-rest-messages.php:261
+#: api/class-woochat-rest-sessions.php:332
+#: api/class-woochat-rest-sessions.php:378
+msgid "You have sent too many messages. Please wait a moment."
+msgstr "أرسلت رسائل كثيرة في وقت قصير. انتظر قليلاً من فضلك."
+
+#: api/class-woochat-rest-messages.php:254
+#: api/class-woochat-rest-messages.php:394
+#: includes/class-woochat-message.php:92
+msgid "Session is closed."
+msgstr "المحادثة مغلقة."
+
+#: api/class-woochat-rest-messages.php:275
+#: api/class-woochat-rest-messages.php:315
+#: api/class-woochat-rest-push.php:67
+#: api/class-woochat-rest-push.php:80
+#: api/class-woochat-rest-push.php:88
+#: api/class-woochat-rest-push.php:96
+#: includes/class-woochat-push.php:37
+msgid "Missing required field."
+msgstr "حقل مطلوب مفقود."
+
+#: api/class-woochat-rest-messages.php:284
+msgid "File uploads are disabled."
+msgstr "رفع الملفات معطل."
+
+#: api/class-woochat-rest-messages.php:311
+msgid "Is this the order you are asking about?"
+msgstr "هل هذا هو الطلب الذي تسأل عنه؟"
+
+#: api/class-woochat-rest-messages.php:368
+msgid "That order does not belong to this customer."
+msgstr "هذا الطلب لا يخص هذا العميل."
+
+#. translators: %s: order number
+#: api/class-woochat-rest-messages.php:417
+#, php-format
+msgid "Customer confirmed order %s is theirs."
+msgstr "أكد العميل أن الطلب %s طلبه."
+
+#. translators: %s: order number
+#: api/class-woochat-rest-messages.php:419
+#, php-format
+msgid "Customer said order %s is not theirs."
+msgstr "قال العميل إن الطلب %s ليس طلبه."
+
+#: api/class-woochat-rest-sessions.php:503
+#: includes/class-woochat-message.php:96
+#: includes/class-woochat-message.php:105
+#: includes/class-woochat-push.php:33
+#: includes/class-woochat-push.php:41
+msgid "Invalid field value."
+msgstr "قيمة الحقل غير صالحة."
+
+#: includes/class-woochat-activator.php:45
+#: includes/class-woochat-presence.php:146
+msgid "Ask us anything, we are here to help."
+msgstr "اسألنا أي شيء، نحن هنا لمساعدتك."
+
+#: includes/class-woochat-activator.php:46
+#: includes/class-woochat-presence.php:156
+msgid "We are offline right now. Leave a message and we will reply soon."
+msgstr "نحن غير متاحين الآن. اترك رسالتك وسنرد عليك قريباً."
+
+#: includes/class-woochat-activator.php:48
+#: public/class-woochat-public.php:168
+msgid "Live support"
+msgstr "الدعم المباشر"
+
+#: includes/class-woochat-message.php:167
+msgid "Failed to create message."
+msgstr "تعذر إنشاء الرسالة."
+
+#: includes/class-woochat-message.php:181
+#: includes/class-woochat-message.php:222
+msgid "File upload failed."
+msgstr "فشل رفع الملف."
+
+#: includes/class-woochat-message.php:188
+msgid "File too large."
+msgstr "الملف كبير جداً."
+
+#: includes/class-woochat-message.php:195
+#: includes/class-woochat-message.php:204
+msgid "File type not allowed."
+msgstr "نوع الملف غير مسموح به."
+
+#. translators: 1: store name, 2: customer name
+#: includes/class-woochat-notifications.php:100
+#, php-format
+msgid "[%1$s] New chat message from %2$s while support is offline"
+msgstr "[%1$s] رسالة دردشة جديدة من %2$s أثناء عدم توفر الدعم"
+
+#: includes/class-woochat-session.php:69
+#: includes/class-woochat-session.php:93
+msgid "Failed to create session."
+msgstr "تعذر إنشاء المحادثة."
+
+#: includes/class-woochat-status.php:168
+msgid "Customer requested to close this conversation."
+msgstr "طلب العميل إغلاق هذه المحادثة."
+
+#: includes/class-woochat-status.php:169
+msgid "Agent requested to close this conversation."
+msgstr "طلب فريق الدعم إغلاق هذه المحادثة."
+
+#: includes/class-woochat-status.php:170
+msgid "Agent marked this conversation as waiting for customer."
+msgstr "وضع فريق الدعم المحادثة بانتظار رد العميل."
+
+#: includes/class-woochat-status.php:171
+#: includes/class-woochat-status.php:172
+msgid "Agent closed this conversation."
+msgstr "أغلق فريق الدعم هذه المحادثة."
+
+#: includes/class-woochat-status.php:173
+msgid "Customer confirmed close request. Conversation is now closed."
+msgstr "أكد العميل طلب الإغلاق. المحادثة مغلقة الآن."
+
+#: includes/class-woochat-status.php:174
+#: includes/class-woochat-status.php:176
+#: includes/class-woochat-status.php:178
+msgid "Conversation reopened by agent."
+msgstr "أعاد فريق الدعم فتح المحادثة."
+
+#: includes/class-woochat-status.php:175
+msgid "Customer replied. Conversation is now open."
+msgstr "رد العميل. المحادثة مفتوحة الآن."
+
+#: includes/class-woochat-status.php:177
+msgid "Conversation reopened by customer."
+msgstr "أعاد العميل فتح المحادثة."
+
+#: includes/class-woochat.php:122
+msgid "WooCHAT requires WooCommerce to be active."
+msgstr "تتطلب إضافة الدردشة تفعيل ووكومرس."
+
+#: public/class-woochat-public.php:215
+msgid "Write your message…"
+msgstr "اكتب رسالتك…"
+
+#: public/class-woochat-public.php:217
+msgid "We are online"
+msgstr "متاحون الآن"
+
+#: public/class-woochat-public.php:218
+msgid "We are offline"
+msgstr "غير متاحين حالياً"
+
+#: public/class-woochat-public.php:219
+msgid "Support is typing…"
+msgstr "فريق الدعم يكتب…"
+
+#: public/class-woochat-public.php:221
+msgid "Sent"
+msgstr "تم الإرسال"
+
+#: public/class-woochat-public.php:222
+msgid "Sending…"
+msgstr "جارٍ الإرسال…"
+
+#: public/class-woochat-public.php:223
+msgid "Mark as resolved"
+msgstr "تم حل المشكلة"
+
+#: public/class-woochat-public.php:224
+msgid "Reopen chat"
+msgstr "إعادة فتح المحادثة"
+
+#: public/class-woochat-public.php:225
+msgid "Confirm close"
+msgstr "تأكيد الإغلاق"
+
+#: public/class-woochat-public.php:226
+msgid "Rate your experience"
+msgstr "قيّم تجربتك معنا"
+
+#: public/class-woochat-public.php:227
+msgid "Good"
+msgstr "جيدة"
+
+#: public/class-woochat-public.php:228
+msgid "Needs work"
+msgstr "تحتاج تحسيناً"
+
+#: public/class-woochat-public.php:229
+msgid "Thank you for your feedback."
+msgstr "شكراً لتقييمك."
+
+#: public/class-woochat-public.php:230
+msgid "Before we start"
+msgstr "قبل أن نبدأ"
+
+#: public/class-woochat-public.php:231
+msgid "Tell us your name so we can address you properly. You can skip this."
+msgstr "أخبرنا باسمك لنخاطبك به. يمكنك تخطي هذه الخطوة."
+
+#: public/class-woochat-public.php:232
+msgid "Your name"
+msgstr "اسمك"
+
+#: public/class-woochat-public.php:233
+msgid "Your email (optional)"
+msgstr "بريدك الإلكتروني (اختياري)"
+
+#: public/class-woochat-public.php:234
+msgid "Skip"
+msgstr "تخطي"
+
+#: public/class-woochat-public.php:235
+msgid "Continue"
+msgstr "متابعة"
+
+#: public/class-woochat-public.php:236
+msgid "Attach a file"
+msgstr "إرفاق ملف"
+
+#: public/class-woochat-public.php:237
+msgid "The file is too large."
+msgstr "الملف كبير جداً."
+
+#: public/class-woochat-public.php:238
+msgid "This file type is not allowed."
+msgstr "نوع الملف غير مسموح به."
+
+#: public/class-woochat-public.php:239
+msgid "Retry"
+msgstr "إعادة المحاولة"
+
+#: public/class-woochat-public.php:240
+msgid "Could not load the chat. Tap to retry."
+msgstr "تعذر تحميل المحادثة. اضغط لإعادة المحاولة."
+
+#: public/class-woochat-public.php:241
+msgid "Something went wrong. Please try again."
+msgstr "حدث خطأ ما. حاول مرة أخرى."
+
+#: public/class-woochat-public.php:242
+msgid "You are sending messages too quickly. Please wait a moment."
+msgstr "ترسل الرسائل بسرعة كبيرة. انتظر قليلاً من فضلك."
+
+#: public/class-woochat-public.php:243
+msgid "New messages"
+msgstr "رسائل جديدة"
+
+#: public/class-woochat-public.php:244
+msgid "Chat with support"
+msgstr "الدردشة مع الدعم"
+
+#: public/class-woochat-public.php:245
+msgid "Close chat"
+msgstr "إغلاق الدردشة"
+
+#: public/class-woochat-public.php:247
+msgid "Type your message"
+msgstr "اكتب رسالتك"
+
+#: public/class-woochat-public.php:250
+msgid "Waiting for your reply"
+msgstr "بانتظار ردك"
+
+#: public/class-woochat-public.php:253
+msgid "How can we help?"
+msgstr "كيف يمكننا مساعدتك؟"
+
+#: public/class-woochat-public.php:254
+msgid "Send us a message and we will reply here. Your conversation stays on this device."
+msgstr "أرسل لنا رسالة وسنرد عليك هنا. تبقى محادثتك محفوظة على هذا الجهاز."
+
+#: public/class-woochat-public.php:255
+msgid "Previous conversations"
+msgstr "المحادثات السابقة"
+
+#: public/class-woochat-public.php:256
+msgid "Start a new conversation"
+msgstr "بدء محادثة جديدة"
+
+#: public/class-woochat-public.php:257
+msgid "Conversation"
+msgstr "محادثة"
+
+#: public/class-woochat-public.php:259
+msgid "Support"
+msgstr "الدعم"
+
+#: public/class-woochat-public.php:260
+msgid "Is this your order?"
+msgstr "هل هذا طلبك؟"
+
+#: public/class-woochat-public.php:262
+msgid "Date"
+msgstr "التاريخ"
+
+#: public/class-woochat-public.php:265
+msgid "Items"
+msgstr "المنتجات"
+
+#: public/class-woochat-public.php:266
+msgid "Yes, this is my order"
+msgstr "نعم، هذا طلبي"
+
+#: public/class-woochat-public.php:267
+msgid "Not my order"
+msgstr "ليس طلبي"
+
+#: public/class-woochat-public.php:268
+msgid "You confirmed this order."
+msgstr "أكدت أن هذا طلبك."
+
+#: public/class-woochat-public.php:269
+msgid "You said this is not your order."
+msgstr "أوضحت أن هذا ليس طلبك."
+
+#: public/class-woochat-public.php:270
+msgid "Unread messages"
+msgstr "رسائل غير مقروءة"
+
+#. translators: %d: number of unread chat messages (read out on the launcher button)
+#: public/class-woochat-public.php:313
+msgid "%d unread message"
+msgid_plural "%d unread messages"
+msgstr[0] "لا رسائل غير مقروءة"
+msgstr[1] "رسالة واحدة غير مقروءة"
+msgstr[2] "رسالتان غير مقروءتان"
+msgstr[3] "%d رسائل غير مقروءة"
+msgstr[4] "%d رسالة غير مقروءة"
+msgstr[5] "%d رسالة غير مقروءة"
+
+#: public/class-woochat-public.php:271
+msgid "This conversation is closed. You can reopen it any time."
+msgstr "هذه المحادثة مغلقة. يمكنك إعادة فتحها في أي وقت."
+
+#: public/class-woochat-public.php:272
+msgid "Attachment"
+msgstr "مرفق"
+
+#: public/class-woochat-public.php:406
+msgid "Service worker not found."
+msgstr "ملف Service Worker غير موجود."

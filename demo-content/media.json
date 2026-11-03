@@ -1,0 +1,62 @@
+[
+    {
+        "file": "nabta-case-demo.jpg",
+        "alt": "حافظة هاتف شفافة، صورة توضيحية",
+        "title": "حافظة هاتف شفافة، صورة توضيحية",
+        "mime": "image/jpeg"
+    },
+    {
+        "file": "nabta-headphones-demo.jpg",
+        "alt": "سماعة رأس بيضاء لاسلكية، صورة توضيحية",
+        "title": "سماعة رأس بيضاء لاسلكية، صورة توضيحية",
+        "mime": "image/jpeg"
+    },
+    {
+        "file": "nabta-laptop-illustrative.jpg",
+        "alt": "صورة مقربة للوحة مفاتيح لابتوب؛ الصورة توضيحية.",
+        "title": "صورة مقربة للوحة مفاتيح لابتوب؛ الصورة توضيحية.",
+        "mime": "image/jpeg"
+    },
+    {
+        "file": "nabta-phone-a-demo.jpg",
+        "alt": "هاتف بواجهة سوداء على خلفية فاتحة، صورة توضيحية",
+        "title": "هاتف بواجهة سوداء على خلفية فاتحة، صورة توضيحية",
+        "mime": "image/jpeg"
+    },
+    {
+        "file": "nabta-phone-c-demo.jpg",
+        "alt": "هاتف أسود موضوع على قاعدة شحن، صورة توضيحية",
+        "title": "هاتف أسود موضوع على قاعدة شحن، صورة توضيحية",
+        "mime": "image/jpeg"
+    },
+    {
+        "file": "nabta-laptop-closeup-demo.jpg",
+        "alt": "صورة توضيحية مقربة للوحة مفاتيح لابتوب",
+        "title": "صورة توضيحية مقربة للوحة مفاتيح لابتوب",
+        "mime": "image/jpeg"
+    },
+    {
+        "file": "nabta-detail-19.jpg",
+        "alt": "لقطة تفصيلية مقتصة من الصورة التوضيحية نفسها",
+        "title": "تفصيل للصورة التوضيحية — عرض تجريبي",
+        "mime": "image/jpeg"
+    },
+    {
+        "file": "nabta-headphones-illustrative.jpg",
+        "alt": "صورة توضيحية لسماعة رأس سلكية سوداء.",
+        "title": "صورة توضيحية لسماعة رأس سلكية سوداء.",
+        "mime": "image/jpeg"
+    },
+    {
+        "file": "nabta-charger-illustrative.jpg",
+        "alt": "صورة توضيحية لشاحن حائطي يظهر في يد شخص.",
+        "title": "صورة توضيحية لشاحن حائطي يظهر في يد شخص.",
+        "mime": "image/jpeg"
+    },
+    {
+        "file": "nabta-detail-23.jpg",
+        "alt": "لقطة تفصيلية مقتصة من الصورة التوضيحية نفسها",
+        "title": "تفصيل للصورة التوضيحية — عرض تجريبي",
+        "mime": "image/jpeg"
+    }
+]

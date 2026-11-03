@@ -1,0 +1,129 @@
+/* Nabta design tokens. Layer order for the whole theme is declared here (first stylesheet loaded). */
+@layer woochat, tokens, base, components, layout, pages;
+
+@font-face {
+	font-family: "Alexandria";
+	src: url("../fonts/Alexandria-wght.woff2") format("woff2");
+	font-weight: 100 900;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Mada";
+	src: url("../fonts/Mada-wght.woff2") format("woff2");
+	font-weight: 200 900;
+	font-display: swap;
+}
+
+@layer tokens {
+	:root {
+		/* Brand colours arrive from nabta-core as --brand-* (inline style before this file). Defaults below. */
+		--brand-primary: #1446a0;
+		--brand-primary-ink: #ffffff;
+		--brand-accent: #d81e3c;
+		--brand-accent-ink: #ffffff;
+
+		/* Neutral scale */
+		--ink: #14181f;
+		--ink-2: #333b46;
+		--ink-3: #5b6672;
+		--ink-4: #8a95a1;
+		--line: #e3e7ec;
+		--line-strong: #cbd2da;
+		--page: #f4f6f8;
+		--surface: #ffffff;
+		--well: #f7f8fa;
+		--well-2: #eef1f4;
+
+		/* Derived brand tints */
+		--primary: var(--brand-primary);
+		--primary-ink: var(--brand-primary-ink);
+		--primary-hover: color-mix(in oklab, var(--brand-primary) 84%, black);
+		--primary-soft: color-mix(in oklab, var(--brand-primary) 9%, white);
+		--primary-soft-2: color-mix(in oklab, var(--brand-primary) 16%, white);
+		--primary-line: color-mix(in oklab, var(--brand-primary) 35%, white);
+		--accent: var(--brand-accent);
+		--accent-ink: var(--brand-accent-ink);
+		--accent-soft: color-mix(in oklab, var(--brand-accent) 10%, white);
+
+		/* Semantic */
+		--ok: #1b7a46;
+		--ok-soft: #e4f4ea;
+		--warn: #8a5300;
+		--warn-soft: #fff2d6;
+		--danger: #b3261e;
+		--danger-soft: #fdeceb;
+		--info: #1c5fa8;
+		--info-soft: #e8f1fb;
+
+		/* Type */
+		--font-display: "Alexandria", "Noto Kufi Arabic", "Segoe UI", system-ui, sans-serif;
+		--font-text: "Mada", "Noto Kufi Arabic", "Segoe UI", system-ui, sans-serif;
+		--fs-xs: 0.8125rem;   /* 13px, labels and captions only */
+		--fs-sm: 0.875rem;    /* 14px */
+		--fs: 1rem;           /* 16px */
+		--fs-md: 1.0625rem;   /* 17px */
+		--fs-lg: 1.25rem;     /* 20px */
+		--fs-xl: 1.5rem;      /* 24px */
+		--fs-2xl: 1.875rem;   /* 30px */
+		--fs-3xl: 2.375rem;   /* 38px */
+		--fs-4xl: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+		--lh-tight: 1.25;
+		--lh-heading: 1.35;
+		--lh-body: 1.7;
+
+		/* Radii */
+		--r-xs: 4px;
+		--r-sm: 6px;
+		--r: 8px;
+		--r-lg: 12px;
+		--r-xl: 16px;
+		--r-2xl: 24px;
+		--r-pill: 999px;
+
+		/* Elevation: offset + soft blur, never a halo */
+		--shadow-1: 0 1px 2px rgb(16 24 40 / 0.06), 0 1px 3px rgb(16 24 40 / 0.08);
+		--shadow-2: 0 6px 16px -6px rgb(16 24 40 / 0.16), 0 2px 4px rgb(16 24 40 / 0.06);
+		--shadow-3: 0 18px 40px -12px rgb(16 24 40 / 0.26), 0 4px 10px -4px rgb(16 24 40 / 0.1);
+		--shadow-primary: 0 8px 18px -8px color-mix(in oklab, var(--brand-primary) 70%, transparent);
+
+		/* Spacing */
+		--s-1: 4px;
+		--s-2: 8px;
+		--s-3: 12px;
+		--s-4: 16px;
+		--s-5: 24px;
+		--s-6: 32px;
+		--s-7: 48px;
+		--s-8: 64px;
+		--s-9: 96px;
+		--gutter: clamp(16px, 4vw, 32px);
+		--container: 1320px;
+		--section-gap: clamp(40px, 6vw, 72px);
+
+		/* Chrome sizes */
+		--header-h: 72px;
+		--nav-h: 48px;
+		--bottom-nav-h: 60px;
+		--control-h: 44px;
+		--control-h-sm: 36px;
+		--icon: 20px;
+
+		/* Motion */
+		--t-fast: 120ms;
+		--t: 200ms;
+		--t-slow: 320ms;
+		--ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+		--ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+		--ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+
+		color-scheme: light;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:root {
+			--t-fast: 0ms;
+			--t: 0ms;
+			--t-slow: 0ms;
+		}
+	}
+}

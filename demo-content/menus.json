@@ -1,0 +1,266 @@
+[
+    {
+        "name": "القائمة الرئيسية",
+        "location": "primary",
+        "items": [
+            {
+                "title": "الرئيسية",
+                "type": "custom",
+                "position": 1,
+                "parent": 0,
+                "id": 58,
+                "classes": "",
+                "url": "{home}/"
+            },
+            {
+                "title": "الموبايلات",
+                "type": "taxonomy",
+                "position": 2,
+                "parent": 0,
+                "id": 59,
+                "classes": "",
+                "object": "product_cat",
+                "slug": "mobiles"
+            },
+            {
+                "title": "اللابتوبات",
+                "type": "taxonomy",
+                "position": 3,
+                "parent": 0,
+                "id": 60,
+                "classes": "",
+                "object": "product_cat",
+                "slug": "laptops"
+            },
+            {
+                "title": "السماعات",
+                "type": "taxonomy",
+                "position": 4,
+                "parent": 0,
+                "id": 61,
+                "classes": "",
+                "object": "product_cat",
+                "slug": "headphones"
+            },
+            {
+                "title": "الإكسسوارات",
+                "type": "taxonomy",
+                "position": 5,
+                "parent": 0,
+                "id": 62,
+                "classes": "",
+                "object": "product_cat",
+                "slug": "accessories"
+            },
+            {
+                "title": "العروض",
+                "type": "custom",
+                "position": 6,
+                "parent": 0,
+                "id": 63,
+                "classes": "menu-item--offers",
+                "url": "{home}/shop/?on_sale=1"
+            },
+            {
+                "title": "كل المنتجات",
+                "type": "custom",
+                "position": 7,
+                "parent": 0,
+                "id": 64,
+                "classes": "",
+                "url": "{home}/shop/"
+            }
+        ]
+    },
+    {
+        "name": "تذييل: المساعدة",
+        "location": "footer-help",
+        "items": [
+            {
+                "title": "تتبع الطلب",
+                "type": "post_type",
+                "position": 1,
+                "parent": 0,
+                "id": 71,
+                "classes": "",
+                "object": "page",
+                "slug": "order-tracking"
+            },
+            {
+                "title": "الأسئلة الشائعة",
+                "type": "post_type",
+                "position": 2,
+                "parent": 0,
+                "id": 72,
+                "classes": "",
+                "object": "page",
+                "slug": "faq"
+            },
+            {
+                "title": "اتصل بنا",
+                "type": "post_type",
+                "position": 3,
+                "parent": 0,
+                "id": 73,
+                "classes": "",
+                "object": "page",
+                "slug": "contact"
+            },
+            {
+                "title": "سياسة الاسترجاع والاستبدال",
+                "type": "post_type",
+                "position": 4,
+                "parent": 0,
+                "id": 74,
+                "classes": "",
+                "object": "page",
+                "slug": "refund_returns"
+            },
+            {
+                "title": "سياسة الخصوصية",
+                "type": "post_type",
+                "position": 5,
+                "parent": 0,
+                "id": 75,
+                "classes": "",
+                "object": "page",
+                "slug": "privacy-policy"
+            },
+            {
+                "title": "الشروط والأحكام",
+                "type": "post_type",
+                "position": 6,
+                "parent": 0,
+                "id": 76,
+                "classes": "",
+                "object": "page",
+                "slug": "terms"
+            },
+            {
+                "title": "عن المتجر",
+                "type": "post_type",
+                "position": 7,
+                "parent": 0,
+                "id": 77,
+                "classes": "",
+                "object": "page",
+                "slug": "about"
+            }
+        ]
+    },
+    {
+        "name": "تذييل: تسوق",
+        "location": "footer-shop",
+        "items": [
+            {
+                "title": "كل المنتجات",
+                "type": "custom",
+                "position": 1,
+                "parent": 0,
+                "id": 65,
+                "classes": "",
+                "url": "{home}/shop/"
+            },
+            {
+                "title": "العروض",
+                "type": "custom",
+                "position": 2,
+                "parent": 0,
+                "id": 66,
+                "classes": "",
+                "url": "{home}/shop/?on_sale=1"
+            },
+            {
+                "title": "الموبايلات",
+                "type": "taxonomy",
+                "position": 3,
+                "parent": 0,
+                "id": 67,
+                "classes": "",
+                "object": "product_cat",
+                "slug": "mobiles"
+            },
+            {
+                "title": "اللابتوبات",
+                "type": "taxonomy",
+                "position": 4,
+                "parent": 0,
+                "id": 68,
+                "classes": "",
+                "object": "product_cat",
+                "slug": "laptops"
+            },
+            {
+                "title": "السماعات",
+                "type": "taxonomy",
+                "position": 5,
+                "parent": 0,
+                "id": 69,
+                "classes": "",
+                "object": "product_cat",
+                "slug": "headphones"
+            },
+            {
+                "title": "الإكسسوارات",
+                "type": "taxonomy",
+                "position": 6,
+                "parent": 0,
+                "id": 70,
+                "classes": "",
+                "object": "product_cat",
+                "slug": "accessories"
+            }
+        ]
+    },
+    {
+        "name": "تذييل: حسابي",
+        "location": "footer-account",
+        "items": [
+            {
+                "title": "حسابي",
+                "type": "custom",
+                "position": 1,
+                "parent": 0,
+                "id": 78,
+                "classes": "",
+                "url": "{home}/my-account/"
+            },
+            {
+                "title": "طلباتي",
+                "type": "custom",
+                "position": 2,
+                "parent": 0,
+                "id": 79,
+                "classes": "",
+                "url": "{home}/my-account/orders/"
+            },
+            {
+                "title": "عناويني",
+                "type": "custom",
+                "position": 3,
+                "parent": 0,
+                "id": 80,
+                "classes": "",
+                "url": "{home}/my-account/edit-address/"
+            },
+            {
+                "title": "المفضلة",
+                "type": "custom",
+                "position": 4,
+                "parent": 0,
+                "id": 81,
+                "classes": "",
+                "url": "{home}/wishlist/"
+            },
+            {
+                "title": "السلة",
+                "type": "custom",
+                "position": 5,
+                "parent": 0,
+                "id": 82,
+                "classes": "",
+                "url": "{home}/cart/"
+            }
+        ]
+    }
+]

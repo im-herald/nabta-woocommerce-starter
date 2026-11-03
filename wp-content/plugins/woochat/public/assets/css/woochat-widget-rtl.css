@@ -1,0 +1,27 @@
+/*
+ * WooCHAT widget: right-to-left additions.
+ *
+ * The main stylesheet uses logical properties, so layout mirrors on its own
+ * (the launcher side is a setting, see `data-position`). This file only
+ * covers glyphs and alignment details that cannot be expressed logically.
+ */
+@layer woochat {
+	[dir="rtl"] .woochat-widget__message-bubble {
+		text-align: start;
+	}
+
+	[dir="rtl"] .woochat-widget__new-messages svg,
+	[dir="rtl"] .woochat-widget__bubble-icon--chat {
+		transform: scaleX(-1);
+	}
+
+	[dir="rtl"] .woochat-widget__bubble--open .woochat-widget__bubble-icon--chat {
+		transform: scaleX(-1) rotate(45deg) scale(0.6);
+	}
+
+	[dir="rtl"] .woochat-widget__order-card-rows dd,
+	[dir="rtl"] .woochat-widget__history-date,
+	[dir="rtl"] .woochat-widget__message-meta time {
+		font-variant-numeric: tabular-nums;
+	}
+}

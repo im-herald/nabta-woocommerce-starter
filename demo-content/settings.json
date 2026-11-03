@@ -1,0 +1,107 @@
+{
+    "wp": {
+        "blogname": "نَبْضة",
+        "blogdescription": "",
+        "timezone_string": "Africa/Cairo",
+        "WPLANG": "ar",
+        "date_format": "j F Y",
+        "time_format": "g:i a",
+        "start_of_week": "6",
+        "permalink_structure": "/%postname%/",
+        "show_on_front": "page"
+    },
+    "woocommerce": {
+        "woocommerce_currency": "EGP",
+        "woocommerce_currency_pos": "right_space",
+        "woocommerce_price_thousand_sep": ",",
+        "woocommerce_price_decimal_sep": ".",
+        "woocommerce_price_num_decimals": "0",
+        "woocommerce_weight_unit": "kg",
+        "woocommerce_dimension_unit": "cm",
+        "woocommerce_calc_taxes": "no",
+        "woocommerce_enable_coupons": "yes",
+        "woocommerce_enable_guest_checkout": "yes",
+        "woocommerce_enable_checkout_login_reminder": "yes",
+        "woocommerce_enable_signup_and_login_from_checkout": "yes",
+        "woocommerce_enable_myaccount_registration": "yes",
+        "woocommerce_registration_generate_username": "yes",
+        "woocommerce_registration_generate_password": "no",
+        "woocommerce_enable_reviews": "yes",
+        "woocommerce_enable_review_rating": "yes",
+        "woocommerce_review_rating_required": "yes",
+        "woocommerce_review_rating_verification_required": "no",
+        "woocommerce_enable_ajax_add_to_cart": "yes",
+        "woocommerce_cart_redirect_after_add": "no",
+        "woocommerce_thumbnail_cropping": "uncropped",
+        "woocommerce_thumbnail_image_width": "600",
+        "woocommerce_single_image_width": "1200",
+        "woocommerce_default_country": "EG:EGC",
+        "woocommerce_store_address": "شارع تجريبي 1، القاهرة (عنوان للعرض فقط)",
+        "woocommerce_store_address_2": "",
+        "woocommerce_store_city": "القاهرة",
+        "woocommerce_store_postcode": "11511",
+        "woocommerce_manage_stock": "yes",
+        "woocommerce_notify_low_stock_amount": "3",
+        "woocommerce_hold_stock_minutes": "60",
+        "woocommerce_default_catalog_orderby": "menu_order",
+        "woocommerce_email_from_name": "نَبْضة",
+        "woocommerce_cod_settings": {
+            "enabled": "yes",
+            "title": "الدفع عند الاستلام",
+            "description": "ادفع نقداً للمندوب عند استلام الطلب. (متجر تجريبي: لا يتم تحصيل أي مبلغ.)",
+            "instructions": "يتم تحصيل قيمة الطلب نقداً عند التسليم.",
+            "enable_for_methods": [],
+            "enable_for_virtual": "yes"
+        }
+    },
+    "pages": {
+        "shop": "shop",
+        "cart": "cart",
+        "checkout": "checkout",
+        "myaccount": "my-account",
+        "terms": "terms",
+        "front": "home-demo",
+        "privacy": "privacy-policy"
+    },
+    "shipping_zones": [
+        {
+            "name": "مصر",
+            "locations": [
+                {
+                    "code": "EG",
+                    "type": "country"
+                }
+            ],
+            "methods": [
+                {
+                    "id": "flat_rate",
+                    "enabled": "yes",
+                    "settings": {
+                        "title": "توصيل للمنزل",
+                        "cost": "75",
+                        "tax_status": "none"
+                    }
+                },
+                {
+                    "id": "free_shipping",
+                    "enabled": "yes",
+                    "settings": {
+                        "title": "توصيل مجاني للطلبات فوق 10,000 ج.م",
+                        "requires": "min_amount",
+                        "min_amount": "10000",
+                        "ignore_discounts": "no"
+                    }
+                },
+                {
+                    "id": "local_pickup",
+                    "enabled": "yes",
+                    "settings": {
+                        "title": "استلام من الفرع",
+                        "cost": "0",
+                        "tax_status": "none"
+                    }
+                }
+            ]
+        }
+    ]
+}

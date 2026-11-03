@@ -1,0 +1,32 @@
+# Local configuration and secrets
+tools/wpenv.sh
+*.env
+.env.*
+
+# Dependencies and vendored packages
+node_modules/
+tools/icons/vendor/
+tools/fonts-lab/*/
+!tools/fonts-lab/
+tools/fonts-lab/out/
+tools/fonts-lab/*.html
+
+# Generated output, screenshots, browser profiles
+tools/browser/out/
+tools/browser/profiles/
+*.log
+
+# Site and database artefacts
+*.sql
+*.sql.gz
+*.zip
+*.tgz
+clone/
+backups/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+__pycache__/

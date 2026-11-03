@@ -1,0 +1,481 @@
+# Copyright (C) 2026 Nabta starter
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Nabta 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/nabta\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-03T17:42:52+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: nabta\n"
+
+#. Theme Name of the theme
+#: style.css
+msgid "Nabta"
+msgstr ""
+
+#. Theme URI of the theme
+#: style.css
+msgid "https://example.test/nabta"
+msgstr ""
+
+#. Description of the theme
+#: style.css
+msgid "Arabic-first, RTL WooCommerce storefront theme for the نَبْضة electronics starter. Presentation only: brand data, shop rules and homepage sections come from the nabta-core plugin."
+msgstr ""
+
+#. Author of the theme
+#: style.css
+msgid "Nabta starter"
+msgstr ""
+
+#. Author URI of the theme
+#: style.css
+msgid "https://example.test"
+msgstr ""
+
+#: 404.php:14
+msgid "This page does not exist"
+msgstr ""
+
+#: 404.php:15
+msgid "The link may be old or mistyped. Search for what you need or go back to the store."
+msgstr ""
+
+#: 404.php:17
+#: 404.php:18
+#: template-parts/header/full.php:25
+msgid "Search products"
+msgstr ""
+
+#: 404.php:20
+#: template-parts/header/full.php:28
+#: template-parts/header/full.php:33
+msgid "Search"
+msgstr ""
+
+#: 404.php:23
+#: inc/nav.php:130
+#: inc/template-tags.php:149
+#: template-parts/footer/bottom-nav.php:22
+msgid "Home"
+msgstr ""
+
+#: 404.php:24
+#: inc/nav.php:136
+#: inc/nav.php:152
+msgid "All products"
+msgstr ""
+
+#: 404.php:25
+msgid "Contact us"
+msgstr ""
+
+#: header.php:19
+msgid "Skip to content"
+msgstr ""
+
+#: inc/assets.php:70
+msgid "Added to your cart"
+msgstr ""
+
+#: inc/assets.php:71
+msgid "Could not add this product. Please try again."
+msgstr ""
+
+#: inc/assets.php:72
+#: woocommerce/cart/mini-cart.php:93
+msgid "View cart"
+msgstr ""
+
+#: inc/assets.php:73
+msgid "No matching products"
+msgstr ""
+
+#: inc/assets.php:74
+msgid "Searching…"
+msgstr ""
+
+#: inc/assets.php:75
+msgid "Products"
+msgstr ""
+
+#: inc/assets.php:76
+msgid "Show all results"
+msgstr ""
+
+#: inc/assets.php:77
+msgid "d"
+msgstr ""
+
+#: inc/assets.php:78
+msgid "h"
+msgstr ""
+
+#: inc/assets.php:79
+msgid "m"
+msgstr ""
+
+#: inc/assets.php:80
+msgid "s"
+msgstr ""
+
+#: inc/assets.php:81
+msgid "Offer ended"
+msgstr ""
+
+#: inc/assets.php:82
+msgid "Removed from your cart"
+msgstr ""
+
+#: inc/assets.php:83
+msgid "Updating…"
+msgstr ""
+
+#: inc/assets.php:84
+msgid "Link copied"
+msgstr ""
+
+#. translators: %s: store name
+#: inc/brand.php:52
+#, php-format
+msgid "%s, home page"
+msgstr ""
+
+#. translators: %s: category
+#: inc/nav.php:29
+#, php-format
+msgid "Open the %s menu"
+msgstr ""
+
+#: inc/nav.php:69
+msgid "Deals in this category"
+msgstr ""
+
+#: inc/nav.php:70
+msgid "New arrivals"
+msgstr ""
+
+#: inc/nav.php:71
+msgid "Lowest price first"
+msgstr ""
+
+#: inc/nav.php:74
+msgid "Brands"
+msgstr ""
+
+#. translators: %s: category
+#: inc/nav.php:80
+#, php-format
+msgid "All %s"
+msgstr ""
+
+#: inc/nav.php:83
+msgid "Latest"
+msgstr ""
+
+#: inc/nav.php:109
+msgid "Categories"
+msgstr ""
+
+#: inc/nav.php:135
+#: inc/nav.php:151
+msgid "Deals"
+msgstr ""
+
+#: inc/nav.php:156
+#: template-parts/footer/bottom-nav.php:27
+#: template-parts/footer/footer.php:43
+msgid "Help"
+msgstr ""
+
+#: inc/setup.php:31
+msgid "Primary menu (categories)"
+msgstr ""
+
+#: inc/setup.php:32
+msgid "Footer: shop"
+msgstr ""
+
+#: inc/setup.php:33
+msgid "Footer: help"
+msgstr ""
+
+#: inc/setup.php:34
+msgid "Footer: account"
+msgstr ""
+
+#: inc/template-tags.php:51
+msgid "Out of stock"
+msgstr ""
+
+#: inc/template-tags.php:54
+msgid "Available on backorder"
+msgstr ""
+
+#. translators: %d: units left
+#: inc/template-tags.php:58
+#, php-format
+msgid "Only %d left"
+msgid_plural "Only %d left"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/template-tags.php:60
+msgid "In stock"
+msgstr ""
+
+#. translators: %d: percentage
+#: inc/template-tags.php:88
+#, php-format
+msgid "Up to %d%% off"
+msgstr ""
+
+#. translators: %d: percentage
+#: inc/template-tags.php:90
+#, php-format
+msgid "%d%% off"
+msgstr ""
+
+#. translators: %d: days
+#: inc/template-tags.php:108
+#, php-format
+msgid "Ends in %d day"
+msgid_plural "Ends in %d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: days
+#: inc/template-tags.php:108
+msgid "Ends today"
+msgstr ""
+
+#. translators: %d: review count
+#: inc/template-tags.php:122
+#, php-format
+msgid "%d review"
+msgid_plural "%d reviews"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/template-tags.php:149
+msgid "Breadcrumb"
+msgstr ""
+
+#: inc/template-tags.php:156
+#: template-parts/footer/bottom-nav.php:29
+#: template-parts/header/full.php:37
+msgid "Cart"
+msgstr ""
+
+#: inc/template-tags.php:156
+#: woocommerce/cart/mini-cart.php:92
+msgid "Checkout"
+msgstr ""
+
+#: inc/template-tags.php:156
+msgid "Confirmation"
+msgstr ""
+
+#: inc/template-tags.php:157
+msgid "Checkout progress"
+msgstr ""
+
+#: inc/woocommerce.php:85
+msgid "Previous page"
+msgstr ""
+
+#: inc/woocommerce.php:86
+msgid "Next page"
+msgstr ""
+
+#: inc/woocommerce.php:96
+msgid "Default sorting"
+msgstr ""
+
+#: inc/woocommerce.php:97
+msgid "Best sellers"
+msgstr ""
+
+#: inc/woocommerce.php:98
+msgid "Top rated"
+msgstr ""
+
+#: inc/woocommerce.php:99
+msgid "Newest"
+msgstr ""
+
+#: inc/woocommerce.php:100
+msgid "Price: low to high"
+msgstr ""
+
+#: inc/woocommerce.php:101
+msgid "Price: high to low"
+msgstr ""
+
+#. translators: %s: search query
+#: index.php:18
+#, php-format
+msgid "Search results for: %s"
+msgstr ""
+
+#: index.php:44
+msgid "Nothing found"
+msgstr ""
+
+#: index.php:45
+msgid "Try another word, or browse the categories."
+msgstr ""
+
+#: index.php:46
+msgid "Browse the store"
+msgstr ""
+
+#: template-parts/drawer-cart.php:17
+msgid "Your cart"
+msgstr ""
+
+#: template-parts/drawer-cart.php:18
+#: template-parts/mobile-menu.php:14
+msgid "Close"
+msgstr ""
+
+#: template-parts/footer/bottom-nav.php:21
+msgid "Quick navigation"
+msgstr ""
+
+#: template-parts/footer/bottom-nav.php:23
+#: template-parts/footer/footer.php:43
+msgid "Shop"
+msgstr ""
+
+#: template-parts/footer/bottom-nav.php:25
+msgid "Chat"
+msgstr ""
+
+#: template-parts/footer/bottom-nav.php:30
+msgid "Account"
+msgstr ""
+
+#: template-parts/footer/footer.php:43
+#: template-parts/header/full.php:35
+#: template-parts/mobile-menu.php:20
+msgid "My account"
+msgstr ""
+
+#. translators: %s: list of enabled payment methods
+#: template-parts/footer/footer.php:60
+#, php-format
+msgid "Payment: %s"
+msgstr ""
+
+#. translators: 1: year, 2: store name
+#: template-parts/footer/footer.php:63
+#, php-format
+msgid "© %1$s %2$s. All rights reserved."
+msgstr ""
+
+#: template-parts/header/full.php:22
+msgid "Open the menu"
+msgstr ""
+
+#: template-parts/header/full.php:26
+msgid "Search for a phone, laptop, headphones…"
+msgstr ""
+
+#: template-parts/header/full.php:29
+msgid "Close search"
+msgstr ""
+
+#: template-parts/header/full.php:30
+msgid "Suggestions"
+msgstr ""
+
+#: template-parts/header/full.php:32
+msgid "Account and cart"
+msgstr ""
+
+#: template-parts/header/full.php:35
+msgid "Log in"
+msgstr ""
+
+#: template-parts/header/full.php:36
+#: template-parts/mobile-menu.php:21
+msgid "Wishlist"
+msgstr ""
+
+#: template-parts/header/minimal.php:13
+msgid "Back to the store"
+msgstr ""
+
+#: template-parts/mobile-menu.php:13
+msgid "Browse"
+msgstr ""
+
+#: template-parts/mobile-menu.php:20
+msgid "Log in or register"
+msgstr ""
+
+#: template-parts/mobile-menu.php:22
+msgid "Track your order"
+msgstr ""
+
+#. translators: %s is the product name
+#: woocommerce/cart/mini-cart.php:67
+#, php-format
+msgid "Remove %s from cart"
+msgstr ""
+
+#. translators: %s is the product name
+#: woocommerce/cart/mini-cart.php:72
+#, php-format
+msgid "%s removed from cart"
+msgstr ""
+
+#: woocommerce/cart/mini-cart.php:89
+msgid "Shipping is calculated at checkout after you choose your governorate."
+msgstr ""
+
+#: woocommerce/cart/mini-cart.php:100
+msgid "Your cart is empty."
+msgstr ""
+
+#: woocommerce/cart/mini-cart.php:101
+msgid "Start shopping"
+msgstr ""
+
+#. translators: %d: number of photos
+#: woocommerce/content-product.php:50
+#, php-format
+msgid "%d photo"
+msgid_plural "%d photos"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: product name
+#: woocommerce/global/quantity-input.php:27
+#, php-format
+msgid "Quantity of %s"
+msgstr ""
+
+#: woocommerce/global/quantity-input.php:28
+msgid "Quantity"
+msgstr ""
+
+#: woocommerce/global/quantity-input.php:42
+msgid "Decrease quantity"
+msgstr ""
+
+#: woocommerce/global/quantity-input.php:53
+msgctxt "Product quantity input tooltip"
+msgid "Qty"
+msgstr ""
+
+#: woocommerce/global/quantity-input.php:64
+msgid "Increase quantity"
+msgstr ""

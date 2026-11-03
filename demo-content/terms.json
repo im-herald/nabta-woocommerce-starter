@@ -1,0 +1,149 @@
+{
+    "product_cat": [
+        {
+            "slug": "uncategorized",
+            "name": "Uncategorized",
+            "description": "",
+            "parent": "",
+            "thumbnail_file": "",
+            "order": 0
+        },
+        {
+            "slug": "accessories",
+            "name": "الإكسسوارات",
+            "description": "شواحن وحافظات وإكسسوارات.",
+            "parent": "",
+            "thumbnail_file": "nabta-case-demo.jpg",
+            "order": 0
+        },
+        {
+            "slug": "headphones",
+            "name": "السماعات",
+            "description": "سماعات لاسلكية وسلكية.",
+            "parent": "",
+            "thumbnail_file": "nabta-headphones-demo.jpg",
+            "order": 0
+        },
+        {
+            "slug": "laptops",
+            "name": "اللابتوبات",
+            "description": "لابتوبات للعمل والدراسة والاستخدام اليومي.",
+            "parent": "",
+            "thumbnail_file": "nabta-laptop-illustrative.jpg",
+            "order": 0
+        },
+        {
+            "slug": "mobiles",
+            "name": "الموبايلات",
+            "description": "موبايلات بخيارات ألوان وسعات مختلفة.",
+            "parent": "",
+            "thumbnail_file": "nabta-phone-a-demo.jpg",
+            "order": 0
+        }
+    ],
+    "product_brand": [
+        {
+            "slug": "audio-demo",
+            "name": "أوديو ديمو",
+            "description": "ماركة تجريبية للعرض فقط.",
+            "parent": "",
+            "thumbnail_file": "",
+            "order": 0
+        },
+        {
+            "slug": "power-demo",
+            "name": "باور ديمو",
+            "description": "ماركة تجريبية للعرض فقط.",
+            "parent": "",
+            "thumbnail_file": "",
+            "order": 0
+        },
+        {
+            "slug": "tech-demo",
+            "name": "تيك ديمو",
+            "description": "ماركة تجريبية للعرض فقط.",
+            "parent": "",
+            "thumbnail_file": "",
+            "order": 0
+        },
+        {
+            "slug": "nabta",
+            "name": "نَبْضة",
+            "description": "ماركة تجريبية للعرض فقط.",
+            "parent": "",
+            "thumbnail_file": "",
+            "order": 0
+        }
+    ],
+    "attributes": [
+        {
+            "slug": "ram",
+            "label": "الرامات",
+            "type": "select",
+            "terms": [
+                {
+                    "slug": "4gb",
+                    "name": "4GB",
+                    "order": 0
+                },
+                {
+                    "slug": "6gb",
+                    "name": "6GB",
+                    "order": 1
+                },
+                {
+                    "slug": "8gb",
+                    "name": "8GB",
+                    "order": 2
+                },
+                {
+                    "slug": "12gb",
+                    "name": "12GB",
+                    "order": 3
+                },
+                {
+                    "slug": "16gb",
+                    "name": "16GB",
+                    "order": 4
+                },
+                {
+                    "slug": "32gb",
+                    "name": "32GB",
+                    "order": 5
+                }
+            ]
+        },
+        {
+            "slug": "storage",
+            "label": "السعة",
+            "type": "select",
+            "terms": [
+                {
+                    "slug": "64gb",
+                    "name": "64GB",
+                    "order": 0
+                },
+                {
+                    "slug": "128gb",
+                    "name": "128GB",
+                    "order": 1
+                },
+                {
+                    "slug": "256gb",
+                    "name": "256GB",
+                    "order": 2
+                },
+                {
+                    "slug": "512gb",
+                    "name": "512GB",
+                    "order": 3
+                },
+                {
+                    "slug": "1tb",
+                    "name": "1TB",
+                    "order": 4
+                }
+            ]
+        }
+    ]
+}

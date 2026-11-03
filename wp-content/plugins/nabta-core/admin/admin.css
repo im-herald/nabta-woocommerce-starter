@@ -1,0 +1,7 @@
+.nabta-admin .nabta-fieldset { border: 1px solid #dcdcde; border-radius: 4px; padding: 0 16px 8px; margin: 12px 0 20px; background: #fff; }
+.nabta-admin .nabta-fieldset legend { font-weight: 600; padding: 0 6px; }
+.nabta-admin .nabta-media__preview img { display: block; max-width: 150px; height: auto; margin-bottom: 8px; border: 1px solid #dcdcde; border-radius: 4px; }
+.nabta-admin .nabta-swatches { max-width: 640px; }
+.nabta-admin .nabta-tools .card { max-width: 760px; margin-top: 16px; }
+.nabta-admin .nabta-log { max-height: 320px; overflow: auto; background: #1d2327; color: #f0f0f1; padding: 12px; border-radius: 4px; font-size: 12px; direction: ltr; text-align: left; }
+.nabta-admin .form-table th { width: 220px; }

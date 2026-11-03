@@ -1,0 +1,600 @@
+[
+    {
+        "type": "simple",
+        "name": "هاتف نَبْضة One",
+        "slug": "%d9%87%d8%a7%d8%aa%d9%81-%d9%86%d9%8e%d8%a8%d9%92%d8%b6%d8%a9-one",
+        "status": "publish",
+        "sku": "",
+        "regular_price": "12999",
+        "sale_price": "10999",
+        "date_on_sale_to": "",
+        "manage_stock": true,
+        "stock": 7,
+        "stock_status": "instock",
+        "virtual": false,
+        "weight": "0.25",
+        "length": "16",
+        "width": "8",
+        "height": "1",
+        "featured": true,
+        "catalog_visibility": "visible",
+        "menu_order": 0,
+        "short_description": "هاتف تجريبي؛ الصورة توضيحية وتشمل قاعدة للعرض فقط.",
+        "description": "<p>صورة توضيحية لهاتف أسود. قاعدة الشحن في الصورة للتوضيح ولا تمثل ملحقاً مشمولاً. المنتج والسعر تجريبيان، والمواصفات غير مؤكدة.</p>",
+        "categories": [
+            "mobiles"
+        ],
+        "brands": [
+            "nabta"
+        ],
+        "tags": [],
+        "attributes": [
+            {
+                "name": "pa_storage",
+                "taxonomy": true,
+                "options": [
+                    "128GB"
+                ],
+                "visible": true,
+                "variation": false,
+                "position": 0
+            },
+            {
+                "name": "pa_ram",
+                "taxonomy": true,
+                "options": [
+                    "8GB"
+                ],
+                "visible": true,
+                "variation": false,
+                "position": 1
+            }
+        ],
+        "image_file": "nabta-phone-c-demo.jpg",
+        "gallery_files": [],
+        "illustrative": true,
+        "upsell_slugs": [],
+        "cross_sell_slugs": []
+    },
+    {
+        "type": "simple",
+        "name": "هاتف نَبْضة Lite",
+        "slug": "%d9%87%d8%a7%d8%aa%d9%81-%d9%86%d9%8e%d8%a8%d9%92%d8%b6%d8%a9-lite",
+        "status": "publish",
+        "sku": "",
+        "regular_price": "7999",
+        "sale_price": "",
+        "date_on_sale_to": "",
+        "manage_stock": true,
+        "stock": 6,
+        "stock_status": "instock",
+        "virtual": false,
+        "weight": "0.22",
+        "length": "16",
+        "width": "8",
+        "height": "1",
+        "featured": true,
+        "catalog_visibility": "visible",
+        "menu_order": 0,
+        "short_description": "هاتف تجريبي بواجهة سوداء؛ الصورة توضيحية.",
+        "description": "<p>صورة توضيحية لهاتف بواجهة سوداء على خلفية فاتحة. المنتج والسعر تجريبيان، والمواصفات غير مؤكدة.</p>",
+        "categories": [
+            "mobiles"
+        ],
+        "brands": [
+            "nabta"
+        ],
+        "tags": [],
+        "attributes": [
+            {
+                "name": "pa_storage",
+                "taxonomy": true,
+                "options": [
+                    "64GB"
+                ],
+                "visible": true,
+                "variation": false,
+                "position": 0
+            },
+            {
+                "name": "pa_ram",
+                "taxonomy": true,
+                "options": [
+                    "4GB"
+                ],
+                "visible": true,
+                "variation": false,
+                "position": 1
+            }
+        ],
+        "image_file": "nabta-phone-a-demo.jpg",
+        "gallery_files": [],
+        "illustrative": true,
+        "upsell_slugs": [],
+        "cross_sell_slugs": []
+    },
+    {
+        "type": "simple",
+        "name": "لابتوب نَبْضة للعمل",
+        "slug": "%d9%84%d8%a7%d8%a8%d8%aa%d9%88%d8%a8-%d9%86%d9%8e%d8%a8%d9%92%d8%b6%d8%a9-%d9%84%d9%84%d8%b9%d9%85%d9%84",
+        "status": "publish",
+        "sku": "",
+        "regular_price": "24999",
+        "sale_price": "22999",
+        "date_on_sale_to": "",
+        "manage_stock": true,
+        "stock": 5,
+        "stock_status": "instock",
+        "virtual": false,
+        "weight": "1.8",
+        "length": "36",
+        "width": "25",
+        "height": "2",
+        "featured": true,
+        "catalog_visibility": "visible",
+        "menu_order": 0,
+        "short_description": "لابتوب تجريبي؛ الصورة تعرض جزءاً منه للتوضيح.",
+        "description": "<p>صورة توضيحية مقربة للوحة مفاتيح لابتوب. المنتج والسعر تجريبيان، والمواصفات غير مؤكدة.</p>",
+        "categories": [
+            "laptops"
+        ],
+        "brands": [
+            "tech-demo"
+        ],
+        "tags": [],
+        "attributes": [
+            {
+                "name": "pa_storage",
+                "taxonomy": true,
+                "options": [
+                    "512GB"
+                ],
+                "visible": true,
+                "variation": false,
+                "position": 0
+            },
+            {
+                "name": "pa_ram",
+                "taxonomy": true,
+                "options": [
+                    "16GB"
+                ],
+                "visible": true,
+                "variation": false,
+                "position": 1
+            }
+        ],
+        "image_file": "nabta-laptop-closeup-demo.jpg",
+        "gallery_files": [],
+        "illustrative": true,
+        "upsell_slugs": [],
+        "cross_sell_slugs": []
+    },
+    {
+        "type": "simple",
+        "name": "لابتوب محمول تجريبي",
+        "slug": "%d9%84%d8%a7%d8%a8%d8%aa%d9%88%d8%a8-%d9%86%d9%8e%d8%a8%d9%92%d8%b6%d8%a9-%d8%a7%d9%84%d9%85%d8%ad%d9%85%d9%88%d9%84",
+        "status": "publish",
+        "sku": "",
+        "regular_price": "31999",
+        "sale_price": "",
+        "date_on_sale_to": "",
+        "manage_stock": true,
+        "stock": 4,
+        "stock_status": "instock",
+        "virtual": false,
+        "weight": "1.6",
+        "length": "35",
+        "width": "24",
+        "height": "2",
+        "featured": true,
+        "catalog_visibility": "visible",
+        "menu_order": 0,
+        "short_description": "صورة مقربة للوحة مفاتيح لابتوب؛ الصورة توضيحية.",
+        "description": "<p>الصورة توضح جهازاً من طرف ثالث ولا تمثل مواصفات المنتج التجريبي أو أي ارتباط تجاري. المواصفات غير مؤكدة والسعر للعرض فقط.</p>",
+        "categories": [
+            "laptops"
+        ],
+        "brands": [
+            "tech-demo"
+        ],
+        "tags": [],
+        "attributes": [
+            {
+                "name": "pa_storage",
+                "taxonomy": true,
+                "options": [
+                    "256GB"
+                ],
+                "visible": true,
+                "variation": false,
+                "position": 0
+            },
+            {
+                "name": "pa_ram",
+                "taxonomy": true,
+                "options": [
+                    "8GB"
+                ],
+                "visible": true,
+                "variation": false,
+                "position": 1
+            }
+        ],
+        "image_file": "nabta-laptop-illustrative.jpg",
+        "gallery_files": [],
+        "illustrative": true,
+        "upsell_slugs": [],
+        "cross_sell_slugs": []
+    },
+    {
+        "type": "simple",
+        "name": "سماعات نَبْضة اللاسلكية",
+        "slug": "%d8%b3%d9%85%d8%a7%d8%b9%d8%a7%d8%aa-%d9%86%d9%8e%d8%a8%d9%92%d8%b6%d8%a9-%d8%a7%d9%84%d9%84%d8%a7%d8%b3%d9%84%d9%83%d9%8a%d8%a9",
+        "status": "publish",
+        "sku": "",
+        "regular_price": "1999",
+        "sale_price": "1499",
+        "date_on_sale_to": "2026-11-17",
+        "manage_stock": true,
+        "stock": 9,
+        "stock_status": "instock",
+        "virtual": false,
+        "weight": "0.3",
+        "length": "20",
+        "width": "18",
+        "height": "8",
+        "featured": false,
+        "catalog_visibility": "visible",
+        "menu_order": 0,
+        "short_description": "سماعة رأس بيضاء لاسلكية؛ الصورة توضيحية.",
+        "description": "<p>صورة توضيحية لسماعة رأس بيضاء لاسلكية. المنتج والسعر تجريبيان، والمواصفات غير مؤكدة.</p>",
+        "categories": [
+            "headphones"
+        ],
+        "brands": [
+            "nabta"
+        ],
+        "tags": [],
+        "attributes": [],
+        "image_file": "nabta-headphones-demo.jpg",
+        "gallery_files": [
+            "nabta-detail-19.jpg"
+        ],
+        "illustrative": true,
+        "upsell_slugs": [],
+        "cross_sell_slugs": []
+    },
+    {
+        "type": "simple",
+        "name": "سماعة رأس سلكية تجريبية",
+        "slug": "%d8%b3%d9%85%d8%a7%d8%b9%d8%a9-%d9%86%d9%8e%d8%a8%d9%92%d8%b6%d8%a9-%d8%a7%d9%84%d9%8a%d9%88%d9%85%d9%8a%d8%a9",
+        "status": "publish",
+        "sku": "",
+        "regular_price": "899",
+        "sale_price": "",
+        "date_on_sale_to": "",
+        "manage_stock": true,
+        "stock": 12,
+        "stock_status": "instock",
+        "virtual": false,
+        "weight": "0.25",
+        "length": "20",
+        "width": "18",
+        "height": "8",
+        "featured": false,
+        "catalog_visibility": "visible",
+        "menu_order": 0,
+        "short_description": "صورة توضيحية لسماعة رأس سلكية سوداء.",
+        "description": "<p>الصورة توضح سماعة من طرف ثالث ولا تمثل مواصفات المنتج التجريبي أو أي ارتباط تجاري. المواصفات غير مؤكدة والسعر للعرض فقط.</p>",
+        "categories": [
+            "headphones"
+        ],
+        "brands": [
+            "audio-demo"
+        ],
+        "tags": [],
+        "attributes": [],
+        "image_file": "nabta-headphones-illustrative.jpg",
+        "gallery_files": [],
+        "illustrative": true,
+        "upsell_slugs": [],
+        "cross_sell_slugs": []
+    },
+    {
+        "type": "simple",
+        "name": "شاحن حائطي تجريبي",
+        "slug": "%d8%b4%d8%a7%d8%ad%d9%86-%d9%86%d9%8e%d8%a8%d9%92%d8%b6%d8%a9-%d8%aa%d8%ac%d8%b1%d9%8a%d8%a8%d9%8a",
+        "status": "publish",
+        "sku": "",
+        "regular_price": "499",
+        "sale_price": "399",
+        "date_on_sale_to": "",
+        "manage_stock": true,
+        "stock": 14,
+        "stock_status": "instock",
+        "virtual": false,
+        "weight": "0.1",
+        "length": "8",
+        "width": "5",
+        "height": "3",
+        "featured": false,
+        "catalog_visibility": "visible",
+        "menu_order": 0,
+        "short_description": "صورة توضيحية لشاحن حائطي يظهر في يد شخص.",
+        "description": "<p>الصورة لشاحن يحمل علامة تجارية من طرف ثالث للتوضيح فقط، ولا تعني أي ارتباط أو تأييد. نوع المنفذ والمواصفات غير مؤكدة والسعر للعرض فقط.</p>",
+        "categories": [
+            "accessories"
+        ],
+        "brands": [
+            "power-demo"
+        ],
+        "tags": [],
+        "attributes": [],
+        "image_file": "nabta-charger-illustrative.jpg",
+        "gallery_files": [],
+        "illustrative": true,
+        "upsell_slugs": [],
+        "cross_sell_slugs": []
+    },
+    {
+        "type": "simple",
+        "name": "حافظة نَبْضة",
+        "slug": "%d8%ad%d8%a7%d9%81%d8%b8%d8%a9-%d9%86%d9%8e%d8%a8%d9%92%d8%b6%d8%a9",
+        "status": "publish",
+        "sku": "",
+        "regular_price": "299",
+        "sale_price": "",
+        "date_on_sale_to": "",
+        "manage_stock": true,
+        "stock": 14,
+        "stock_status": "instock",
+        "virtual": false,
+        "weight": "0.05",
+        "length": "16",
+        "width": "8",
+        "height": "1",
+        "featured": false,
+        "catalog_visibility": "visible",
+        "menu_order": 0,
+        "short_description": "حافظة هاتف شفافة؛ الصورة توضيحية.",
+        "description": "<p>صورة توضيحية لحافظة هاتف شفافة. المنتج والسعر تجريبيان، والتوافق والمواصفات غير مؤكدة.</p>",
+        "categories": [
+            "accessories"
+        ],
+        "brands": [
+            "nabta"
+        ],
+        "tags": [],
+        "attributes": [],
+        "image_file": "nabta-case-demo.jpg",
+        "gallery_files": [],
+        "illustrative": true,
+        "upsell_slugs": [],
+        "cross_sell_slugs": []
+    },
+    {
+        "type": "variable",
+        "name": "هاتف نَبْضة برو",
+        "slug": "%d9%87%d8%a7%d8%aa%d9%81-%d9%86%d9%8e%d8%a8%d9%92%d8%b6%d8%a9-%d8%a8%d8%b1%d9%88",
+        "status": "publish",
+        "sku": "",
+        "regular_price": "",
+        "sale_price": "",
+        "date_on_sale_to": "",
+        "manage_stock": false,
+        "stock": null,
+        "stock_status": "instock",
+        "virtual": false,
+        "weight": "0.25",
+        "length": "16",
+        "width": "8",
+        "height": "1",
+        "featured": true,
+        "catalog_visibility": "visible",
+        "menu_order": 0,
+        "short_description": "هاتف تجريبي بخيارات ألوان؛ الصورة التوضيحية لا تعرض الألوان المتاحة.",
+        "description": "<p>الصورة التوضيحية تعرض واجهة هاتف ولا تمثل اللون المختار. المنتج والسعر تجريبيان، والمواصفات غير مؤكدة.</p>",
+        "categories": [
+            "mobiles"
+        ],
+        "brands": [
+            "nabta"
+        ],
+        "tags": [],
+        "attributes": [
+            {
+                "name": "اللون",
+                "taxonomy": false,
+                "options": [
+                    "أزرق",
+                    "أسود"
+                ],
+                "visible": true,
+                "variation": true,
+                "position": 0
+            },
+            {
+                "name": "pa_storage",
+                "taxonomy": true,
+                "options": [
+                    "256GB"
+                ],
+                "visible": true,
+                "variation": false,
+                "position": 1
+            },
+            {
+                "name": "pa_ram",
+                "taxonomy": true,
+                "options": [
+                    "8GB"
+                ],
+                "visible": true,
+                "variation": false,
+                "position": 2
+            }
+        ],
+        "image_file": "nabta-phone-a-demo.jpg",
+        "gallery_files": [
+            "nabta-detail-23.jpg"
+        ],
+        "illustrative": true,
+        "upsell_slugs": [],
+        "cross_sell_slugs": [],
+        "variations": [
+            {
+                "attributes": {
+                    "%d8%a7%d9%84%d9%84%d9%88%d9%86": "أزرق"
+                },
+                "sku": "",
+                "regular_price": "18999",
+                "sale_price": "",
+                "manage_stock": true,
+                "stock": 5,
+                "stock_status": "instock",
+                "weight": "0.25",
+                "image_file": "nabta-phone-a-demo.jpg",
+                "status": "publish"
+            },
+            {
+                "attributes": {
+                    "%d8%a7%d9%84%d9%84%d9%88%d9%86": "أسود"
+                },
+                "sku": "",
+                "regular_price": "19499",
+                "sale_price": "",
+                "manage_stock": true,
+                "stock": 5,
+                "stock_status": "instock",
+                "weight": "0.25",
+                "image_file": "nabta-phone-a-demo.jpg",
+                "status": "publish"
+            }
+        ]
+    },
+    {
+        "type": "simple",
+        "name": "سماعة نَبْضة Air (تجريبي)",
+        "slug": "nabta-air-demo",
+        "status": "publish",
+        "sku": "",
+        "regular_price": "2499",
+        "sale_price": "",
+        "date_on_sale_to": "",
+        "manage_stock": true,
+        "stock": 0,
+        "stock_status": "outofstock",
+        "virtual": false,
+        "weight": "0.2",
+        "length": "",
+        "width": "",
+        "height": "",
+        "featured": false,
+        "catalog_visibility": "visible",
+        "menu_order": 0,
+        "short_description": "سماعة لاسلكية خفيفة؛ منتج تجريبي لاختبار حالة «غير متوفر» وطلب التنبيه عند التوفر.",
+        "description": "<p>منتج تجريبي أُنشئ لاختبار حالة نفاد المخزون. الصورة توضيحية والسعر للعرض فقط.</p>",
+        "categories": [
+            "headphones"
+        ],
+        "brands": [
+            "nabta"
+        ],
+        "tags": [],
+        "attributes": [],
+        "image_file": "nabta-headphones-demo.jpg",
+        "gallery_files": [],
+        "illustrative": true,
+        "upsell_slugs": [],
+        "cross_sell_slugs": []
+    },
+    {
+        "type": "variable",
+        "name": "هاتف نَبْضة Max (تجريبي)",
+        "slug": "nabta-max-demo",
+        "status": "publish",
+        "sku": "",
+        "regular_price": "",
+        "sale_price": "",
+        "date_on_sale_to": "",
+        "manage_stock": false,
+        "stock": null,
+        "stock_status": "instock",
+        "virtual": false,
+        "weight": "0.25",
+        "length": "",
+        "width": "",
+        "height": "",
+        "featured": false,
+        "catalog_visibility": "visible",
+        "menu_order": 0,
+        "short_description": "هاتف بسعتين؛ منتج تجريبي لاختبار اختيار السعة ونفاد أحد الخيارات.",
+        "description": "<p>منتج تجريبي أُنشئ لاختبار المنتجات المتغيرة. الصورة توضيحية والأسعار للعرض فقط.</p>",
+        "categories": [
+            "mobiles"
+        ],
+        "brands": [
+            "nabta"
+        ],
+        "tags": [],
+        "attributes": [
+            {
+                "name": "pa_storage",
+                "taxonomy": true,
+                "options": [
+                    "128GB",
+                    "256GB"
+                ],
+                "visible": true,
+                "variation": true,
+                "position": 0
+            },
+            {
+                "name": "pa_ram",
+                "taxonomy": true,
+                "options": [
+                    "8GB"
+                ],
+                "visible": true,
+                "variation": false,
+                "position": 1
+            }
+        ],
+        "image_file": "nabta-phone-c-demo.jpg",
+        "gallery_files": [],
+        "illustrative": true,
+        "upsell_slugs": [],
+        "cross_sell_slugs": [],
+        "variations": [
+            {
+                "attributes": {
+                    "pa_storage": "128gb"
+                },
+                "sku": "",
+                "regular_price": "21999",
+                "sale_price": "",
+                "manage_stock": true,
+                "stock": 3,
+                "stock_status": "instock",
+                "weight": "0.25",
+                "image_file": "nabta-phone-c-demo.jpg",
+                "status": "publish"
+            },
+            {
+                "attributes": {
+                    "pa_storage": "256gb"
+                },
+                "sku": "",
+                "regular_price": "23999",
+                "sale_price": "",
+                "manage_stock": true,
+                "stock": 0,
+                "stock_status": "outofstock",
+                "weight": "0.25",
+                "image_file": "nabta-phone-c-demo.jpg",
+                "status": "publish"
+            }
+        ]
+    }
+]

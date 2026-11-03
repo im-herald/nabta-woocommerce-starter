@@ -1,0 +1,148 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: ti-woocommerce-wishlist\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Generator: tools/i18n/build-ar.py\n"
+
+msgid "Product Name"
+msgstr "المنتج"
+
+msgid "Unit Price"
+msgstr "السعر"
+
+msgid "Date Added"
+msgstr "تاريخ الإضافة"
+
+msgid "Stock Status"
+msgstr "حالة المخزون"
+
+msgid "Add to Cart"
+msgstr "أضف إلى السلة"
+
+msgid "Actions"
+msgstr "الإجراءات"
+
+msgid "Remove"
+msgstr "حذف"
+
+msgid "Apply Action"
+msgstr "تطبيق"
+
+msgid "Add to Wishlist"
+msgstr "أضف إلى المفضلة"
+
+msgid "Remove from Wishlist"
+msgstr "إزالة من المفضلة"
+
+msgid "Product added to Wishlist"
+msgstr "تمت إضافة المنتج إلى المفضلة"
+
+msgid "Product removed from Wishlist"
+msgstr "تمت إزالة المنتج من المفضلة"
+
+msgid "Product already in Wishlist"
+msgstr "المنتج موجود في المفضلة بالفعل"
+
+msgid "Wishlist"
+msgstr "المفضلة"
+
+msgid "My Wishlist"
+msgstr "مفضلتي"
+
+msgid "Default wishlist"
+msgstr "المفضلة"
+
+msgid "Add Selected to Cart"
+msgstr "أضف المحدد إلى السلة"
+
+msgid "Add All to Cart"
+msgstr "أضف الكل إلى السلة"
+
+msgid "Remove Selected Products"
+msgstr "إزالة المنتجات المحددة"
+
+msgid "Remove All Products"
+msgstr "إزالة كل المنتجات"
+
+msgid "In stock"
+msgstr "متوفر"
+
+msgid "Out of stock"
+msgstr "غير متوفر"
+
+msgid "No products were added to the wishlist"
+msgstr "لم تتم إضافة منتجات إلى المفضلة"
+
+msgid "Wishlist is empty"
+msgstr "المفضلة فارغة"
+
+msgid "Return to shop"
+msgstr "العودة إلى المتجر"
+
+msgid "View Wishlist"
+msgstr "عرض المفضلة"
+
+msgid "Share on"
+msgstr "مشاركة على"
+
+msgid "Copied"
+msgstr "تم النسخ"
+
+msgid "Copy link"
+msgstr "نسخ الرابط"
+
+msgid "Select options"
+msgstr "اختر الخيارات"
+
+msgid "Product"
+msgstr "المنتج"
+
+msgid "Price"
+msgstr "السعر"
+
+msgid "Product Added to Wishlist"
+msgstr "تمت إضافة المنتج إلى المفضلة"
+
+msgid "Product Removed from Wishlist"
+msgstr "تمت إزالة المنتج من المفضلة"
+
+msgid "Products added to Wishlist"
+msgstr "تمت إضافة المنتجات إلى المفضلة"
+
+msgid "Products removed from Wishlist"
+msgstr "تمت إزالة المنتجات من المفضلة"
+
+msgid "Product(s) added to Cart"
+msgstr "تمت إضافة المنتجات إلى السلة"
+
+msgid "Product(s) removed from Wishlist"
+msgstr "تمت إزالة المنتجات من المفضلة"
+
+msgid "Products added to Cart"
+msgstr "تمت إضافة المنتجات إلى السلة"
+
+msgid "Product added to Cart"
+msgstr "تمت إضافة المنتج إلى السلة"
+
+msgid "Close"
+msgstr "إغلاق"
+
+msgid "Your Wishlist is currently empty."
+msgstr "قائمة المفضلة فارغة حالياً."
+
+msgid "Return To Shop"
+msgstr "العودة إلى المتجر"
+
+msgid "Continue Shopping"
+msgstr "متابعة التسوق"
+
+msgid "Checkout"
+msgstr "إتمام الطلب"
+
+msgid "View Cart"
+msgstr "عرض السلة"
+

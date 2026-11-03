@@ -1,0 +1,19 @@
+/*
+Theme Name: Nabta
+Theme URI: https://example.test/nabta
+Author: Nabta starter
+Author URI: https://example.test
+Description: Arabic-first, RTL WooCommerce storefront theme for the نَبْضة electronics starter. Presentation only: brand data, shop rules and homepage sections come from the nabta-core plugin.
+Version: 1.0.0
+Requires at least: 6.6
+Tested up to: 7.1
+Requires PHP: 8.1
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: nabta
+Tags: e-commerce, rtl-language-support, custom-menu, custom-logo, translation-ready
+WC requires at least: 9.0
+WC tested up to: 11.2
+*/
+
+/* All styles live in assets/css/*.css (enqueued in cascade layers). This file only carries the theme header. */
