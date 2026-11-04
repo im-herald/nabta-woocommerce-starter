@@ -382,540 +382,801 @@
 	}
 }
 
-/* Inbox-specific styles */
-.woochat-inbox__stats {
-	display: flex;
-	gap: var(--woochat-spacing-md);
-	margin-bottom: var(--woochat-spacing-lg);
+/* =====================================================================
+   Agent dashboard (Inbox + Conversation)
+   Clean, card-based layout on a soft canvas. Logical properties only, so
+   the same rules serve LTR and RTL admin locales. Class names that the
+   dashboard script binds to are unchanged; only presentation moved.
+   ===================================================================== */
+.woochat-inbox,
+.woochat-conversation {
+	--wcd-canvas: #f3f4f6;
+	--wcd-surface: #ffffff;
+	--wcd-surface-2: #f8f9fb;
+	--wcd-line: #e4e6ea;
+	--wcd-line-strong: #cfd3d9;
+	--wcd-ink: #111827;
+	--wcd-ink-2: #4b5563;
+	--wcd-ink-3: #6b7280;
+	--wcd-ink-4: #9ca3af;
+	--wcd-accent: #3858e9;
+	--wcd-accent-hover: #2c47c9;
+	--wcd-accent-soft: #eef1fe;
+	--wcd-accent-ink: #ffffff;
+	--wcd-ok: #1a7f37;
+	--wcd-ok-soft: #e6f4ea;
+	--wcd-warn: #9a6700;
+	--wcd-warn-soft: #fff4d6;
+	--wcd-danger: #c0392b;
+	--wcd-danger-soft: #fdecea;
+	--wcd-info: #0b5cad;
+	--wcd-info-soft: #e7f1fb;
+	--wcd-note: #7a5200;
+	--wcd-note-soft: #fff7e0;
+	--wcd-note-line: #f1c963;
+	--wcd-r: 12px;
+	--wcd-r-sm: 8px;
+	--wcd-r-pill: 999px;
+	--wcd-shadow: 0 1px 2px rgba(17, 24, 39, 0.05), 0 1px 1px rgba(17, 24, 39, 0.03);
+	--wcd-shadow-2: 0 8px 24px rgba(17, 24, 39, 0.12);
+	--wcd-t: 160ms cubic-bezier(0.2, 0, 0, 1);
+	--wcd-control: 36px;
+	--wcd-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+	color: var(--wcd-ink);
+	font-family: var(--wcd-font);
+	-webkit-font-smoothing: antialiased;
 }
 
-.woochat-inbox__stat-card {
-	flex: 1;
-	background: var(--woochat-card-bg);
-	border: 1px solid var(--woochat-border);
-	border-radius: var(--woochat-radius-md);
-	padding: var(--woochat-spacing-md);
-	text-align: center;
+.woochat-inbox.wrap,
+.woochat-conversation.wrap {
+	padding: 0;
+	margin-inline: 20px 20px;
+	margin-block: 16px 24px;
+	max-width: 1440px;
 }
 
-.woochat-inbox__stat-value {
-	font-size: var(--woochat-font-size-lg);
-	font-weight: 600;
-	color: var(--woochat-text);
+.woochat-conversation.wrap {
+	margin-block-end: 0;
 }
 
-.woochat-inbox__stat-label {
-	font-size: var(--woochat-font-size-sm);
-	color: var(--woochat-text-light);
-	margin-top: 4px;
+.woochat-inbox *,
+.woochat-conversation * {
+	box-sizing: border-box;
 }
 
-.woochat-inbox__stat-card--wide {
-	flex: 2;
-}
-
-.woochat-inbox__agent-list {
-	font-size: 12px;
-	color: var(--woochat-text-light);
-	margin-top: 4px;
-}
-
-.woochat-inbox__ratings {
-	display: flex;
-	gap: 12px;
+/* ---------- Shared primitives ---------- */
+.woochat-btn {
+	display: inline-flex;
+	align-items: center;
 	justify-content: center;
+	gap: 6px;
+	min-height: var(--wcd-control);
+	padding: 0 14px;
+	border: 1px solid var(--wcd-line-strong);
+	border-radius: var(--wcd-r-sm);
+	background: var(--wcd-surface);
+	color: var(--wcd-ink);
+	font: inherit;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1;
+	cursor: pointer;
+	white-space: nowrap;
+	transition: background var(--wcd-t), border-color var(--wcd-t), color var(--wcd-t), box-shadow var(--wcd-t);
+}
+
+.woochat-btn:hover {
+	background: var(--wcd-surface-2);
+	border-color: var(--wcd-ink-4);
+	color: var(--wcd-ink);
+}
+
+.woochat-btn:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.woochat-btn--primary {
+	background: var(--wcd-accent);
+	border-color: var(--wcd-accent);
+	color: var(--wcd-accent-ink);
+}
+
+.woochat-btn--primary:hover:not(:disabled) {
+	background: var(--wcd-accent-hover);
+	border-color: var(--wcd-accent-hover);
+	color: var(--wcd-accent-ink);
+}
+
+.woochat-btn--soft {
+	background: var(--wcd-accent-soft);
+	border-color: transparent;
+	color: var(--wcd-accent);
+}
+
+.woochat-btn--soft:hover {
+	background: #e2e7fd;
+	border-color: transparent;
+	color: var(--wcd-accent-hover);
+}
+
+.woochat-iconbtn {
+	display: inline-grid;
+	place-items: center;
+	width: var(--wcd-control);
+	height: var(--wcd-control);
+	padding: 0;
+	border: 1px solid transparent;
+	border-radius: var(--wcd-r-sm);
+	background: transparent;
+	color: var(--wcd-ink-3);
+	cursor: pointer;
+	transition: background var(--wcd-t), color var(--wcd-t);
+}
+
+.woochat-iconbtn:hover:not(:disabled) {
+	background: var(--wcd-surface-2);
+	color: var(--wcd-ink);
+}
+
+.woochat-iconbtn:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+.woochat-avatar {
+	display: inline-grid;
+	place-items: center;
+	flex-shrink: 0;
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	background: var(--wcd-accent-soft);
+	color: var(--wcd-accent);
+	font-weight: 700;
+	font-size: 14px;
+	line-height: 1;
+}
+
+.woochat-avatar--lg {
+	width: 44px;
+	height: 44px;
+	font-size: 17px;
+}
+
+.woochat-chip {
+	display: inline-flex;
+	align-items: center;
+	height: 22px;
+	padding: 0 9px;
+	border-radius: var(--wcd-r-pill);
+	background: var(--wcd-surface-2);
+	border: 1px solid var(--wcd-line);
+	color: var(--wcd-ink-3);
+	font-size: 11.5px;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+	white-space: nowrap;
+}
+
+.woochat-field {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	min-height: var(--wcd-control);
+	border: 1px solid var(--wcd-line-strong);
+	border-radius: var(--wcd-r-sm);
+	background: var(--wcd-surface);
+	transition: border-color var(--wcd-t), box-shadow var(--wcd-t);
+}
+
+.woochat-field:focus-within {
+	border-color: var(--wcd-accent);
+	box-shadow: 0 0 0 3px var(--wcd-accent-soft);
+}
+
+.woochat-field--block {
+	display: flex;
+	width: 100%;
+}
+
+.woochat-field__icon {
+	position: absolute;
+	inset-inline-start: 11px;
+	color: var(--wcd-ink-4);
+	pointer-events: none;
+}
+
+.woochat-field__prefix {
+	padding-inline-start: 12px;
+	color: var(--wcd-ink-3);
+	font-size: 12.5px;
+	white-space: nowrap;
+}
+
+.woochat-inbox .woochat-field input,
+.woochat-inbox .woochat-field select,
+.woochat-conversation .woochat-field select {
+	min-height: calc(var(--wcd-control) - 2px);
+	margin: 0;
+	border: 0;
+	border-radius: var(--wcd-r-sm);
+	background: transparent;
+	box-shadow: none;
+	color: var(--wcd-ink);
+	font: inherit;
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+.woochat-inbox .woochat-field input:focus,
+.woochat-inbox .woochat-field select:focus,
+.woochat-conversation .woochat-field select:focus {
+	outline: none;
+	box-shadow: none;
+	border: 0;
+}
+
+.woochat-field--search {
+	flex: 1 1 260px;
+	min-width: 200px;
+}
+
+.woochat-field--search input {
+	width: 100%;
+	padding-inline: 36px 12px;
+}
+
+.woochat-field--select select {
+	padding-inline: 8px 30px;
+}
+
+.woochat-field--block select {
+	width: 100%;
+	padding-inline: 12px 32px;
+}
+
+/* ---------- Page head ---------- */
+.woochat-page-head {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 16px;
+	margin-block: 4px 18px;
+}
+
+.woochat-page-head__title {
+	margin: 0;
+	padding: 0;
+	font-size: 24px;
+	font-weight: 650;
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	color: var(--wcd-ink);
+}
+
+.woochat-page-head__sub {
+	margin: 4px 0 0;
+	color: var(--wcd-ink-3);
 	font-size: 13px;
 }
 
-.woochat-inbox__ratings-up {
-	color: var(--woochat-success);
+.woochat-page-head__link {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: var(--wcd-control);
+	padding: 0 12px;
+	border-radius: var(--wcd-r-sm);
+	color: var(--wcd-ink-2);
+	text-decoration: none;
+	font-size: 13px;
+	font-weight: 500;
+	transition: background var(--wcd-t), color var(--wcd-t);
 }
 
+.woochat-page-head__link:hover {
+	background: var(--wcd-surface);
+	color: var(--wcd-ink);
+}
+
+/* ---------- Stats strip ---------- */
+.woochat-stats {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 12px;
+	margin-bottom: 16px;
+}
+
+.woochat-stat {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	min-width: 0;
+	padding: 14px 16px;
+	border: 1px solid var(--wcd-line);
+	border-radius: var(--wcd-r);
+	background: var(--wcd-surface);
+	box-shadow: var(--wcd-shadow);
+}
+
+.woochat-stat__icon {
+	display: inline-grid;
+	place-items: center;
+	flex-shrink: 0;
+	width: 34px;
+	height: 34px;
+	border-radius: 10px;
+	background: var(--wcd-surface-2);
+	color: var(--wcd-ink-2);
+}
+
+.woochat-stat--accent .woochat-stat__icon {
+	background: var(--wcd-accent-soft);
+	color: var(--wcd-accent);
+}
+
+.woochat-stat__body {
+	min-width: 0;
+}
+
+.woochat-stat__value {
+	font-size: 22px;
+	font-weight: 650;
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	color: var(--wcd-ink);
+	font-variant-numeric: tabular-nums;
+}
+
+.woochat-stat__value--text {
+	font-size: 13.5px;
+	font-weight: 600;
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+}
+
+.woochat-stat__label {
+	margin-top: 2px;
+	font-size: 12px;
+	color: var(--wcd-ink-3);
+}
+
+.woochat-inbox__ratings-up,
 .woochat-inbox__ratings-down {
-	color: var(--woochat-error);
+	display: inline-block;
+	margin-inline-end: 10px;
+}
+
+.woochat-inbox__ratings-up { color: var(--wcd-ok); }
+.woochat-inbox__ratings-down { color: var(--wcd-danger); }
+
+/* ---------- List panel ---------- */
+.woochat-panel {
+	border: 1px solid var(--wcd-line);
+	border-radius: var(--wcd-r);
+	background: var(--wcd-surface);
+	box-shadow: var(--wcd-shadow);
+	overflow: hidden;
+}
+
+.woochat-panel__toolbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 12px;
+	padding: 12px 16px;
+	border-bottom: 1px solid var(--wcd-line);
+	background: var(--wcd-surface);
 }
 
 .woochat-inbox__tabs {
-	display: flex;
-	gap: 0;
-	border-bottom: 2px solid var(--woochat-border);
-	margin-bottom: var(--woochat-spacing-md);
+	display: inline-flex;
+	gap: 2px;
+	padding: 3px;
+	border-radius: var(--wcd-r-pill);
+	background: var(--wcd-surface-2);
+	border: 1px solid var(--wcd-line);
+	margin: 0;
 }
 
 .woochat-inbox__tab {
-	padding: 8px 16px;
-	border: none;
-	background: none;
-	cursor: pointer;
+	min-height: 30px;
+	padding: 0 14px;
+	border: 0;
+	border-radius: var(--wcd-r-pill);
+	background: transparent;
+	color: var(--wcd-ink-2);
+	font: inherit;
 	font-size: 13px;
-	color: var(--woochat-text-light);
-	border-bottom: 2px solid transparent;
-	margin-bottom: -2px;
-	transition: color var(--woochat-transition-fast), border-color var(--woochat-transition-fast);
+	font-weight: 500;
+	cursor: pointer;
+	white-space: nowrap;
+	transition: background var(--wcd-t), color var(--wcd-t), box-shadow var(--wcd-t);
 }
 
 .woochat-inbox__tab:hover {
-	color: var(--woochat-accent);
+	color: var(--wcd-ink);
 }
 
 .woochat-inbox__tab--active {
-	color: var(--woochat-accent);
-	border-bottom-color: var(--woochat-accent);
+	background: var(--wcd-surface);
+	color: var(--wcd-ink);
 	font-weight: 600;
+	box-shadow: var(--wcd-shadow);
 }
 
 .woochat-inbox__toolbar {
 	display: flex;
-	gap: var(--woochat-spacing-sm);
-	margin-bottom: var(--woochat-spacing-md);
-}
-
-.woochat-inbox__search {
-	flex: 1;
-	padding: 6px 12px;
-	border: 1px solid var(--woochat-border);
-	border-radius: var(--woochat-radius-sm);
-	font-size: 13px;
-}
-
-.woochat-inbox__sort {
-	padding: 6px 12px;
-	border: 1px solid var(--woochat-border);
-	border-radius: var(--woochat-radius-sm);
-	font-size: 13px;
-	background: var(--woochat-bg);
+	flex: 1 1 380px;
+	justify-content: flex-end;
+	gap: 8px;
+	margin: 0;
 }
 
 .woochat-inbox__list {
-	border: 1px solid var(--woochat-border);
-	border-radius: var(--woochat-radius-md);
-	overflow: hidden;
+	border: 0;
+	border-radius: 0;
 }
 
 .woochat-inbox__row {
-	display: flex;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto auto minmax(96px, auto) auto;
+	grid-template-areas:
+		"customer time status agent response"
+		"preview  time status agent response";
+	column-gap: 16px;
+	row-gap: 2px;
 	align-items: center;
-	gap: 12px;
 	padding: 12px 16px;
+	border-bottom: 1px solid var(--wcd-line);
 	cursor: pointer;
-	border-bottom: 1px solid var(--woochat-border-light);
-	transition: background var(--woochat-transition-fast);
+	transition: background var(--wcd-t);
 }
 
 .woochat-inbox__row:last-child {
-	border-bottom: none;
+	border-bottom: 0;
 }
 
 .woochat-inbox__row:hover {
-	background: var(--woochat-inbox-row-hover);
+	background: var(--wcd-surface-2);
 }
 
 .woochat-inbox__row--unread {
-	font-weight: 600;
-	background: var(--woochat-section-bg);
+	background: #f7f9ff;
+	font-weight: 400;
+}
+
+.woochat-inbox__row--unread:hover {
+	background: #f1f4ff;
 }
 
 .woochat-inbox__customer {
+	grid-area: customer;
 	display: flex;
 	align-items: center;
-	gap: 8px;
-	min-width: 160px;
+	gap: 12px;
+	min-width: 0;
+}
+
+.woochat-inbox__customer-avatar,
+.woochat-inbox__customer-avatar--initial {
+	display: inline-grid;
+	place-items: center;
 	flex-shrink: 0;
-}
-
-.woochat-inbox__customer-avatar {
-	width: var(--woochat-avatar-size);
-	height: var(--woochat-avatar-size);
+	width: 36px;
+	height: 36px;
 	border-radius: 50%;
-	background: var(--woochat-border);
+	background: var(--wcd-accent-soft);
+	color: var(--wcd-accent);
+	font-weight: 700;
+	font-size: 14px;
 }
 
-.woochat-inbox__preview {
-	flex: 1;
+.woochat-inbox__customer-name {
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--wcd-ink);
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
+}
+
+.woochat-inbox__unread-count {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 20px;
+	height: 20px;
+	padding: 0 6px;
+	border-radius: var(--wcd-r-pill);
+	background: var(--wcd-accent);
+	color: #fff;
+	font-size: 11px;
+	font-weight: 700;
+	margin-inline-start: 0;
+}
+
+.woochat-inbox__preview {
+	grid-area: preview;
+	padding-inline-start: 48px;
 	font-size: 13px;
-	color: var(--woochat-text-light);
+	color: var(--wcd-ink-3);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.woochat-inbox__row--unread .woochat-inbox__preview {
+	color: var(--wcd-ink-2);
+	font-weight: 500;
 }
 
 .woochat-inbox__time {
+	grid-area: time;
 	font-size: 12px;
-	color: var(--woochat-text-light);
+	color: var(--wcd-ink-4);
 	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
 }
 
-.woochat-inbox__status {
-	display: inline-block;
-	padding: 2px 8px;
-	border-radius: var(--woochat-radius-sm);
-	font-size: 11px;
+.woochat-inbox__status-wrapper {
+	grid-area: status;
+}
+
+.woochat-inbox__status,
+.woochat-conversation__status {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	height: 24px;
+	padding: 0 10px;
+	border-radius: var(--wcd-r-pill);
+	font-size: 12px;
 	font-weight: 600;
-	text-transform: capitalize;
+	line-height: 1;
+	white-space: nowrap;
+	text-transform: none;
 }
 
-.woochat-inbox__status--open {
-	background: var(--woochat-status-open-bg);
-	color: var(--woochat-success);
+.woochat-inbox__status::before,
+.woochat-conversation__status::before {
+	content: "";
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: currentColor;
 }
 
-.woochat-inbox__status--closed {
-	background: var(--woochat-status-closed-bg);
-	color: var(--woochat-text-light);
+.woochat-inbox__status--open,
+.woochat-conversation__status--open {
+	background: var(--wcd-ok-soft);
+	color: var(--wcd-ok);
 }
 
-.woochat-inbox__status--pending_close {
-	background: var(--woochat-status-pending-bg);
-	color: var(--woochat-warning);
+.woochat-inbox__status--closed,
+.woochat-conversation__status--closed {
+	background: var(--wcd-surface-2);
+	color: var(--wcd-ink-3);
 }
 
-.woochat-inbox__status--waiting_for_customer {
-	background: var(--woochat-status-waiting-bg);
-	color: var(--woochat-accent);
+.woochat-inbox__status--pending_close,
+.woochat-conversation__status--pending_close {
+	background: var(--wcd-warn-soft);
+	color: var(--wcd-warn);
+}
+
+.woochat-inbox__status--waiting_for_customer,
+.woochat-conversation__status--waiting_for_customer {
+	background: var(--wcd-info-soft);
+	color: var(--wcd-info);
 }
 
 .woochat-inbox__agent {
-	display: flex;
-	align-items: center;
-	gap: 4px;
-	font-size: 12px;
-	color: var(--woochat-text-light);
-	min-width: 100px;
+	grid-area: agent;
+	font-size: 12.5px;
+	color: var(--wcd-ink-2);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	min-width: 0;
 }
 
 .woochat-inbox__response {
-	display: inline-block;
-	padding: 2px 6px;
-	border-radius: var(--woochat-radius-sm);
-	font-size: 11px;
+	grid-area: response;
+	display: inline-flex;
+	align-items: center;
+	height: 22px;
+	padding: 0 8px;
+	border-radius: var(--wcd-r-pill);
+	font-size: 11.5px;
 	font-weight: 600;
+	white-space: nowrap;
 }
 
-.woochat-inbox__response--green {
-	background: var(--woochat-response-green-bg);
-	color: var(--woochat-response-green);
+.woochat-inbox__response--green { background: var(--wcd-ok-soft); color: var(--wcd-ok); }
+.woochat-inbox__response--amber { background: var(--wcd-warn-soft); color: var(--wcd-warn); }
+.woochat-inbox__response--red { background: var(--wcd-danger-soft); color: var(--wcd-danger); }
+
+.woochat-inbox__loading,
+.woochat-inbox__empty,
+.woochat-inbox__error {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	padding: 56px 20px;
+	text-align: center;
+	color: var(--wcd-ink-3);
+	font-size: 13.5px;
 }
 
-.woochat-inbox__response--amber {
-	background: var(--woochat-response-amber-bg);
-	color: var(--woochat-response-amber);
+.woochat-inbox__loading .spinner {
+	float: none;
+	margin: 0;
 }
 
-.woochat-inbox__response--red {
-	background: var(--woochat-response-red-bg);
-	color: var(--woochat-response-red);
+.woochat-inbox__empty-icon {
+	display: grid;
+	place-items: center;
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+	background: var(--wcd-surface-2);
+	color: var(--wcd-ink-4);
+	margin-bottom: 4px;
+}
+
+.woochat-inbox__empty p,
+.woochat-inbox__error p {
+	margin: 0;
+}
+
+.woochat-inbox__error {
+	color: var(--wcd-danger);
 }
 
 .woochat-inbox__pagination {
 	display: flex;
 	justify-content: center;
 	gap: 4px;
-	margin-top: var(--woochat-spacing-md);
+	margin-top: 16px;
 }
 
-.woochat-inbox__pagination button {
-	padding: 4px 10px;
-	border: 1px solid var(--woochat-border);
-	background: var(--woochat-bg);
-	border-radius: var(--woochat-radius-sm);
-	cursor: pointer;
+.woochat-inbox__pagination button,
+.woochat-inbox__pagination .button {
+	min-height: 32px;
+	padding: 0 11px;
+	border: 1px solid var(--wcd-line-strong);
+	border-radius: var(--wcd-r-sm);
+	background: var(--wcd-surface);
+	color: var(--wcd-ink-2);
 	font-size: 13px;
+	line-height: 1;
+	cursor: pointer;
 }
 
 .woochat-inbox__pagination button:hover {
-	border-color: var(--woochat-accent);
-	color: var(--woochat-accent);
+	border-color: var(--wcd-accent);
+	color: var(--wcd-accent);
 }
 
 .woochat-inbox__pagination button.active {
-	background: var(--woochat-accent);
-	color: var(--woochat-btn-text);
-	border-color: var(--woochat-accent);
+	background: var(--wcd-accent);
+	border-color: var(--wcd-accent);
+	color: #fff;
 }
 
-.woochat-inbox__loading {
-	text-align: center;
-	padding: 40px;
-	color: var(--woochat-text-light);
+/* ---------- Conversation shell ---------- */
+.woochat-shell {
+	display: flex;
+	flex-direction: column;
+	/* Admin bar, the wrap's top margin, and the 65px that #wpbody-content reserves for the footer. */
+	height: calc(100vh - var(--wp-admin--admin-bar--height, 32px) - 16px - 65px - 4px);
+	min-height: 560px;
+	border: 1px solid var(--wcd-line);
+	border-radius: var(--wcd-r);
+	background: var(--wcd-surface);
+	box-shadow: var(--wcd-shadow);
+	overflow: hidden;
 }
 
-.woochat-inbox__empty {
-	text-align: center;
-	padding: 40px;
-	color: var(--woochat-text-light);
-}
-
-.woochat-inbox__error {
-	text-align: center;
-	padding: 40px;
-	color: var(--woochat-error);
-}
-
-/* Conversation-specific styles */
 .woochat-conversation__header {
 	display: flex;
 	align-items: center;
-	gap: var(--woochat-spacing-md);
-	padding: var(--woochat-spacing-md);
-	border-bottom: 1px solid var(--woochat-border);
-	margin-bottom: 0;
+	gap: 14px;
+	padding: 12px 16px;
+	border-bottom: 1px solid var(--wcd-line);
+	margin: 0;
+	flex-shrink: 0;
 }
 
 .woochat-conversation__back {
-	color: var(--woochat-accent);
+	display: inline-grid;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	margin: 0;
+	border-radius: var(--wcd-r-sm);
+	color: var(--wcd-ink-2);
 	text-decoration: none;
-	font-size: 14px;
+	transition: background var(--wcd-t), color var(--wcd-t);
+}
+
+.woochat-conversation__back:hover {
+	background: var(--wcd-surface-2);
+	color: var(--wcd-ink);
+}
+
+[dir="rtl"] .woochat-conversation__back svg {
+	transform: scaleX(-1);
+}
+
+.woochat-conversation__who {
+	flex: 1 1 0;
+	min-width: 0;
+}
+
+.woochat-conversation__title-row {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
 }
 
 .woochat-conversation__customer {
 	margin: 0;
+	padding: 0;
 	font-size: 16px;
-	flex: 1;
+	font-weight: 650;
+	line-height: 1.3;
+	color: var(--wcd-ink);
+	flex: 0 1 auto;
 }
 
-.woochat-conversation__layout {
+.woochat-conversation__meta-row {
 	display: flex;
-	height: calc(100vh - 100px);
-}
-
-.woochat-conversation__main {
-	flex: 1;
-	display: flex;
-	flex-direction: column;
-}
-
-.woochat-conversation__thread {
-	flex: 1;
-	overflow-y: auto;
-	padding: var(--woochat-spacing-md);
-	display: flex;
-	flex-direction: column;
-	gap: 12px;
-	min-height: 300px;
-	max-height: calc(100vh - 300px);
-}
-
-.woochat-conversation__load-more {
-	display: block;
-	width: 100%;
-	padding: 8px;
-	border: none;
-	background: none;
-	color: var(--woochat-accent);
-	cursor: pointer;
-	font-size: 13px;
-	text-align: center;
-}
-
-.woochat-conversation__message {
-	max-width: 70%;
-	padding: 10px 14px;
-	border-radius: var(--woochat-radius-md);
-	position: relative;
-	word-wrap: break-word;
-	font-size: 13px;
-	line-height: 1.5;
-}
-
-.woochat-conversation__message--customer {
-	background: var(--woochat-section-bg);
-	margin-right: auto;
-	border-bottom-left-radius: var(--woochat-radius-sm);
-}
-
-.woochat-conversation__message--agent {
-	background: var(--woochat-accent);
-	color: var(--woochat-btn-text);
-	margin-left: auto;
-	border-bottom-right-radius: var(--woochat-radius-sm);
-}
-
-.woochat-conversation__message--system {
-	max-width: 100%;
-	text-align: center;
-	background: none;
-	color: var(--woochat-text-light);
-	font-size: 12px;
-	padding: 4px;
-}
-
-.woochat-conversation__message--internal-note {
-	background: var(--woochat-internal-note-bg);
-	border-left: 3px solid var(--woochat-internal-note-border);
-	padding-left: 11px;
-}
-
-.woochat-conversation__message-badge {
-	display: inline-block;
-	font-size: 10px;
-	font-weight: 600;
-	text-transform: uppercase;
-	color: var(--woochat-internal-note-border);
-	margin-bottom: 4px;
-}
-
-.woochat-conversation__message-sender {
-	font-size: 11px;
-	font-weight: 600;
-	margin-bottom: 4px;
-	color: var(--woochat-text-light);
-}
-
-.woochat-conversation__message-time {
-	font-size: 10px;
-	color: var(--woochat-text-light);
-	margin-top: 4px;
-	text-align: right;
-}
-
-.woochat-conversation__message-read {
-	font-size: 10px;
-	color: var(--woochat-success);
-	text-align: right;
-}
-
-.woochat-conversation__reply {
-	border-top: 1px solid var(--woochat-border);
-	padding: var(--woochat-spacing-md);
-	position: relative;
-}
-
-.woochat-conversation__note-toggle {
-	display: inline-flex;
-	align-items: center;
-	gap: 6px;
-	font-size: 12px;
-	margin-bottom: 8px;
-	cursor: pointer;
-}
-
-.woochat-conversation__input {
-	width: 100%;
-	padding: 10px;
-	border: 1px solid var(--woochat-border);
-	border-radius: var(--woochat-radius-md);
-	resize: vertical;
-	font-size: 13px;
-	min-height: 60px;
-	font-family: inherit;
-}
-
-.woochat-conversation__input--note {
-	background: var(--woochat-internal-note-bg);
-	border-color: var(--woochat-internal-note-border);
-}
-
-.woochat-conversation__send {
-	margin-top: var(--woochat-spacing-sm);
-	padding: var(--woochat-spacing-sm) var(--woochat-spacing-page);
-	background: var(--woochat-accent);
-	color: var(--woochat-btn-text);
-	border: none;
-	border-radius: var(--woochat-radius-sm);
-	cursor: pointer;
-	font-size: 13px;
-}
-
-.woochat-conversation__send:hover {
-	background: var(--woochat-accent-hover);
-}
-
-.woochat-conversation__upload {
-	margin-top: 8px;
-	margin-right: 8px;
-	padding: 8px;
-	background: none;
-	border: 1px solid var(--woochat-border);
-	border-radius: var(--woochat-radius-sm);
-	cursor: pointer;
-}
-
-.woochat-conversation__quick-replies {
-	position: absolute;
-	bottom: 100%;
-	left: var(--woochat-spacing-md);
-	right: var(--woochat-spacing-md);
-	background: var(--woochat-bg);
-	border: 1px solid var(--woochat-border);
-	border-radius: var(--woochat-radius-md);
-	box-shadow: var(--woochat-shadow-sm);
-	max-height: 200px;
-	overflow-y: auto;
-	z-index: 10;
-}
-
-.woochat-conversation__quick-reply {
-	padding: 8px 12px;
-	cursor: pointer;
-	border-bottom: 1px solid var(--woochat-border-light);
-	font-size: 13px;
-}
-
-.woochat-conversation__quick-reply:hover,
-.woochat-conversation__quick-reply--active {
-	background: var(--woochat-inbox-row-hover);
-}
-
-.woochat-conversation__quick-reply-title {
-	font-weight: 600;
-}
-
-.woochat-conversation__quick-reply-preview {
-	color: var(--woochat-text-light);
-	font-size: 12px;
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
-}
-
-.woochat-conversation__controls {
-	display: flex;
-	gap: 8px;
-	padding: 0 var(--woochat-spacing-md) var(--woochat-spacing-md);
 	flex-wrap: wrap;
+	gap: 4px 14px;
+	margin-top: 2px;
 }
 
-.woochat-conversation__controls button {
-	padding: 4px 12px;
-	border: 1px solid var(--woochat-border);
-	border-radius: var(--woochat-radius-sm);
-	background: var(--woochat-bg);
-	font-size: 12px;
-	cursor: pointer;
+.woochat-conversation__meta {
+	margin: 0;
+	font-size: 12.5px;
+	color: var(--wcd-ink-3);
 }
 
-.woochat-conversation__sidebar {
-	width: 260px;
-	border-left: 1px solid var(--woochat-border);
-	overflow-y: auto;
-	padding: var(--woochat-spacing-md);
-	flex-shrink: 0;
+.woochat-conversation__meta a {
+	color: var(--wcd-accent);
+	text-decoration: none;
 }
 
-.woochat-conversation__sidebar h3 {
-	font-size: 14px;
-	margin-top: 0;
+.woochat-conversation__meta a:hover {
+	text-decoration: underline;
 }
 
 .woochat-conversation__typing {
+	margin-top: 2px;
+	padding: 0;
 	font-size: 12px;
-	color: var(--woochat-text-light);
-	padding: 4px 0;
-	font-style: italic;
+	font-style: normal;
+	color: var(--wcd-ink-3);
 }
 
 .woochat-conversation__typing-dots {
 	display: inline-flex;
-	gap: 2px;
+	gap: 3px;
 	vertical-align: middle;
 }
 
 .woochat-conversation__typing-dot {
-	width: 4px;
-	height: 4px;
-	background: var(--woochat-text-light);
-	border-radius: 50%;
 	display: inline-block;
+	width: 5px;
+	height: 5px;
+	border-radius: 50%;
+	background: var(--wcd-ink-3);
 	animation: typingDotBounce 1.4s infinite ease-in-out;
 }
 
@@ -928,121 +1189,837 @@
 	40% { transform: scale(1); }
 }
 
-.woochat-conversation__order {
-	border: 1px solid var(--woochat-border);
-	border-radius: var(--woochat-radius-sm);
-	margin-bottom: 8px;
-	overflow: hidden;
-}
-
-.woochat-conversation__order-header {
-	padding: 8px 12px;
-	cursor: pointer;
-	background: var(--woochat-card-bg);
+.woochat-conversation__controls {
 	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	font-size: 13px;
 	flex-wrap: wrap;
-	gap: 4px;
-}
-
-.woochat-conversation__order-status {
-	font-size: 11px;
-	font-weight: 600;
-	text-transform: capitalize;
-}
-
-.woochat-conversation__order-details {
-	padding: 8px 12px;
-	font-size: 12px;
-	display: none;
-}
-
-.woochat-conversation__order-item {
-	display: flex;
-	justify-content: space-between;
-	padding: 2px 0;
-}
-
-.woochat-conversation__btn-send-card {
-	padding: var(--woochat-radius-sm) var(--woochat-spacing-md);
-	background: var(--woochat-accent);
-	color: var(--woochat-btn-text);
-	border: none;
-	border-radius: var(--woochat-radius-sm);
-	cursor: pointer;
-	font-size: var(--woochat-font-size-sm);
-	margin: 0 var(--woochat-spacing-sm) var(--woochat-spacing-sm);
-}
-
-.woochat-conversation__order-suggestion {
-	background: var(--woochat-section-bg);
-	border: 1px solid var(--woochat-accent);
-	border-radius: var(--woochat-radius-sm);
-	padding: 8px 12px;
-	margin-bottom: 8px;
-	font-size: 12px;
-}
-
-.woochat-conversation__order-banner {
-	display: flex;
-	align-items: center;
+	justify-content: flex-end;
 	gap: 8px;
-	flex-wrap: wrap;
-}
-
-.woochat-conversation__order-banner p {
 	margin: 0;
-	flex: 1;
+	padding: 0;
+	flex-shrink: 0;
 }
 
-.woochat-conversation__btn-dismiss {
-	padding: 4px 12px;
-	background: none;
-	border: 1px solid var(--woochat-border);
-	border-radius: var(--woochat-radius-sm);
+.woochat-conversation__layout {
+	display: flex;
+	flex: 1 1 auto;
+	min-height: 0;
+	height: auto;
+}
+
+.woochat-conversation__main {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	min-width: 0;
+	min-height: 0;
+	background: var(--wcd-canvas);
+}
+
+/* Thread */
+.woochat-conversation__thread {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	flex: 1 1 auto;
+	min-height: 0;
+	max-height: none;
+	padding: 20px 24px;
+	overflow-y: auto;
+	scroll-behavior: smooth;
+}
+
+.woochat-conversation__load-more {
+	align-self: center;
+	width: auto;
+	min-height: 30px;
+	padding: 0 12px;
+	border: 1px solid var(--wcd-line-strong);
+	border-radius: var(--wcd-r-pill);
+	background: var(--wcd-surface);
+	color: var(--wcd-ink-2);
+	font-size: 12.5px;
 	cursor: pointer;
+}
+
+.woochat-conversation__message {
+	position: relative;
+	max-width: min(68%, 640px);
+	padding: 10px 14px 8px;
+	border-radius: 16px;
+	font-size: 13.5px;
+	line-height: 1.55;
+	overflow-wrap: anywhere;
+}
+
+.woochat-conversation__message-content {
+	white-space: pre-wrap;
+}
+
+.woochat-conversation__message--customer {
+	align-self: flex-start;
+	margin: 0;
+	background: var(--wcd-surface);
+	border: 1px solid var(--wcd-line);
+	border-end-start-radius: 6px;
+	color: var(--wcd-ink);
+}
+
+.woochat-conversation__message--agent {
+	align-self: flex-end;
+	margin: 0;
+	background: var(--wcd-accent);
+	border-end-end-radius: 6px;
+	color: var(--wcd-accent-ink);
+}
+
+.woochat-conversation__message--agent a {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.woochat-conversation__message--system {
+	align-self: center;
+	max-width: 100%;
+	padding: 4px 12px;
+	border-radius: var(--wcd-r-pill);
+	background: rgba(17, 24, 39, 0.06);
+	color: var(--wcd-ink-3);
 	font-size: 12px;
+	text-align: center;
 }
 
-.woochat-conversation__message--order-card {
-	background: var(--woochat-bg);
-	border: 2px solid var(--woochat-accent);
-	max-width: 80%;
+.woochat-conversation__message--system .woochat-conversation__message-time {
+	display: inline;
+	margin-inline-start: 6px;
 }
 
-.woochat-conversation__order-card-actions {
-	margin-top: 8px;
-	font-size: 11px;
-	color: var(--woochat-text-light);
+.woochat-conversation__message--internal-note,
+.woochat-conversation__message--agent.woochat-conversation__message--internal-note {
+	align-self: flex-end;
+	background: var(--wcd-note-soft);
+	border: 1px solid var(--wcd-note-line);
+	color: var(--wcd-ink);
+	padding-inline-start: 14px;
 }
 
-.woochat-conversation__order-response {
+.woochat-conversation__message-badge {
+	display: inline-block;
+	margin-bottom: 4px;
+	font-size: 10.5px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--wcd-note);
+}
+
+.woochat-conversation__message-sender {
+	margin-bottom: 2px;
+	font-size: 11.5px;
 	font-weight: 600;
-	color: var(--woochat-text);
+	color: var(--wcd-ink-3);
 }
 
-.woochat-conversation__assignment {
-	padding: 0 var(--woochat-spacing-md) var(--woochat-spacing-md);
+.woochat-conversation__message--agent .woochat-conversation__message-sender {
+	color: rgba(255, 255, 255, 0.78);
 }
 
-.woochat-conversation__assignment label {
-	font-size: 12px;
-	margin-right: 8px;
+.woochat-conversation__message-time,
+.woochat-conversation__message-read {
+	margin-top: 4px;
+	font-size: 10.5px;
+	color: var(--wcd-ink-4);
+	text-align: end;
+	line-height: 1.2;
 }
 
-.woochat-conversation__agent-select {
-	padding: 4px 8px;
-	border: 1px solid var(--woochat-border);
-	border-radius: var(--woochat-radius-sm);
-	font-size: 12px;
+.woochat-conversation__message--agent .woochat-conversation__message-time,
+.woochat-conversation__message--agent .woochat-conversation__message-read {
+	color: rgba(255, 255, 255, 0.72);
+}
+
+.woochat-conversation__message-read {
+	margin-top: 1px;
+}
+
+.woochat-conversation__message--error .woochat-conversation__message-content {
+	opacity: 0.6;
+}
+
+.woochat-conversation__message--error .woochat-conversation__message-read {
+	color: #ffd8d3;
+}
+
+.woochat-conversation__image {
+	display: block;
+	max-width: 240px;
+	max-height: 200px;
+	border-radius: 10px;
+	object-fit: cover;
+}
+
+/* Order card inside the thread */
+.woochat-conversation__message--order-card {
+	background: var(--wcd-surface);
+	border: 1px solid var(--wcd-line);
+	color: var(--wcd-ink);
+	max-width: min(72%, 640px);
+}
+
+.woochat-conversation__message--order-card .woochat-conversation__message-sender,
+.woochat-conversation__message--order-card .woochat-conversation__message-time {
+	color: var(--wcd-ink-3);
+}
+
+.woochat-conversation__order-card {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	margin-top: 4px;
+	padding: 10px 12px;
+	border: 1px solid var(--wcd-line);
+	border-radius: 10px;
+	background: var(--wcd-surface-2);
+	color: var(--wcd-ink);
+	font-size: 13px;
+}
+
+.woochat-conversation__order-card strong {
+	font-size: 13.5px;
+}
+
+.woochat-conversation__order-card a {
+	color: var(--wcd-accent);
+}
+
+.woochat-conversation__order-card-response {
+	margin-top: 4px;
+	padding-top: 6px;
+	border-top: 1px dashed var(--wcd-line-strong);
+	font-weight: 600;
+	color: var(--wcd-ink-2);
+}
+
+/* Composer */
+.woochat-conversation__reply {
+	position: relative;
+	flex-shrink: 0;
+	margin: 0;
+	padding: 12px 24px 16px;
+	border-top: 1px solid var(--wcd-line);
+	background: var(--wcd-surface);
+}
+
+.woochat-composer {
+	border: 1px solid var(--wcd-line-strong);
+	border-radius: var(--wcd-r);
+	background: var(--wcd-surface);
+	transition: border-color var(--wcd-t), box-shadow var(--wcd-t), background var(--wcd-t);
+}
+
+.woochat-composer:focus-within {
+	border-color: var(--wcd-accent);
+	box-shadow: 0 0 0 3px var(--wcd-accent-soft);
+}
+
+.woochat-composer:has(.woochat-conversation__input--note) {
+	background: var(--wcd-note-soft);
+	border-color: var(--wcd-note-line);
+}
+
+.woochat-composer:has(.woochat-conversation__input--note):focus-within {
+	box-shadow: 0 0 0 3px rgba(241, 201, 99, 0.3);
+}
+
+.woochat-conversation .woochat-conversation__input {
+	display: block;
+	width: 100%;
+	min-height: 72px;
+	max-height: 240px;
+	margin: 0;
+	padding: 12px 14px 6px;
+	border: 0;
+	border-radius: var(--wcd-r) var(--wcd-r) 0 0;
+	background: transparent;
+	box-shadow: none;
+	resize: vertical;
+	font: inherit;
+	font-size: 13.5px;
+	line-height: 1.5;
+	color: var(--wcd-ink);
+}
+
+.woochat-conversation .woochat-conversation__input:focus {
+	outline: none;
+	box-shadow: none;
+	border: 0;
+}
+
+.woochat-conversation .woochat-conversation__input:disabled {
+	background: transparent;
+	color: var(--wcd-ink-4);
+}
+
+.woochat-conversation__input--note {
+	background: transparent;
+}
+
+.woochat-composer__bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 6px 8px 8px 12px;
 }
 
 .woochat-conversation__reply-actions {
 	display: flex;
 	align-items: center;
+	gap: 6px;
+}
+
+.woochat-conversation .woochat-conversation__send {
+	margin: 0;
+	padding-inline: 16px 14px;
+}
+
+.woochat-conversation .woochat-conversation__upload {
+	margin: 0;
+}
+
+/* Note switch */
+.woochat-switch {
+	display: inline-flex;
+	align-items: center;
 	gap: 8px;
+	margin: 0;
+	cursor: pointer;
+	user-select: none;
+	font-size: 12.5px;
+	color: var(--wcd-ink-2);
+}
+
+.woochat-switch input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.woochat-switch__track {
+	position: relative;
+	width: 32px;
+	height: 18px;
+	border-radius: var(--wcd-r-pill);
+	background: var(--wcd-line-strong);
+	transition: background var(--wcd-t);
+}
+
+.woochat-switch__track::after {
+	content: "";
+	position: absolute;
+	top: 2px;
+	inset-inline-start: 2px;
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+	transition: transform var(--wcd-t);
+}
+
+.woochat-switch input:checked + .woochat-switch__track {
+	background: var(--wcd-note);
+}
+
+.woochat-switch input:checked + .woochat-switch__track::after {
+	transform: translateX(14px);
+}
+
+[dir="rtl"] .woochat-switch input:checked + .woochat-switch__track::after {
+	transform: translateX(-14px);
+}
+
+.woochat-switch input:focus-visible + .woochat-switch__track {
+	outline: 2px solid var(--wcd-accent);
+	outline-offset: 2px;
+}
+
+.woochat-switch input:checked ~ .woochat-switch__label {
+	color: var(--wcd-note);
+	font-weight: 600;
+}
+
+/* Quick replies popover, order suggestion, notice */
+.woochat-conversation__quick-replies {
+	position: absolute;
+	bottom: calc(100% - 4px);
+	inset-inline: 24px;
+	left: 24px;
+	right: 24px;
+	max-height: 240px;
+	overflow-y: auto;
+	padding: 6px;
+	border: 1px solid var(--wcd-line);
+	border-radius: var(--wcd-r);
+	background: var(--wcd-surface);
+	box-shadow: var(--wcd-shadow-2);
+	z-index: 10;
+}
+
+.woochat-conversation__quick-reply {
+	padding: 8px 10px;
+	border: 0;
+	border-radius: var(--wcd-r-sm);
+	font-size: 13px;
+	cursor: pointer;
+}
+
+.woochat-conversation__quick-reply:hover,
+.woochat-conversation__quick-reply--active {
+	background: var(--wcd-accent-soft);
+}
+
+.woochat-conversation__quick-reply-title {
+	font-weight: 600;
+	color: var(--wcd-ink);
+}
+
+.woochat-conversation__quick-reply-preview {
+	font-size: 12px;
+	color: var(--wcd-ink-3);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.woochat-conversation__order-suggestion {
+	margin-bottom: 10px;
+	padding: 10px 12px;
+	border: 1px solid #c7d2fb;
+	border-radius: var(--wcd-r-sm);
+	background: var(--wcd-accent-soft);
+	font-size: 13px;
+	color: var(--wcd-ink);
+}
+
+.woochat-conversation__order-banner {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.woochat-conversation__order-banner p {
+	flex: 1 1 240px;
+	margin: 0;
+}
+
+.woochat-conversation__notice {
+	margin: 0 0 10px;
+	padding: 8px 12px;
+	border: 1px solid var(--wcd-line);
+	border-radius: var(--wcd-r-sm);
+	background: var(--wcd-surface-2);
+	font-size: 13px;
+	color: var(--wcd-ink-2);
+}
+
+.woochat-conversation__notice--error {
+	background: var(--wcd-danger-soft);
+	border-color: #f5b7b1;
+	color: var(--wcd-danger);
+}
+
+/* Sidebar */
+.woochat-conversation__sidebar {
+	display: flex;
+	flex-direction: column;
+	flex: 0 0 300px;
+	width: 300px;
+	padding: 0;
+	border-inline-start: 1px solid var(--wcd-line);
+	background: var(--wcd-surface);
+	overflow-y: auto;
+}
+
+.woochat-side-section {
+	padding: 16px;
+	border-bottom: 1px solid var(--wcd-line);
+}
+
+.woochat-side-section:last-child {
+	border-bottom: 0;
+}
+
+.woochat-side-section__title {
+	margin: 0 0 10px;
+	font-size: 11.5px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--wcd-ink-3);
+}
+
+.woochat-side-section__title label {
+	font: inherit;
+	color: inherit;
+}
+
+.woochat-side-section__muted {
+	margin: 0 0 6px;
+	font-size: 12.5px;
+	color: var(--wcd-ink-3);
+}
+
+.woochat-kv {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 6px 12px;
+	margin: 0;
+	font-size: 13px;
+}
+
+.woochat-kv dt {
+	color: var(--wcd-ink-3);
+	white-space: nowrap;
+}
+
+.woochat-kv dd {
+	margin: 0;
+	min-width: 0;
+	color: var(--wcd-ink);
+	overflow-wrap: anywhere;
+}
+
+.woochat-kv a {
+	color: var(--wcd-accent);
+	text-decoration: none;
+}
+
+.woochat-kv a:hover {
+	text-decoration: underline;
+}
+
+.woochat-conversation__assignment {
+	margin: 0;
+}
+
+.woochat-conversation__order {
+	margin-bottom: 8px;
+	border: 1px solid var(--wcd-line);
+	border-radius: var(--wcd-r-sm);
+	overflow: hidden;
+}
+
+.woochat-conversation__order-header {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	grid-template-areas:
+		"number date chevron"
+		"status total chevron";
+	align-items: center;
+	gap: 2px 10px;
+	padding: 10px 12px;
+	background: var(--wcd-surface);
+	font-size: 12.5px;
+	cursor: pointer;
+	transition: background var(--wcd-t);
+}
+
+.woochat-conversation__order-header:hover {
+	background: var(--wcd-surface-2);
+}
+
+.woochat-conversation__order-number {
+	grid-area: number;
+	font-weight: 650;
+	color: var(--wcd-ink);
+}
+
+.woochat-conversation__order-date {
+	grid-area: date;
+	color: var(--wcd-ink-3);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.woochat-conversation__order-status {
+	grid-area: status;
+	font-size: 11.5px;
+	font-weight: 600;
+	color: var(--wcd-ink-2);
+	text-transform: none;
+}
+
+.woochat-conversation__order-status--completed { color: var(--wcd-ok); }
+.woochat-conversation__order-status--processing { color: var(--wcd-info); }
+.woochat-conversation__order-status--on-hold,
+.woochat-conversation__order-status--pending { color: var(--wcd-warn); }
+.woochat-conversation__order-status--cancelled,
+.woochat-conversation__order-status--failed,
+.woochat-conversation__order-status--refunded { color: var(--wcd-danger); }
+
+.woochat-conversation__order-total {
+	grid-area: total;
+	font-weight: 600;
+	color: var(--wcd-ink);
+	font-variant-numeric: tabular-nums;
+}
+
+.woochat-conversation__order-chevron {
+	grid-area: chevron;
+	color: var(--wcd-ink-4);
+	transition: transform var(--wcd-t);
+}
+
+.woochat-conversation__order-header--expanded .woochat-conversation__order-chevron {
+	transform: rotate(180deg);
+}
+
+.woochat-conversation__order-details {
+	padding: 8px 12px 10px;
+	border-top: 1px solid var(--wcd-line);
+	background: var(--wcd-surface-2);
+	font-size: 12.5px;
+}
+
+.woochat-conversation__order-item {
+	display: flex;
+	justify-content: space-between;
+	gap: 10px;
+	padding: 3px 0;
+	color: var(--wcd-ink-2);
+}
+
+.woochat-conversation__order-link {
+	display: inline-block;
+	margin-top: 6px;
+	color: var(--wcd-accent);
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.woochat-conversation__order-link:hover {
+	text-decoration: underline;
+}
+
+.woochat-conversation__order .woochat-conversation__btn-send-card {
+	width: calc(100% - 16px);
+	margin: 0 8px 8px;
+}
+
+.woochat-conversation__btn-dismiss {
+	min-height: 30px;
+	padding: 0 10px;
+	border: 1px solid var(--wcd-line-strong);
+	border-radius: var(--wcd-r-sm);
+	background: var(--wcd-surface);
+	font-size: 12.5px;
+	cursor: pointer;
+}
+
+/* WordPress .button inside the order suggestion banner (rendered by the script) */
+.wp-core-ui .woochat-conversation__order-banner .button {
+	min-height: 32px;
+	padding: 0 12px;
+	border: 1px solid var(--wcd-line-strong);
+	border-radius: var(--wcd-r-sm);
+	background: var(--wcd-surface);
+	color: var(--wcd-ink);
+	font-size: 12.5px;
+	font-weight: 500;
+	line-height: 30px;
+	box-shadow: none;
+}
+
+.wp-core-ui .woochat-conversation__order-banner .button-primary {
+	background: var(--wcd-accent);
+	border-color: var(--wcd-accent);
+	color: #fff;
+}
+
+.wp-core-ui .woochat-conversation__order-banner .button-primary:hover {
+	background: var(--wcd-accent-hover);
+	border-color: var(--wcd-accent-hover);
+}
+
+/* Mixed-script content: let each message, preview and name pick its own base direction. */
+.woochat-inbox__customer-name,
+.woochat-inbox__preview,
+.woochat-conversation__customer,
+.woochat-conversation__message-content,
+.woochat-conversation__message-sender,
+.woochat-conversation__quick-reply-title,
+.woochat-conversation__quick-reply-preview,
+.woochat-conversation__order-banner p,
+.woochat-conversation__order-card,
+.woochat-kv dd,
+.woochat-stat__value--text {
+	unicode-bidi: plaintext;
+}
+
+.woochat-conversation__thread,
+.woochat-conversation__sidebar,
+.woochat-conversation__quick-replies {
+	scrollbar-width: thin;
+	scrollbar-color: var(--wcd-line-strong) transparent;
+}
+
+/* ---------- Focus rings ---------- */
+.woochat-inbox__row:focus-visible,
+.woochat-inbox__tab:focus-visible,
+.woochat-btn:focus-visible,
+.woochat-iconbtn:focus-visible,
+.woochat-page-head__link:focus-visible,
+.woochat-conversation__back:focus-visible,
+.woochat-conversation__quick-reply:focus-visible,
+.woochat-conversation__btn-dismiss:focus-visible,
+.woochat-conversation__load-more:focus-visible,
+.woochat-inbox__pagination button:focus-visible,
+.woochat-conversation__order-header:focus-visible {
+	outline: 2px solid var(--wcd-accent);
+	outline-offset: 2px;
+}
+
+.woochat-inbox__row:focus-visible {
+	outline-offset: -2px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1280px) {
+	.woochat-stats {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 1100px) {
+	.woochat-inbox__row {
+		grid-template-columns: minmax(0, 1fr) auto auto;
+		grid-template-areas:
+			"customer time   status"
+			"preview  agent  response";
+	}
+
+	.woochat-inbox__agent {
+		justify-self: end;
+	}
+
+	.woochat-conversation__sidebar {
+		flex-basis: 260px;
+		width: 260px;
+	}
+}
+
+@media (max-width: 900px) {
+	.woochat-conversation__layout {
+		flex-direction: column;
+		overflow-y: auto;
+	}
+
+	.woochat-shell {
+		height: auto;
+		min-height: 0;
+	}
+
+	.woochat-conversation__main {
+		min-height: 520px;
+	}
+
+	.woochat-conversation__thread {
+		max-height: 60vh;
+	}
+
+	.woochat-conversation__sidebar {
+		flex-basis: auto;
+		width: auto;
+		border-inline-start: 0;
+		border-top: 1px solid var(--wcd-line);
+	}
+}
+
+@media (max-width: 782px) {
+	.woochat-inbox.wrap,
+	.woochat-conversation.wrap {
+		margin-inline: 10px;
+		margin-block: 10px 16px;
+	}
+
+	.woochat-stats {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 8px;
+	}
+
+	.woochat-panel__toolbar {
+		padding: 10px 12px;
+	}
+
+	.woochat-inbox__tabs {
+		max-width: 100%;
+		overflow-x: auto;
+	}
+
+	.woochat-inbox__toolbar {
+		flex-basis: 100%;
+	}
+
+	.woochat-inbox__row {
+		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-areas:
+			"customer time"
+			"preview  status"
+			"agent    response";
+		padding: 12px;
+	}
+
+	.woochat-inbox__agent {
+		justify-self: start;
+		padding-inline-start: 48px;
+	}
+
+	.woochat-conversation__header {
+		flex-wrap: wrap;
+	}
+
+	.woochat-conversation__controls {
+		flex-basis: 100%;
+		justify-content: flex-start;
+	}
+
+	.woochat-conversation__thread {
+		padding: 14px;
+	}
+
+	.woochat-conversation__message {
+		max-width: 86%;
+	}
+
+	.woochat-conversation__reply {
+		padding: 10px 12px 12px;
+	}
+
+	.woochat-conversation__quick-replies {
+		inset-inline: 12px;
+		left: 12px;
+		right: 12px;
+	}
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+	.woochat-inbox *,
+	.woochat-inbox *::before,
+	.woochat-inbox *::after,
+	.woochat-conversation *,
+	.woochat-conversation *::before,
+	.woochat-conversation *::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
 }
 
 /* Toast notifications */
@@ -1061,9 +2038,9 @@
 	pointer-events: auto;
 	background: var(--woochat-bg);
 	border: 1px solid var(--woochat-border);
-	border-radius: var(--woochat-radius-md);
-	padding: var(--woochat-spacing-md) var(--woochat-spacing-md);
-	box-shadow: var(--woochat-shadow-md);
+	border-radius: 12px;
+	padding: 14px 16px;
+	box-shadow: 0 8px 24px rgba(17, 24, 39, 0.14);
 	min-width: 280px;
 	max-width: 360px;
 	transition: opacity var(--woochat-transition-fast), transform var(--woochat-transition-fast);
@@ -1112,64 +2089,5 @@
 	text-align: center;
 }
 
-/* Focus ring styles */
-.woochat-inbox__row:focus-visible {
-	outline: 2px solid var(--woochat-accent);
-	outline-offset: -1px;
-}
 
-.woochat-inbox__tab:focus-visible {
-	outline: 2px solid var(--woochat-accent);
-	outline-offset: -1px;
-}
-
-.woochat-conversation__input:focus-visible {
-	outline: 2px solid var(--woochat-accent);
-	outline-offset: 0;
-}
-
-.woochat-conversation__controls button:focus-visible,
-.woochat-conversation__send:focus-visible,
-.woochat-conversation__upload:focus-visible,
-.woochat-conversation__quick-reply:focus-visible,
-.woochat-conversation__btn-send-card:focus-visible,
-.woochat-conversation__btn-dismiss:focus-visible,
-.woochat-conversation__load-more:focus-visible,
-.woochat-inbox__pagination button:focus-visible,
-.woochat-conversation__agent-select:focus-visible,
-.woochat-conversation__order-header:focus-visible {
-	outline: 2px solid var(--woochat-accent);
-	outline-offset: 2px;
-}
-
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-	.woochat-inbox *,
-	.woochat-inbox *::before,
-	.woochat-inbox *::after,
-	.woochat-conversation *,
-	.woochat-conversation *::before,
-	.woochat-conversation *::after {
-		animation-duration: 0.01ms !important;
-		animation-iteration-count: 1 !important;
-		transition-duration: 0.01ms !important;
-		scroll-behavior: auto !important;
-	}
-}
-
-/* ---- Additions: live thread, notices, order cards, initials avatar ---- */
-.woochat-conversation__meta { font-size: 12px; color: var(--woochat-text-500, #64748b); margin-inline-start: 12px; }
-.woochat-conversation__notice { margin: 0 0 8px; padding: 8px 12px; border-radius: 6px; background: var(--woochat-surface-raised, #f8fafc); border: 1px solid var(--woochat-border, #e2e8f0); font-size: 13px; }
-.woochat-conversation__notice--error { color: var(--woochat-danger, #d92d20); border-color: var(--woochat-danger, #d92d20); }
-.woochat-conversation__order-card { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; margin-top: 4px; border: 1px solid var(--woochat-border, #e2e8f0); border-radius: 8px; background: var(--woochat-surface, #fff); font-size: 13px; }
-.woochat-conversation__order-card-response { font-weight: 600; color: var(--woochat-text-600, #475569); }
-.woochat-conversation__message--error .woochat-conversation__message-content { opacity: 0.6; }
-.woochat-conversation__image { display: block; max-width: 220px; max-height: 180px; border-radius: 8px; object-fit: cover; }
-.woochat-inbox__customer-avatar--initial { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 9999px; background: var(--woochat-accent-light, #eceefe); color: var(--woochat-accent, #5b6af0); font-weight: 700; font-size: 13px; }
-.woochat-inbox__unread-count { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; margin-inline-start: 6px; border-radius: 9999px; background: var(--woochat-accent, #5b6af0); color: #fff; font-size: 11px; font-weight: 700; }
 .woochat-toast--leaving { opacity: 0; transition: opacity 250ms ease; }
-.woochat-conversation__controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.woochat-conversation__back { display: inline-block; margin-bottom: 8px; }
-/* Order card inside an agent bubble: force readable text (the bubble sets a light text colour on a dark background). */
-.woochat-conversation__message--order-card, .woochat-conversation__order-card { color: var(--woochat-text, #1e293b); }
-.woochat-conversation__order-card a { color: var(--woochat-accent); }

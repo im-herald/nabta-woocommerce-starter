@@ -10,7 +10,7 @@ Demo brand name: نَبْضة ("Nabta"). The brand name, colours, contact detail
 |---|---|
 | `wp-content/themes/nabta` | The storefront theme: templates, CSS (cascade layers, design tokens), vanilla JS, self-hosted Alexandria and Mada fonts, Lucide icon sprite, Arabic translation. Presentation only. |
 | `wp-content/plugins/nabta-core` | Site functionality: brand settings screen ("Nabta" in wp-admin), Egyptian localisation (governorates, phone format, EGP), shop rules, homepage shortcodes, contact form, registration fields, Arabic search normalisation, and the `wp nabta` CLI (`setup`, `status`, `export`, `import`, `brand`). |
-| `wp-content/plugins/woochat` | WooCHAT live-support plugin (customer widget, agent inbox, REST API), GPLv2+, integrated with the theme. |
+| `wp-content/plugins/woochat` | WooCHAT live-support plugin (customer widget, agent inbox, REST API), GPLv2+, integrated with the theme. The agent dashboard in wp-admin (Inbox and Conversation screens) uses a card-based layout with logical CSS properties, so it renders in both LTR and RTL admin locales. |
 | `demo-content/` | A sanitised export of the demo store: brand, settings, pages, menus, categories, attributes, 11 demo products and their photos. No users, orders or customers. |
 | `tools/` | Developer tooling: WP-CLI helper, Arabic catalogue builder, icon sprite builder, font lab, local browser screenshot/test harness, second-brand clone scripts, matrix status updater. |
 | `docs/` | Design system (`DESIGN.md`), product context, asset sources and licences, and the project pack (`docs/project/`: brief, build contract, feature matrix, plugin decisions, WooChat integration notes, test results, rebranding and handoff guide). |
