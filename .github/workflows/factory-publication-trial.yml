@@ -1,0 +1,29 @@
+name: Factory publication receipt verification
+
+on:
+  push:
+    branches: [factory/publish-issue-6]
+  pull_request:
+    branches: [factory/publish-trial]
+
+permissions: {}
+
+jobs:
+  verify:
+    name: Factory publication receipt verification
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify the exact reviewed README bytes
+        shell: bash
+        env:
+          REVIEWED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          EXPECTED_README_SHA256: a49b0f8794e6ebc185bc377c1a2c32a75e98316767cf152c9bbe322f8e083dba
+        run: |
+          [[ "$REVIEWED_HEAD" =~ ^[0-9a-f]{40}$ ]]
+          receipt="$RUNNER_TEMP/factory-published-readme.txt"
+          curl --fail --silent --show-error --retry 3 \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$REVIEWED_HEAD/README.md" \
+            --output "$receipt"
+          printf '%s  %s\n' "$EXPECTED_README_SHA256" "$receipt" | sha256sum --check --strict
+          printf 'Verified reviewed README bytes at %s\n' "$REVIEWED_HEAD"
