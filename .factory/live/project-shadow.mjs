@@ -1,7 +1,8 @@
+import { observeMergeCI } from "../shadow/merge-ci.mjs";
 import { evaluateShadow, observedPaths } from "../shadow/evidence.mjs";
 import { repositorySlug } from "./project-profile.mjs";
 
-export async function observeProjectGate(get, target, evidence, trustedPolicy) {
+export async function observeProjectGate(get, target, evidence, trustedPolicy, getLog) {
   const { repository, repositoryId, pull } = target;
   const baseRef = trustedPolicy.baseRef;
   if (!repositorySlug(repository) || !Number.isSafeInteger(repositoryId) || repositoryId < 1 ||
@@ -32,8 +33,25 @@ export async function observeProjectGate(get, target, evidence, trustedPolicy) {
     return { github, trackedIssue };
   }
   const first = await snapshot();
+  const result = evaluateShadow({ github: first.github, evidence: { ...evidence, issue: first.trackedIssue },
+    policy: trustedPolicy });
+  let ci = null;
+  if (result.verdict === "would-pass") {
+    const signed = evidence.receipts.find(receipt => receipt.role === "ci");
+    const source = trustedPolicy.ci;
+    if (!source || !getLog || source.workflowId !== signed.workflowId || source.appId !== signed.appId) {
+      result.verdict = "blocked";
+      result.blockers.push("LIVE_CI_SOURCE_UNCONFIGURED");
+    } else {
+      try {
+        ci = await observeMergeCI(first.github, api, getLog, { ...source, runId: signed.runId });
+      } catch {
+        result.verdict = "blocked";
+        result.blockers.push("LIVE_CI_PROVENANCE_UNVERIFIED");
+      }
+    }
+  }
   const readAgain = await snapshot();
   if (JSON.stringify(first) !== JSON.stringify(readAgain)) throw Error("The PR or its evidence changed during observation.");
-  return { ...evaluateShadow({ github: first.github, evidence: { ...evidence, issue: first.trackedIssue },
-    policy: trustedPolicy }), head: first.github.head, merge: first.github.merge, checksPublished: 0 };
+  return { ...result, head: first.github.head, merge: first.github.merge, ci, checksPublished: 0 };
 }

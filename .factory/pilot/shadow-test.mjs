@@ -74,5 +74,13 @@ const verifiedLog = [
 ].map(line => "2026-12-04T00:00:00.0000000Z " + line).join("\n");
 assert.equal(verifyMergeLog(verifiedLog, github), true);
 assert.equal(verifyMergeLog(verifiedLog.replace(merge, head), github), false);
-assert.equal(verifyMergeLog(verifiedLog.replace("PASS: deleted logo", "FAIL: deleted logo"), github), false);
+assert.equal(verifyMergeLog(verifiedLog.replace("PASS: deleted logo", "FAIL: deleted logo"), github, ["PASS: deleted logo"]), false);
 console.log("Exact-merge log binding checks passed.");
+
+const portableLog = [
+  "FACTORY_TESTED_MERGE=" + merge, "FACTORY_PR_HEAD=" + head, "FACTORY_PR_BASE=" + base,
+  "PASS: TypeScript compile"
+].join("\n");
+assert.equal(verifyMergeLog(portableLog, github, ["PASS: TypeScript compile"]), true);
+assert.equal(verifyMergeLog(portableLog, github, ["PASS: PHP lint"]), false);
+console.log("Project-specific test output is configurable without changing the CI verifier.");

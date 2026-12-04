@@ -11,7 +11,8 @@ export async function runProjectPublication(client, input, trustedPolicy, { writ
   const profile = parseProjectProfile(trustedPolicy?.project);
   const { repository } = profile;
   const { repositoryId, ownerId, issue, approvalComment, baseSha, baseBranch, headBranch } = trustedPolicy;
-  check(!profile.documentationOnly && [repositoryId, ownerId, issue, approvalComment].every(id) &&
+  const repositoryOwnerId = trustedPolicy.repositoryOwnerId ?? ownerId;
+  check(!profile.documentationOnly && [repositoryId, repositoryOwnerId, ownerId, issue, approvalComment].every(id) &&
     sha(baseSha) && trialRef(baseBranch) && trialRef(headBranch) && baseBranch !== headBranch,
   "Invalid trusted project publication policy.");
   const { get } = client;
@@ -52,7 +53,7 @@ export async function runProjectPublication(client, input, trustedPolicy, { writ
     get(root), get(endpoint("issues/" + issue)), get(endpoint("issues/comments/" + approvalComment)),
     Promise.all(paths.map(async path => ({ path, content: await readFileAt(path, baseSha) })))
   ]);
-  check(repo.id === repositoryId && repo.owner?.id === ownerId && repo.full_name === repository &&
+  check(repo.id === repositoryId && repo.owner?.id === repositoryOwnerId && repo.full_name === repository &&
     repo.default_branch !== baseBranch && repo.default_branch !== headBranch, "Repository identity or isolation mismatch.");
   check(ticket?.number === issue && ticket.state === "open" && !ticket.pull_request, "The approved issue is unavailable.");
   check(changes.every(change => original.find(file => file.path === change.path)?.content !== change.content),

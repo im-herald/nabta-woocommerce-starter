@@ -6,7 +6,7 @@ import { observeProjectGate } from "../live/project-shadow.mjs";
 
 for (const target of [
   { id: 17, repository: "example/catalog-service", path: "src/catalog.ts" },
-  { id: 31, repository: "sample/storefront", path: "lib/search.php" }
+  { id: 31, organization: true, repository: "sample/storefront", path: "lib/search.php" }
 ]) {
   const { repository, path } = target;
   const baseSha = "a".repeat(40), candidate = "b".repeat(40), merge = "c".repeat(40);
@@ -22,7 +22,8 @@ for (const target of [
   const proposalDigest = hashJson({ version: 1, repository, baseSha, issue, planDigest, original, changes });
   const record = { brief, plan, gateTask: task, gatePlan: planned, planDigest, state: "reviewed-proposal",
     review: { verdict: "clear" }, proposal: { digest: proposalDigest, changes, review: { verdict: "clear" } } };
-  const policy = { project: { version: 1, repository, proposalPaths: [path] }, repositoryId: repoId,
+  const repositoryOwnerId = target.organization ? ownerId + 1000 : ownerId;
+  const policy = { repositoryOwnerId, project: { version: 1, repository, proposalPaths: [path] }, repositoryId: repoId,
     ownerId, issue, approvalComment, baseSha, baseBranch, headBranch };
   const approval = { factoryApproval: 1, repositoryId: repoId, issue, baseSha, baseBranch, headBranch, planDigest, proposalDigest };
   const root = "repos/" + repository;
@@ -32,7 +33,7 @@ for (const target of [
       if (endpoint === "user") return { id: ownerId };
       assert(endpoint.startsWith(root), "The client must stay on the selected project");
       const suffix = endpoint.slice(root.length);
-      if (!suffix) return { id: repoId, full_name: repository, owner: { id: ownerId, login: repository.split("/")[0] }, default_branch: "main" };
+      if (!suffix) return { id: repoId, full_name: repository, owner: { id: repositoryOwnerId, login: repository.split("/")[0] }, default_branch: "main" };
       if (suffix.startsWith("/issues/comments/")) return { id: approvalComment, user: { id: ownerId },
         issue_url: "https://api.github.com/" + root + "/issues/" + issue,
         body: JSON.stringify({ ...approval, proposalDigest: denyApproval ? "different" : proposalDigest }) };

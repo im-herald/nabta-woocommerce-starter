@@ -62,7 +62,13 @@ async function snapshot() {
 
 const before = await snapshot();
 const result = evaluateShadow({ github: before, evidence: {}, policy: { repositoryId, baseRef } });
-const ciObservation = mergeTrial ? await observeMergeCI(before, get, getLog) : null;
+const ciObservation = mergeTrial ? await observeMergeCI(before, get, getLog, {
+  workflow: ".github/workflows/factory-code-trial.yml", expectedBlob: "b820fc7bafe9efc470579b76466953bd7f5e8d19",
+  workflowId: 440852011, runId: 47364995220, jobId: 145152260737, appId: 15368,
+  name: "Factory exact-merge PHP evidence",
+  requiredLines: ["product image", "post image", "category image", "valid logo", "missing logo", "deleted logo"]
+    .map(label => "PASS: " + label)
+}) : null;
 const after = await snapshot();
 if (JSON.stringify(before) !== JSON.stringify(after)) throw Error("PR evidence changed during shadow verification.");
 if (result.verdict !== "blocked" || !result.blockers.includes("TRUST_POLICY_MISSING_OR_INVALID") ||
