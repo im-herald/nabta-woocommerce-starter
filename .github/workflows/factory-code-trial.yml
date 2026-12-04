@@ -1,29 +1,33 @@
-name: Factory PHP code trial
+name: Factory exact merge evidence trial
 
 on:
-  push:
-    branches: [factory/code-trial-probe]
   pull_request:
-    branches: [factory/code-trial]
+    branches: [factory/merge-evidence]
+    types: [opened, synchronize, reopened, ready_for_review]
 
 permissions: {}
 
 jobs:
-  seo-image:
-    name: Nabta SEO image regression
+  merge-php:
+    name: Factory exact-merge PHP evidence
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Check pinned PHP source and run the regression
+      - name: Test the actual GitHub test-merge object
         shell: bash
         env:
-          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
         run: |
-          [[ "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]]
-          trial="$RUNNER_TEMP/nabta-php-trial"
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$PR_HEAD" =~ ^[0-9a-f]{40}$ && "$PR_BASE" =~ ^[0-9a-f]{40}$ ]]
+          test "$GITHUB_SHA" != "$PR_HEAD"
+          test "$GITHUB_SHA" != "$PR_BASE"
+          trial="$RUNNER_TEMP/nabta-exact-merge"
           mkdir -p "$trial"
-          root="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$HEAD_SHA"
+          root="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA"
           curl --fail --silent --show-error --retry 3 "$root/wp-content/themes/nabta/inc/seo.php" -o "$trial/seo.php"
           curl --fail --silent --show-error --retry 3 "$root/.factory/code-trial/seo-social-image-test.php" -o "$trial/test.php"
           php -l "$trial/seo.php"
           php "$trial/test.php" "$trial/seo.php"
+          printf 'FACTORY_TESTED_MERGE=%s\nFACTORY_PR_HEAD=%s\nFACTORY_PR_BASE=%s\n' "$GITHUB_SHA" "$PR_HEAD" "$PR_BASE"
