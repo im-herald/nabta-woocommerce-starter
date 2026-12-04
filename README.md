@@ -50,6 +50,8 @@ To clone the store for a client, export a pack on the source site (`wp nabta exp
 - `tools/clone`: creates a second WordPress install, imports the pack and applies `brand-b.json` to prove rebranding. Set the admin password in `01-create-clone.sh` before running.
 - `tools/fonts-lab`: renders Arabic font specimens for comparison. The font files are downloaded by `fetch-fonts.php` from Google Fonts and are not committed.
 
+The factory rehearsal uses synthetic receipts to check readiness to start implementation, publish a patch, and consider technical merge readiness. These checks inform readiness only and do not imply or grant publication or merge authority.
+
 ## Rebranding
 
 Everything brand-specific lives in one option (`nabta_brand`) edited from wp-admin → Nabta or by `wp nabta brand import brand.json`. The theme reads it with safe fallbacks (site title, default colours). Two colours drive the whole palette through CSS custom properties; greys, radii and type are fixed by the design system (`docs/DESIGN.md`).
