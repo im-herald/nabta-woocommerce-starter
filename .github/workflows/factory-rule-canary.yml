@@ -2,7 +2,7 @@ name: Factory required-check canary
 
 on:
   push:
-    branches: ["factory/gate-trial-probe"]
+    branches: ["factory/gate-trial-probe", "factory/gate-trial-run-*"]
   pull_request:
     branches: ["factory/gate-trial"]
     types: [opened, synchronize, reopened, ready_for_review]
