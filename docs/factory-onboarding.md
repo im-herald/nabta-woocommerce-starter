@@ -17,7 +17,15 @@ node .factory/live/agent-pair.mjs --propose brief.json --project project.json
 
 The shared proposal path reads existing public GitHub source files at the reviewed revision. The profile names the exact allowed files. Antigravity generates a candidate and separate Codex invocations review the plan and the candidate. Project tests, evidence issuers, authenticated publication, and an independent required check need their own qualified integration. Register those bindings for each project before enabling publication. Private source ingestion is outside this initial transport. Keep the existing Nabta trial commands for reference verification.
 
-## Configure publication and observe a merge decision
+## Start a new project
+
+Use the routine workflow for the first change. It needs access to the GitHub repository, a recorded issue and base commit, and a small explicit file list. Install and sign into the two agent CLIs once on the runner. Existing UTF-8 files in public GitHub repositories are supported by the current proposal reader.
+
+Copy the project profile below and change the repository and allowed files. A new repository needs an initial commit before the factory can plan against a real base. For the first job, record the goal and the test or verification you expect. The plan and its review can run without project CI. A missing test is an unverified result and cannot authorize a release.
+
+First-use path: record the issue, prepare and independently review the plan, prepare the scoped candidate, and review it. The owner can publish a tested candidate as a draft. Automated publication, required production checks, multiple agents for critical work, auto-learning triggers, private source ingestion, and non-GitHub providers are deferred from first-use qualification. The following integration references are available for later rollout.
+
+## Advanced reference: publication and shadow evidence
 
 Use a policy controlled by the operator, separate from the proposal. For an isolated GitHub test, set `project` to an explicit project profile and supply numeric `repositoryId`, `ownerId`, `issue`, and `approvalComment`, the immutable `baseSha`, and distinct, pre-created `baseBranch` and `headBranch` under `factory/`. The default branch is ineligible.
 

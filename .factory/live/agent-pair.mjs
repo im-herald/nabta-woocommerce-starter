@@ -1,5 +1,5 @@
 import { loadStageSkills } from "./skill-bundle.mjs";
-import { assertProjectRepository, parseProjectProfile } from "./project-profile.mjs";
+import { assertProjectRepository, assertProjectPaths, parseProjectProfile } from "./project-profile.mjs";
 import { documentationPath, proposeDocumentation, readBaseFiles } from "./proposal.mjs";
 import { canonicalPlanDigest, canonicalPlanRecord } from "../plan-digest.mjs";
 import { execFile } from "node:child_process";
@@ -164,8 +164,8 @@ async function main() {
     const profile = parseProjectProfile(JSON.parse((await readFile(profileFile, "utf8")).replace(/^\uFEFF/, "")));
     const brief = checkBrief(JSON.parse(input.replace(/^\uFEFF/, "")), profile);
     const allowPath = profile.documentationOnly ? documentationPath : path => profile.proposalPaths.includes(path);
-    if (command === "--propose" &&
-      (brief.risk !== "routine" || brief.paths.length > 3 || !brief.paths.every(allowPath))) {
+    assertProjectPaths(brief.paths, allowPath);
+    if (command === "--propose" && (brief.risk !== "routine" || brief.paths.length > 3)) {
       throw Error("Proposal mode requires a small routine task within the project profile.");
     }
     const record = await planAndReview(brief, cwd);

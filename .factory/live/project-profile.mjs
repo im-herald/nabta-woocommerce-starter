@@ -20,3 +20,9 @@ export function parseProjectProfile(value) {
 export function assertProjectRepository(brief, profile) {
   if (brief?.repository !== profile.repository) throw Error("The task repository does not match the project profile.");
 }
+
+export function assertProjectPaths(paths, allowPath) {
+  if (!Array.isArray(paths) || !paths.length || !paths.every(allowPath)) {
+    throw Error("The task contains files outside the configured project scope.");
+  }
+}

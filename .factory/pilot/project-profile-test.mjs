@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { assertProjectRepository, parseProjectProfile } from "../live/project-profile.mjs";
+import { assertProjectRepository, assertProjectPaths, parseProjectProfile } from "../live/project-profile.mjs";
 import { proposeDocumentation } from "../live/proposal.mjs";
 import { canonicalPlanRecord, canonicalPlanDigest } from "../plan-digest.mjs";
 
@@ -34,3 +34,8 @@ assert.equal(result.state, "reviewed-proposal");
 assert.deepEqual(result.proposal.changes.map(change => change.path), [path]);
 await assert.rejects(proposeDocumentation(record, { allowPath: () => false }), /scope/);
 console.log("Portable project profile and second-repository TypeScript proposal passed.");
+
+const allowPath = file => profile.proposalPaths.includes(file);
+assert.doesNotThrow(() => assertProjectPaths([path], allowPath));
+assert.throws(() => assertProjectPaths(["src/outside-profile.ts"], allowPath), /outside the configured project scope/);
+console.log("Project file scope applies before planning or proposing.");
