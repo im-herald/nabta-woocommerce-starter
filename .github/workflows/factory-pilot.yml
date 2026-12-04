@@ -36,6 +36,8 @@ jobs:
           node --check .factory/live/agent-pair.mjs
           node .factory/live/agent-pair.mjs --skills
           node .factory/pilot/proposal-test.mjs
+          node .factory/pilot/publication-test.mjs
+          node --check .factory/live/publish-trial.mjs
           node --check .factory/live/proposal.mjs
           node --check .factory/live/github-audit.mjs
           node --check .factory/plan-digest.mjs
@@ -53,6 +55,7 @@ jobs:
     timeout-minutes: 5
     permissions:
       actions: read
+      checks: read
       contents: read
       issues: read
       pull-requests: read
@@ -71,3 +74,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node "$RUNNER_TEMP/factory-evidence/.factory/live/github-audit.mjs"
+
+      - name: Verify idempotent publication replay on the isolated PR
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node "$RUNNER_TEMP/factory-evidence/.factory/live/publish-trial.mjs" --reconcile

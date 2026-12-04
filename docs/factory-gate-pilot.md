@@ -63,3 +63,15 @@ node .factory/live/agent-pair.mjs --propose brief.json
 ```
 
 Use a routine brief for up to three existing documentation files. The adapter requires a fresh clear plan, reads the approved files at the exact public base SHA, checks the structured change against the reviewed scope, then sends the exact candidate for read-only Codex review. The result includes plan, skill, and candidate digests. No candidate file is written to the repository. A clear proposal supplies evidence for later publication, candidate CI, and production enforcement. Record local authentication and proposal verification in issue #6.
+
+## Isolated publishing and replay
+
+The publication runner is limited to the pinned #6 receipt and the #7 trial refs. Use Node.js and the authenticated GitHub CLI to run a write. The wrapper calls GitHub's expected-head GraphQL operation and can open only a draft pull request.
+
+```powershell
+node .factory/live/publish-trial.mjs --reconcile
+node .factory/live/publish-trial.mjs --dry-run path-to-receipt.json
+node .factory/live/publish-trial.mjs --publish path-to-receipt.json
+```
+
+A dry run verifies the exact receipt and inspects GitHub using read access. Reconciliation verifies the existing commit, draft, and expected-source CI; the existing #8 should return `reconciled` with zero writes. If a write times out, reconcile before retrying. An unexpected branch head or changed evidence blocks progress. GitHub CLI authentication stays in this process and is not forwarded to the agents. The repository owner controls merge and release. The pinned trial provides no production publication authority. See issue #9 for hosted and Windows verification.
