@@ -137,7 +137,7 @@ async function main() {
     console.log(JSON.stringify(result, null, 2));
     process.exitCode = result.state === "reviewed-plan" ? 0 : 1;
   } finally {
-    await rm(cwd, { recursive: true, force: true });
+    await rm(cwd, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
   }
 }
 
