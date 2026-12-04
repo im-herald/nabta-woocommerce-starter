@@ -3,6 +3,9 @@ name: Factory required-check canary
 on:
   push:
     branches: ["factory/gate-trial-probe"]
+  pull_request:
+    branches: ["factory/gate-trial"]
+    types: [opened, synchronize, reopened, ready_for_review]
 
 permissions: {}
 
@@ -14,10 +17,12 @@ jobs:
     steps:
       - name: Check the canary receipt at the pushed revision
         shell: bash
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           receipt="$RUNNER_TEMP/factory-canary-receipt.txt"
           curl --fail --silent --show-error --retry 3 \
-            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/.factory/canary-receipt.txt" \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$EXPECTED_HEAD/.factory/canary-receipt.txt" \
             --output "$receipt"
           if ! cmp -s "$receipt" <(printf 'approved\n'); then
             echo 'The canary receipt has not been approved.'
