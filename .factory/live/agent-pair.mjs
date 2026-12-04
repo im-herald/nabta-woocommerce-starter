@@ -1,4 +1,5 @@
 import { loadStageSkills } from "./skill-bundle.mjs";
+import { assertProjectRepository, parseProjectProfile } from "./project-profile.mjs";
 import { documentationPath, proposeDocumentation, readBaseFiles } from "./proposal.mjs";
 import { canonicalPlanDigest, canonicalPlanRecord } from "../plan-digest.mjs";
 import { execFile } from "node:child_process";
@@ -25,9 +26,9 @@ const allowedPath = (path) => typeof path === "string" &&
   path.split("/").every((part) => part && !/^\.\.?$|^\.git$|[. ]$/i.test(part)) &&
   !/^(?:\.factory|\.github)(?:\/|$)/i.test(path);
 
-function checkBrief(brief) {
-  if (brief?.repository !== "im-herald/nabta-woocommerce-starter" ||
-    !Number.isSafeInteger(brief.issue) || brief.issue < 1 || !sha.test(brief.baseSha) ||
+function checkBrief(brief, profile) {
+  assertProjectRepository(brief, profile);
+  if (!Number.isSafeInteger(brief.issue) || brief.issue < 1 || !sha.test(brief.baseSha) ||
     !["routine", "critical"].includes(brief.risk) || !english(brief.title) ||
     !english(brief.goal) || !Array.isArray(brief.acceptance) || !brief.acceptance.length ||
     !brief.acceptance.every(english) || !Array.isArray(brief.paths) || !brief.paths.length ||
@@ -127,10 +128,18 @@ async function planAndReview(brief, cwd) {
 }
 
 async function main() {
-  const [command, filename, ...extra] = process.argv.slice(2);
+  const args = process.argv.slice(2);
+  const projectAt = args.indexOf("--project");
+  let projectFile;
+  if (projectAt !== -1) {
+    projectFile = args[projectAt + 1];
+    if (!projectFile || projectFile.startsWith("--")) throw Error("Supply a project profile after --project.");
+    args.splice(projectAt, 2);
+  }
+  const [command, filename, ...extra] = args;
   const taskCommand = command === "--plan" || command === "--propose";
   if (extra.length || (taskCommand ? !filename : !["--preflight", "--skills"].includes(command) || filename)) {
-    throw Error("Usage: node .factory/live/agent-pair.mjs --preflight | --skills | --plan <brief.json> | --propose <brief.json>");
+    throw Error("Usage: node .factory/live/agent-pair.mjs --preflight | --skills | --plan <brief.json> | --propose <brief.json> [--project <profile.json>]");
   }
   if (command === "--skills") {
     const stages = ["plan", "planReview", "proposal", "proposalReview", "learning"];
@@ -150,14 +159,19 @@ async function main() {
       return;
     }
     const input = await readFile(resolve(filename), "utf8");
-    const brief = checkBrief(JSON.parse(input.replace(/^\uFEFF/, "")));
+    const profileFile = projectFile ? resolve(projectFile) :
+      new URL("../projects/nabta-pilot.json", import.meta.url);
+    const profile = parseProjectProfile(JSON.parse((await readFile(profileFile, "utf8")).replace(/^\uFEFF/, "")));
+    const brief = checkBrief(JSON.parse(input.replace(/^\uFEFF/, "")), profile);
+    const allowPath = profile.documentationOnly ? documentationPath : path => profile.proposalPaths.includes(path);
     if (command === "--propose" &&
-      (brief.risk !== "routine" || brief.paths.length > 3 || !brief.paths.every(documentationPath))) {
-      throw Error("Proposal mode requires a small routine documentation task.");
+      (brief.risk !== "routine" || brief.paths.length > 3 || !brief.paths.every(allowPath))) {
+      throw Error("Proposal mode requires a small routine task within the project profile.");
     }
     const record = await planAndReview(brief, cwd);
     const result = command === "--propose" ? await proposeDocumentation(record, {
-      readSource: readBaseFiles,
+      allowPath,
+      readSource: (repo, sha, paths) => readBaseFiles(repo, sha, paths, allowPath),
       generate: async (prompt, schema) => (await runAntigravity(prompt, schema, cwd)).structured_output,
       review: prompt => askCodex(prompt, cwd, "proposal-review")
     }) : record;

@@ -36,6 +36,7 @@ jobs:
           node --check .factory/live/agent-pair.mjs
           node .factory/live/agent-pair.mjs --skills
           node .factory/pilot/proposal-test.mjs
+          node .factory/pilot/project-profile-test.mjs
           node .factory/pilot/publication-test.mjs
           node .factory/pilot/shadow-test.mjs
           node --check .factory/live/publish-trial.mjs

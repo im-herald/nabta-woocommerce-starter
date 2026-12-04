@@ -85,3 +85,5 @@ The routine-only verifier reads the current PR head, base, test-merge parents an
 The hosted shadow observer reads isolated draft #11 twice and records the expected blocked decision with no production evidence. The positive path uses ephemeral test keys. Keep real issuer keys and the eventual check publisher outside the change-producing environment. The shadow verdict publishes no status and grants no merge authority. Production activation and critical approval qualification remain open in issue #12.
 
 The additional `--merge-trial` observation verifies #16 against the pinned Actions workflow, run, job, workflow blob on base, head and test merge, and the test-merge SHA printed in the successful job log. The six PHP behavior cases must appear in that log. This is a read-only provenance check. It does not sign a CI receipt, publish GitHub checks, or reuse plan and approvals from the original #14 base.
+
+See [factory onboarding](factory-onboarding.md) for the portable project interface. The publication and shadow commands above are pinned Nabta reference trials.

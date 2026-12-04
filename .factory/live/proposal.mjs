@@ -1,3 +1,4 @@
+import { repositorySlug } from "./project-profile.mjs";
 import { canonicalPlanDigest, canonicalPlanRecord } from "../plan-digest.mjs";
 import { hashJson, loadStageSkills } from "./skill-bundle.mjs";
 
@@ -13,10 +14,10 @@ const patchSchema = {
   } } }
 };
 
-export async function readBaseFiles(repository, baseSha, paths) {
-  if (repository !== "im-herald/nabta-woocommerce-starter" || !/^[0-9a-f]{40}$/.test(baseSha) ||
-    !Array.isArray(paths) || paths.length < 1 || paths.length > 3 || !paths.every(documentationPath)) {
-    throw Error("Invalid source scope for the documentation proposal.");
+export async function readBaseFiles(repository, baseSha, paths, allowPath = documentationPath) {
+  if (!repositorySlug(repository) || !/^[0-9a-f]{40}$/.test(baseSha) ||
+    !Array.isArray(paths) || paths.length < 1 || paths.length > 3 || !paths.every(allowPath)) {
+    throw Error("Invalid source scope for the project proposal.");
   }
   const baseUrl = "https://raw.githubusercontent.com/" + repository + "/" + baseSha + "/";
   return Promise.all(paths.map(async (path) => {
@@ -30,14 +31,14 @@ export async function readBaseFiles(repository, baseSha, paths) {
   }));
 }
 
-export async function proposeDocumentation(record, { readSource, generate, review }) {
+export async function proposeDocumentation(record, { readSource, generate, review, allowPath = documentationPath }) {
   if (record.state !== "reviewed-plan" || record.brief.risk !== "routine" || record.review?.verdict !== "clear") {
     return record;
   }
   const { repository } = record.brief;
   const { task, planned } = canonicalPlanRecord(record.brief, record.plan);
   const { baseSha, issue, allowedPaths: paths } = planned;
-  if (paths.length < 1 || paths.length > 3 || !paths.every(documentationPath) ||
+  if (paths.length < 1 || paths.length > 3 || !paths.every(allowPath) ||
     canonicalPlanDigest(repository, task, planned) !== record.planDigest ||
     canonicalPlanDigest(repository, record.gateTask, record.gatePlan) !== record.planDigest) {
     throw Error("The documentation scope or reviewed plan digest did not match.");

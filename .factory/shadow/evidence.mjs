@@ -11,7 +11,7 @@ const safePath = value => typeof value === "string" && /^[\w./-]+$/.test(value) 
 
 export function signingBytes(receipt) {
   return Buffer.from(JSON.stringify([
-    "nabta.factory-evidence.v1", receipt.role, receipt.keyId, receipt.repositoryId, receipt.pull,
+    "software-factory.evidence.v1", receipt.role, receipt.keyId, receipt.repositoryId, receipt.pull,
     receipt.issue, receipt.base, receipt.planDigest, receipt.head ?? null, receipt.merge ?? null,
     receipt.verdict, receipt.issuedAt, receipt.expiresAt, receipt.runId ?? null,
     receipt.workflowId ?? null, receipt.appId ?? null
