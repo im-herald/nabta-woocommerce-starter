@@ -75,3 +75,5 @@ node .factory/live/publish-trial.mjs --publish path-to-receipt.json
 ```
 
 A dry run verifies the exact receipt and inspects GitHub using read access. Reconciliation verifies the existing commit, draft, and expected-source CI; the existing #8 should return `reconciled` with zero writes. If a write times out, reconcile before retrying. An unexpected branch head or changed evidence blocks progress. GitHub CLI authentication stays in this process and is not forwarded to the agents. The repository owner controls merge and release. The pinned trial provides no production publication authority. See issue #9 for hosted and Windows verification.
+
+Issue #10 uses separate pre-created branches for the first authenticated write. Use `--inspect-fresh` for a read-only state probe, then `--publish-fresh path-to-receipt.json`. On the untouched trial, the first run should make two writes (one commit and one draft PR). After its exact workflow succeeds, the second run should make zero writes. Keep #8 and the original trial branches as independent replay evidence.

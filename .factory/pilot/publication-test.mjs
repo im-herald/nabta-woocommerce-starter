@@ -1,15 +1,15 @@
 import assert from "node:assert/strict";
-import { policy, readCheck, runPublication } from "../live/publisher.mjs";
+import { policy, freshTrial, readCheck, runPublication } from "../live/publisher.mjs";
 
 const comment = { user: { login: policy.owner, id: policy.ownerId },
   issue_url: "https://api.github.com/repos/" + policy.repository + "/issues/" + policy.issue,
   body: [policy.base, policy.pilotRevision, policy.plan, policy.proposal, policy.readme].join(" ") };
-function fake({ evidence = comment, head = policy.trialBase, base = policy.trialBase } = {}) {
+function fake({ evidence = comment, target = policy, head = target.trialBase, base = target.trialBase } = {}) {
   return {
     get: async (path) => {
       if (path.includes("/issues/comments/")) return evidence;
-      if (path.endsWith(policy.headBranch)) return { object: { sha: head } };
-      if (path.endsWith(policy.baseBranch)) return { object: { sha: base } };
+      if (path.endsWith(target.headBranch)) return { object: { sha: head } };
+      if (path.endsWith(target.baseBranch)) return { object: { sha: base } };
       assert.fail("Unexpected request: " + path);
     },
     commit: () => assert.fail("Unexpected commit"),
@@ -48,3 +48,6 @@ for (const mutation of [{ workflowId: 1 }, { workflowSha: "f".repeat(40) }, { jo
   assert.deepEqual(await readCheck(fakeCI(mutation), checkHead), { status: "unverified", url: null });
 }
 console.log("Publication CI provenance checks passed.");
+
+assert.deepEqual(await runPublication(fake({ target: freshTrial }), { fresh: true }),
+  { state: "awaiting-publication", head: freshTrial.trialBase, writes: 0 });

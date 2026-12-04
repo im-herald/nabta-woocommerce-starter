@@ -79,4 +79,6 @@ jobs:
         shell: bash
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: node "$RUNNER_TEMP/factory-evidence/.factory/live/publish-trial.mjs" --reconcile
+        run: |
+          node "$RUNNER_TEMP/factory-evidence/.factory/live/publish-trial.mjs" --reconcile
+          node "$RUNNER_TEMP/factory-evidence/.factory/live/publish-trial.mjs" --inspect-fresh

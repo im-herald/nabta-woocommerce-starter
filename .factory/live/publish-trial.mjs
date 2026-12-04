@@ -34,19 +34,21 @@ async function readOnly(endpoint) {
 
 async function main() {
   const [mode, file, ...extra] = process.argv.slice(2);
-  if (extra.length || !["--reconcile", "--dry-run", "--publish"].includes(mode) ||
-    (mode === "--reconcile" ? file !== undefined : !file)) {
-    throw Error("Usage: node .factory/live/publish-trial.mjs --reconcile | --dry-run <receipt.json> | --publish <receipt.json>");
+  const inspect = mode === "--reconcile" || mode === "--inspect-fresh";
+  if (extra.length || !["--reconcile", "--dry-run", "--publish", "--inspect-fresh", "--publish-fresh"].includes(mode) ||
+    (inspect ? file !== undefined : !file)) {
+    throw Error("Usage: node .factory/live/publish-trial.mjs --reconcile | --dry-run <receipt.json> | --publish <receipt.json> | --inspect-fresh | --publish-fresh <receipt.json>");
   }
   const input = file ? JSON.parse((await readFile(file, "utf8")).replace(/^\uFEFF/, "")) : undefined;
-  const write = mode === "--publish";
+  const write = mode === "--publish" || mode === "--publish-fresh";
+  const fresh = mode === "--inspect-fresh" || mode === "--publish-fresh";
   const client = { get: write ? gh : readOnly, open: gh, commit: async (input) => {
     const result = await gh("graphql", { query: mutation, variables: { input } });
     if (result.errors?.length || !result.data?.createCommitOnBranch?.commit?.oid) {
       throw Error("GitHub did not confirm the commit. Reconcile remote state before retrying.");
     }
   } };
-  const result = await runPublication(client, { input, write });
+  const result = await runPublication(client, { input, write, fresh });
   console.log(JSON.stringify(result, null, 2));
   if (mode === "--reconcile" && (result.state !== "reconciled" || result.writes !== 0 || result.ci.status !== "success")) {
     process.exitCode = 1;
