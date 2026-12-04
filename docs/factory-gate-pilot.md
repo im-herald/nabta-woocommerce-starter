@@ -87,3 +87,5 @@ The hosted shadow observer reads isolated draft #11 twice and records the expect
 The additional `--merge-trial` observation verifies #16 against the pinned Actions workflow, run, job, workflow blob on base, head and test merge, and the test-merge SHA printed in the successful job log. The six PHP behavior cases must appear in that log. This is a read-only provenance check. It does not sign a CI receipt, publish GitHub checks, or reuse plan and approvals from the original #14 base.
 
 See [factory onboarding](factory-onboarding.md) for the portable project interface. The publication and shadow commands above are pinned Nabta reference trials.
+
+For current factory contract tests, use the [local verification command](factory-onboarding.md#local-workflow-verification-and-the-github-record). The hosted runs described above are historical rehearsal evidence. The factory draft no longer schedules the rehearsal workflow on GitHub.

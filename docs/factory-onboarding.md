@@ -40,3 +40,15 @@ node .factory/live/project-run.mjs --shadow trusted-shadow-policy.json signed-ev
 The shadow policy has `target` with repository slug, numeric repository ID and PR number, and `enforcement` with the independent issuer public keys, expected CI workflow and app identity, repository ID and base ref. The observer reads the exact GitHub PR, issue and merge parents, then checks signed evidence in read-only mode. CI attestation issuance and a trusted required-check publisher are independently deployed services. The existing Nabta publisher and its workflow remain reference evidence. CI exercises the new portable code with TypeScript and PHP project fixtures rather than granting access to either example repository.
 
 A passing shadow decision also requires live CI provenance. Configure `enforcement.ci` with `workflow` (workflow file path), `expectedBlob` (its Git object ID), `workflowId`, `appId`, `jobId`, `name`, and exact `requiredLines` from the project verification output. The CI receipt supplies the signed run ID. The workflow logs the exact tested merge, head and base as `FACTORY_TESTED_MERGE`, `FACTORY_PR_HEAD`, and `FACTORY_PR_BASE`. The verifier rejects a job tied only to the PR head and a workflow from another source. Different projects supply their own lint, test and build lines.
+
+## Local workflow verification and the GitHub record
+
+Run the factory's contract checks on the operator's machine with Node.js and an authenticated GitHub CLI.
+
+```powershell
+node .factory/live/verify-local.mjs "owner/repository#issue"
+```
+
+Each check records its start and outcome on the tracking issue. A missing tracking issue or failed start record blocks execution. A failure stops the run. If GitHub cannot confirm a completed result, the runner stops and prints the run ID for reconciliation. Child checks receive selected runtime environment variables and do not receive GitHub credential variables. Detailed process output stays local.
+
+The first-use workflow uses local project tests as well. GitHub hosts the issue and evidence trail. Older Nabta Actions runs are pilot evidence. The planning and proposal commands require a tracked issue and journal the agent handoffs. Other entry points must adopt the same journal before unattended operation.
