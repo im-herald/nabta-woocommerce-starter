@@ -37,7 +37,10 @@ add_action(
 		}
 		if ( '' === $image ) {
 			$logo_id = (int) nabta_theme_brand( 'logo_id', 0 );
-			$image   = $logo_id ? (string) wp_get_attachment_image_url( $logo_id, 'large' ) : NABTA_URI . '/assets/img/site-icon.png';
+			$image   = $logo_id ? (string) wp_get_attachment_image_url( $logo_id, 'large' ) : '';
+			if ( '' === $image ) {
+				$image = NABTA_URI . '/assets/img/site-icon.png';
+			}
 		}
 		$url = is_singular() ? get_permalink() : home_url( add_query_arg( array(), $GLOBALS['wp']->request ?? '' ) );
 		echo '<meta property="og:site_name" content="' . esc_attr( $name ) . '">' . "\n";
