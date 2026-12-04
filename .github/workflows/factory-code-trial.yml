@@ -1,0 +1,29 @@
+name: Factory PHP code trial
+
+on:
+  push:
+    branches: [factory/code-trial-probe]
+  pull_request:
+    branches: [factory/code-trial]
+
+permissions: {}
+
+jobs:
+  seo-image:
+    name: Nabta SEO image regression
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check pinned PHP source and run the regression
+        shell: bash
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          [[ "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]]
+          trial="$RUNNER_TEMP/nabta-php-trial"
+          mkdir -p "$trial"
+          root="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$HEAD_SHA"
+          curl --fail --silent --show-error --retry 3 "$root/wp-content/themes/nabta/inc/seo.php" -o "$trial/seo.php"
+          curl --fail --silent --show-error --retry 3 "$root/.factory/code-trial/seo-social-image-test.php" -o "$trial/test.php"
+          php -l "$trial/seo.php"
+          php "$trial/test.php" "$trial/seo.php"
