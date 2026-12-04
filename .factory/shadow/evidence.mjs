@@ -97,3 +97,17 @@ export function evaluateShadow({ github, evidence, policy, now = Date.now() }) {
   }
   return { mode: "shadow", verdict: blockers.length ? "blocked" : "would-pass", blockers };
 }
+
+export function observedPaths(files) {
+  const names = [];
+  for (const file of files) {
+    if (typeof file?.filename !== "string" || !file.filename ||
+        ((file.status === "renamed" || file.status === "copied") &&
+          (typeof file.previous_filename !== "string" || !file.previous_filename))) {
+      throw Error("Incomplete changed-file evidence for the current PR.");
+    }
+    names.push(file.filename);
+    if (file.previous_filename) names.push(file.previous_filename);
+  }
+  return [...new Set(names)].sort();
+}

@@ -84,7 +84,7 @@ jobs:
           node "$RUNNER_TEMP/factory-evidence/.factory/live/publish-trial.mjs" --reconcile
           node "$RUNNER_TEMP/factory-evidence/.factory/live/publish-trial.mjs" --inspect-fresh
 
-      - name: Observe the isolated publication PR under production evidence rules
+      - name: Verify complete changed paths and observe the isolated PR
         shell: bash
         env:
           GITHUB_TOKEN: ${{ github.token }}

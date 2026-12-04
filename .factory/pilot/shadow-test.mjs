@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { generateKeyPairSync, sign } from "node:crypto";
 import { canonicalPlanDigest } from "../plan-digest.mjs";
-import { evaluateShadow, signingBytes } from "../shadow/evidence.mjs";
+import { evaluateShadow, observedPaths, signingBytes } from "../shadow/evidence.mjs";
 
 const repository = "example/project";
 const repositoryId = 100;
@@ -59,3 +59,10 @@ reject(replace("ci", signed("ci", { workflowId: 71 })), "UNVERIFIED_RECEIPT:ci")
 reject(replace("ci", signed("ci", { verdict: "skipped" })), "UNVERIFIED_RECEIPT:ci");
 reject({ ...input, policy: { ...policy, issuers: { ...policy.issuers, owner: policy.issuers.review } } }, "TRUST_POLICY_MISSING_OR_INVALID");
 console.log("Production shadow decision and 16 fail-closed cases passed.");
+
+const renamePaths = observedPaths([{ filename: "src/sample.js", status: "renamed",
+  previous_filename: ".github/workflows/required.yml" }]);
+assert.deepEqual(renamePaths, [".github/workflows/required.yml", "src/sample.js"]);
+reject({ ...input, github: { ...github, changedPaths: renamePaths } }, "CHANGED_PATHS_UNVERIFIED");
+assert.throws(() => observedPaths([{ filename: "src/sample.js", status: "renamed" }]), /Incomplete changed-file evidence/);
+console.log("Rename source scope checks passed.");

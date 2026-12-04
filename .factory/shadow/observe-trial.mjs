@@ -1,4 +1,4 @@
-import { evaluateShadow } from "./evidence.mjs";
+import { evaluateShadow, observedPaths } from "./evidence.mjs";
 
 const repository = "im-herald/nabta-woocommerce-starter";
 const repositoryId = 1444934888;
@@ -30,7 +30,7 @@ async function snapshot() {
   return { repository, repositoryId, pull, baseRef, head: pr.head.sha, base: pr.base.sha,
     currentBase: base.object.sha, merge: merge.sha, mergeParents: merge.parents.map(({ sha }) => sha),
     sameRepository: true, open: pr.state === "open", draft: pr.draft,
-    changedPaths: files.map(({ filename }) => filename).sort() };
+    changedPaths: observedPaths(files) };
 }
 
 const before = await snapshot();
