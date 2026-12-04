@@ -1,16 +1,18 @@
 import assert from "node:assert/strict";
-import { canonicalPlanDigest } from "../plan-digest.mjs";
+import { canonicalPlanDigest, canonicalPlanRecord } from "../plan-digest.mjs";
 import { loadStageSkills } from "../live/skill-bundle.mjs";
 import { documentationPath, proposeDocumentation } from "../live/proposal.mjs";
 
 const repository = "im-herald/nabta-woocommerce-starter";
 const baseSha = "a".repeat(40);
-const task = { number: 6, title: "Document the pilot", acceptanceCriteria: ["A short note describes the scope."] };
-const plan = { issue: 6, baseSha, risk: "routine", steps: ["Add the note."],
-  verification: ["Inspect the difference."], allowedPaths: ["README.md"] };
-const record = { brief: { repository, baseSha, issue: 6, risk: "routine", acceptance: task.acceptanceCriteria },
-  gateTask: task, gatePlan: plan, planDigest: canonicalPlanDigest(repository, task, plan),
-  plan: { goal: "Document the pilot." }, state: "reviewed-plan", review: { verdict: "clear" } };
+const brief = { repository, baseSha, issue: 6, risk: "routine", title: "Document the pilot",
+  acceptance: ["A short note describes the scope."] };
+const plan = { goal: "Document the pilot.", tasks: [
+  { work: "Add the note.", paths: ["README.md"], verification: "Inspect the difference." }
+] };
+const { task, planned } = canonicalPlanRecord(brief, plan);
+const record = { brief, plan, gateTask: task, gatePlan: planned,
+  planDigest: canonicalPlanDigest(repository, task, planned), state: "reviewed-plan", review: { verdict: "clear" } };
 const calls = [];
 const stub = {
   readSource: async (repo, sha, paths) => {
@@ -38,6 +40,19 @@ assert.match(result.proposal.digest, /^[0-9a-f]{64}$/);
 assert.deepEqual(calls, ["source", "implementation", "review"]);
 assert.equal((await proposeDocumentation({ ...record, state: "plan-blocked" }, {})).state, "plan-blocked");
 await assert.rejects(proposeDocumentation({ ...record, planDigest: "a".repeat(64) }, {}), /digest/);
+const forbiddenSource = { readSource: () => assert.fail("Tampered inputs reached source retrieval.") };
+await assert.rejects(proposeDocumentation({
+  ...record, brief: { ...brief, baseSha: "f".repeat(40) }
+}, forbiddenSource), /digest/);
+await assert.rejects(proposeDocumentation({
+  ...record, brief: { ...brief, acceptance: ["Use a different requirement."] }
+}, forbiddenSource), /digest/);
+await assert.rejects(proposeDocumentation({
+  ...record, plan: { ...plan, goal: "Change the approved goal." }
+}, forbiddenSource), /digest/);
+await assert.rejects(proposeDocumentation({
+  ...record, gatePlan: { ...planned, baseSha: "f".repeat(40) }
+}, forbiddenSource), /digest/);
 for (const path of ["../README.md", "docs/../README.md", ".github/workflows/example.yml", "wp-content/example.php"]) {
   assert.equal(documentationPath(path), false);
 }

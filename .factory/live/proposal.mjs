@@ -1,4 +1,4 @@
-import { canonicalPlanDigest } from "../plan-digest.mjs";
+import { canonicalPlanDigest, canonicalPlanRecord } from "../plan-digest.mjs";
 import { hashJson, loadStageSkills } from "./skill-bundle.mjs";
 
 export const documentationPath = (path) => path === "README.md" ||
@@ -34,9 +34,11 @@ export async function proposeDocumentation(record, { readSource, generate, revie
   if (record.state !== "reviewed-plan" || record.brief.risk !== "routine" || record.review?.verdict !== "clear") {
     return record;
   }
-  const { repository, baseSha, issue } = record.brief;
-  const paths = record.gatePlan.allowedPaths;
+  const { repository } = record.brief;
+  const { task, planned } = canonicalPlanRecord(record.brief, record.plan);
+  const { baseSha, issue, allowedPaths: paths } = planned;
   if (paths.length < 1 || paths.length > 3 || !paths.every(documentationPath) ||
+    canonicalPlanDigest(repository, task, planned) !== record.planDigest ||
     canonicalPlanDigest(repository, record.gateTask, record.gatePlan) !== record.planDigest) {
     throw Error("The documentation scope or reviewed plan digest did not match.");
   }
@@ -45,7 +47,7 @@ export async function proposeDocumentation(record, { readSource, generate, revie
     throw Error("Source files did not match the reviewed plan.");
   }
   const base = { repository, baseSha, issue, planDigest: record.planDigest, original };
-  const scope = { ...base, plan: record.plan };
+  const scope = { ...base, plan: planned, acceptance: task.acceptanceCriteria };
   const generationSkill = await loadStageSkills("proposal");
   const candidate = await generate(generationSkill.instructions + "\n\n" +
     "Use the JSON below as task and source data. Return full replacement text only for files that need to change. " +
@@ -71,7 +73,7 @@ export async function proposeDocumentation(record, { readSource, generate, revie
   const assessment = await review(reviewSkill.instructions + "\n\n" +
     "Review the following source and candidate data. Check the candidate against the plan and acceptance criteria. " +
     "A text and path comparison is available here. Do not claim that execution or hosted checks ran.\n" +
-    JSON.stringify({ ...scope, acceptance: record.brief.acceptance, changes: normalized, candidateDigest }));
+    JSON.stringify({ ...scope, changes: normalized, candidateDigest }));
   return { ...record, state: assessment.verdict === "clear" ? "reviewed-proposal" : "proposal-blocked",
     proposal: { digest: candidateDigest, changes: normalized, review: assessment,
       skillReceipts: { implementation: generationSkill.receipts, review: reviewSkill.receipts } } };

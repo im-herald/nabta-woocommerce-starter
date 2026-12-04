@@ -1,6 +1,6 @@
 import { loadStageSkills } from "./skill-bundle.mjs";
 import { documentationPath, proposeDocumentation, readBaseFiles } from "./proposal.mjs";
-import { canonicalPlanDigest } from "../plan-digest.mjs";
+import { canonicalPlanDigest, canonicalPlanRecord } from "../plan-digest.mjs";
 import { execFile } from "node:child_process";
 import { mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -110,11 +110,7 @@ async function planAndReview(brief, cwd) {
   const planRecord = { brief, plan, planningConversationId: result.conversation_id,
     skillReceipts: { planning: skills.receipts } };
   if (plan.questions.length) return { ...planRecord, state: "needs-owner-answers" };
-  const task = { number: brief.issue, title: brief.title, acceptanceCriteria: brief.acceptance };
-  const planned = { issue: brief.issue, baseSha: brief.baseSha, risk: brief.risk,
-    steps: [plan.goal, ...plan.tasks.map(({ work, paths }) => work + " [files: " + paths.join(", ") + "]")],
-    verification: plan.tasks.map(({ verification }) => verification),
-    allowedPaths: [...new Set(plan.tasks.flatMap(({ paths }) => paths))] };
+  const { task, planned } = canonicalPlanRecord(brief, plan);
   const planDigest = canonicalPlanDigest(brief.repository, task, planned);
   const record = { ...planRecord, planDigest, gateTask: task, gatePlan: { ...planned, digest: planDigest } };
 

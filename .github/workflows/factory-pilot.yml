@@ -36,6 +36,7 @@ jobs:
           node --check .factory/live/agent-pair.mjs
           node .factory/live/agent-pair.mjs --skills
           node .factory/pilot/proposal-test.mjs
+          node --check .factory/live/proposal.mjs
           node --check .factory/live/github-audit.mjs
           node --check .factory/plan-digest.mjs
           node .factory/pilot/gate.mjs --example start-implementation > plan-receipt.json
