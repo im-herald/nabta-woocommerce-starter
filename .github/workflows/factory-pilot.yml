@@ -1,0 +1,35 @@
+name: Factory pilot rehearsal
+
+on:
+  push:
+    branches: ["factory/pilot-1"]
+
+permissions: {}
+
+jobs:
+  rehearsal:
+    name: Factory pilot rehearsal
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Download the exact revision without Git
+        shell: bash
+        run: |
+          source_dir="$RUNNER_TEMP/factory-pilot"
+          mkdir -p "$source_dir"
+          curl --fail --silent --show-error --location --retry 3 \
+            "https://codeload.github.com/$GITHUB_REPOSITORY/tar.gz/$GITHUB_SHA" \
+            --output "$source_dir/revision.tar.gz"
+          tar -xzf "$source_dir/revision.tar.gz" --strip-components=1 -C "$source_dir"
+      - name: Verify gate decisions and exit codes
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/factory-pilot"
+          node --version
+          node .factory/pilot/gate.mjs --self-test
+          node .factory/pilot/gate.mjs --example merge-ready > receipt.json
+          node .factory/pilot/gate.mjs --audit receipt.json
+          node --input-type=module -e 'import fs from "node:fs"; const receipt = JSON.parse(fs.readFileSync("receipt.json", "utf8")); receipt.facts.reviews = []; fs.writeFileSync("receipt.json", JSON.stringify(receipt));'
+          status=0
+          node .factory/pilot/gate.mjs --audit receipt.json || status=$?
+          test "$status" -eq 1
