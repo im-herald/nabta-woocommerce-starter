@@ -37,6 +37,7 @@ jobs:
           node .factory/live/agent-pair.mjs --skills
           node .factory/pilot/proposal-test.mjs
           node .factory/pilot/publication-test.mjs
+          node .factory/pilot/shadow-test.mjs
           node --check .factory/live/publish-trial.mjs
           node --check .factory/live/proposal.mjs
           node --check .factory/live/github-audit.mjs
@@ -82,3 +83,9 @@ jobs:
         run: |
           node "$RUNNER_TEMP/factory-evidence/.factory/live/publish-trial.mjs" --reconcile
           node "$RUNNER_TEMP/factory-evidence/.factory/live/publish-trial.mjs" --inspect-fresh
+
+      - name: Observe the isolated publication PR under production evidence rules
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node "$RUNNER_TEMP/factory-evidence/.factory/shadow/observe-trial.mjs"
