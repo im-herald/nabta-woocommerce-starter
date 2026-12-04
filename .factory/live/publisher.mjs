@@ -95,13 +95,44 @@ async function findDraft(get, head) {
   return pr;
 }
 
-async function readCheck(get, head) {
+const checkName = "Factory publication receipt verification";
+const workflowPath = ".github/workflows/factory-publication-trial.yml";
+const workflowBlob = "81c78d66655d4a16d9bc182434a4567a75c75812";
+const workflowId = 440789261;
+
+export async function readCheck(get, head) {
+  const missing = { status: "unverified", url: null };
   const response = await get(endpoint("commits/" + head + "/check-runs"));
   const checks = response?.check_runs?.filter(check =>
-    check.name === "Factory publication receipt verification" &&
-    check.head_sha === head && check.app?.id === 15368) ?? [];
-  const result = checks.length && checks.every(check => check.status === "completed" && check.conclusion === "success");
-  return { status: result ? "success" : "unverified", url: result ? checks[0].details_url : null };
+    check.name === checkName && check.head_sha === head && check.app?.id === 15368 &&
+    check.status === "completed" && check.conclusion === "success") ?? [];
+  if (!checks.length) return missing;
+
+  const refs = [head, policy.trialBase];
+  const definitions = await Promise.all(refs.map(ref => get(endpoint("contents/" + workflowPath + "?ref=" + ref))));
+  if (definitions.some(file => file?.type !== "file" || file.sha !== workflowBlob)) return missing;
+
+  for (const check of checks) {
+    const prefix = "https://github.com/" + policy.repository + "/actions/runs/";
+    if (!check.details_url?.startsWith(prefix)) continue;
+    const path = check.details_url.slice(prefix.length).match(/^(\d+)\/job\/(\d+)$/);
+    if (!path || Number(path[2]) !== check.id) continue;
+    const runId = Number(path[1]);
+    const run = await get(endpoint("actions/runs/" + runId));
+    if (run?.id !== runId || run.workflow_id !== workflowId || run.path !== workflowPath ||
+      run.head_sha !== head || run.head_branch !== policy.headBranch ||
+      run.repository?.full_name !== policy.repository || run.head_repository?.full_name !== policy.repository ||
+      run.check_suite_id !== check.check_suite?.id || !["push", "pull_request"].includes(run.event) ||
+      run.status !== "completed" || run.conclusion !== "success") continue;
+    const list = await get(endpoint("actions/runs/" + runId + "/jobs?per_page=100"));
+    const job = list?.jobs?.find(item => item.id === check.id);
+    if (job?.run_id === runId && job.head_sha === head && job.name === checkName &&
+      job.status === "completed" && job.conclusion === "success" &&
+      job.check_run_url === "https://api.github.com/" + endpoint("check-runs/" + check.id)) {
+      return { status: "success", url: check.details_url };
+    }
+  }
+  return missing;
 }
 
 export async function runPublication(client, { write = false, input } = {}) {
