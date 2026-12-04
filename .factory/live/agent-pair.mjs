@@ -1,3 +1,5 @@
+import { projectGitHubClient } from "./project-github.mjs";
+import { validateTestConfig, verifyProjectCandidate } from "./project-test.mjs";
 import { openGitHubJournal } from "./github-journal.mjs";
 import { loadStageSkills } from "./skill-bundle.mjs";
 import { assertProjectRepository, assertProjectPaths, parseProjectProfile } from "./project-profile.mjs";
@@ -133,6 +135,13 @@ async function planAndReview(brief, cwd, journal) {
 
 async function main() {
   const args = process.argv.slice(2);
+  const testAt = args.indexOf("--test-config");
+  let testFile;
+  if (testAt !== -1) {
+    testFile = args[testAt + 1];
+    if (!testFile || testFile.startsWith("--")) throw Error("Supply a trusted local test config after --test-config.");
+    args.splice(testAt, 2);
+  }
   const projectAt = args.indexOf("--project");
   let projectFile;
   if (projectAt !== -1) {
@@ -142,8 +151,8 @@ async function main() {
   }
   const [command, filename, ...extra] = args;
   const taskCommand = command === "--plan" || command === "--propose";
-  if (extra.length || (taskCommand ? !filename : !["--preflight", "--skills"].includes(command) || filename)) {
-    throw Error("Usage: node .factory/live/agent-pair.mjs --preflight | --skills | --plan <brief.json> | --propose <brief.json> [--project <profile.json>]");
+  if (extra.length || (testFile && command !== "--propose") || (taskCommand ? !filename : !["--preflight", "--skills"].includes(command) || filename)) {
+    throw Error("Usage: node .factory/live/agent-pair.mjs --preflight | --skills | --plan <brief.json> | --propose <brief.json> [--project <profile.json>] [--test-config <local-test.json>]");
   }
   if (command === "--skills") {
     const stages = ["plan", "planReview", "proposal", "proposalReview", "learning"];
@@ -172,7 +181,9 @@ async function main() {
     if (command === "--propose" && (brief.risk !== "routine" || brief.paths.length > 3)) {
       throw Error("Proposal mode requires a small routine task within the project profile.");
     }
-    const journal = await openGitHubJournal(brief.repository, brief.issue);
+    const config = testFile ? validateTestConfig(JSON.parse((await readFile(resolve(testFile), "utf8")).replace(/^\uFEFF/, ""))) : null;
+    const github = projectGitHubClient(true);
+    const journal = await openGitHubJournal(brief.repository, brief.issue, github);
     console.error("Factory task run " + journal.run);
     const record = await planAndReview(brief, cwd, journal);
     const result = command === "--propose" && record.state === "reviewed-plan" ?
@@ -181,6 +192,9 @@ async function main() {
       readSource: (repo, sha, paths) => readBaseFiles(repo, sha, paths, allowPath),
       generate: (prompt, schema) => journal.step("Candidate preparation", async () =>
         (await runAntigravity(prompt, schema, cwd)).structured_output),
+      verify: config ? context => journal.step("Local project verification",
+        () => verifyProjectCandidate(config, context, cwd, github.get),
+        result => result.state + " (candidate SHA-256 " + result.candidateDigest + ")") : undefined,
       review: prompt => journal.step("Independent candidate review", () => askCodex(prompt, cwd, "proposal-review"),
         result => result.verdict)
     }), result => result.state) : record;

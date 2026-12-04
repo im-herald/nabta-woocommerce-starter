@@ -14,6 +14,7 @@ if (!match || extra.length) {
     ["Gate acceptance fixtures", [".factory/pilot/gate.mjs", "--self-test"]],
     ["Factory skill inventory", [".factory/live/agent-pair.mjs", "--skills"]],
     ["Proposal contract", [".factory/pilot/proposal-test.mjs"]],
+    ["Local project candidate verification", [".factory/pilot/local-project-test.mjs"]],
     ["Project profiles and planning scope", [".factory/pilot/project-profile-test.mjs"]],
     ["Portable publication, recovery and shadow gate", [".factory/pilot/project-publication-test.mjs"]],
     ["Reference publication contract", [".factory/pilot/publication-test.mjs"]],

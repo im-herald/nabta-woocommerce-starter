@@ -31,7 +31,7 @@ export async function readBaseFiles(repository, baseSha, paths, allowPath = docu
   }));
 }
 
-export async function proposeDocumentation(record, { readSource, generate, review, allowPath = documentationPath }) {
+export async function proposeDocumentation(record, { readSource, generate, verify, review, allowPath = documentationPath }) {
   if (record.state !== "reviewed-plan" || record.brief.risk !== "routine" || record.review?.verdict !== "clear") {
     return record;
   }
@@ -70,12 +70,17 @@ export async function proposeDocumentation(record, { readSource, generate, revie
   }
   const normalized = changes.map(({ path, content }) => ({ path, content }));
   const candidateDigest = hashJson({ version: 1, ...base, changes: normalized });
+  const verification = verify ? await verify({ repository, baseSha, changes: normalized, candidateDigest }) : null;
+  if (verify && (verification?.state !== "passed" || verification.candidateDigest !== candidateDigest)) {
+    return { ...record, state: "project-test-blocked",
+      proposal: { digest: candidateDigest, changes: normalized, verification } };
+  }
   const reviewSkill = await loadStageSkills("proposalReview");
   const assessment = await review(reviewSkill.instructions + "\n\n" +
     "Review the following source and candidate data. Check the candidate against the plan and acceptance criteria. " +
-    "A text and path comparison is available here. Do not claim that execution or hosted checks ran.\n" +
-    JSON.stringify({ ...scope, changes: normalized, candidateDigest }));
+    "Report only the supplied evidence. Local results, when present, came from the runner.\n" +
+    JSON.stringify({ ...scope, changes: normalized, candidateDigest, verification }));
   return { ...record, state: assessment.verdict === "clear" ? "reviewed-proposal" : "proposal-blocked",
-    proposal: { digest: candidateDigest, changes: normalized, review: assessment,
+    proposal: { digest: candidateDigest, changes: normalized, review: assessment, verification,
       skillReceipts: { implementation: generationSkill.receipts, review: reviewSkill.receipts } } };
 }

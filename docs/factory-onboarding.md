@@ -52,3 +52,19 @@ node .factory/live/verify-local.mjs "owner/repository#issue"
 Each check records its start and outcome on the tracking issue. A missing tracking issue or failed start record blocks execution. A failure stops the run. If GitHub cannot confirm a completed result, the runner stops and prints the run ID for reconciliation. Child checks receive selected runtime environment variables and do not receive GitHub credential variables. Detailed process output stays local.
 
 The first-use workflow uses local project tests as well. GitHub hosts the issue and evidence trail. Older Nabta Actions runs are pilot evidence. The planning and proposal commands require a tracked issue and journal the agent handoffs. Other entry points must adopt the same journal before unattended operation.
+
+## Run the project's own tests before reviewing a proposal
+
+Extract the exact GitHub source archive for the task's base SHA into a separate local folder. Supply a trusted local test config describing that folder and the commands you use. For example:
+
+```json
+{"workspace":"C:/work/exact-base-archive","commands":[{"program":"node","args":["test/smoke.mjs"]}]}
+```
+
+```powershell
+node .factory/live/agent-pair.mjs --propose brief.json --project project.json --test-config local-test.json
+```
+
+The runner verifies every tracked file against the pinned GitHub tree, copies only tracked files, applies the proposal in the temporary copy, runs the named commands and checks the candidate bytes again. Use an executable that works without a shell. Set up dependencies through trusted commands where required. The source folder stays untouched. This is a supervised workspace copy, with normal user process privileges rather than OS-level containment. The initial format accepts regular tracked files; symlinks, submodules and truncated GitHub trees fail closed.
+
+A failed test returns `project-test-blocked` before candidate review. Passed evidence and the exact candidate digest are recorded on the issue and supplied to Codex. Raw test diagnostics stay local. Omitting `--test-config` retains planning and proposal compatibility, with no project test evidence and no claim of tested readiness. Tests run on the operator machine.
