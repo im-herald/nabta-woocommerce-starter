@@ -3,7 +3,16 @@ const prNumber = 2;
 const requiredFiles = [
   ".factory/pilot/gate.mjs", ".factory/live/agent-pair.mjs", ".factory/live/github-audit.mjs",
   ".factory/plan-digest.mjs",
-  ".github/workflows/factory-pilot.yml", "docs/factory-gate-pilot.md"
+  ".github/workflows/factory-pilot.yml", "docs/factory-gate-pilot.md",
+  ".agents/skills/factory-intake/SKILL.md",
+  ".agents/skills/factory-plan/SKILL.md",
+  ".agents/skills/factory-review/SKILL.md",
+  ".agents/skills/factory-implementation/SKILL.md",
+  ".agents/skills/factory-verification/SKILL.md",
+  ".agents/skills/factory-learning/SKILL.md",
+  ".factory/live/skill-bundle.mjs",
+  ".factory/live/proposal.mjs",
+  ".factory/pilot/proposal-test.mjs",
 ];
 const sha = process.env.GITHUB_SHA;
 const runId = Number(process.env.GITHUB_RUN_ID);

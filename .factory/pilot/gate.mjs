@@ -20,7 +20,7 @@ function evaluateGate(input) {
     value.split("/").every((part) =>
       part.length > 0 && !/^\.\.?$|^\.git$|[. ]$/i.test(part));
   const protectedPath = (value) =>
-    /^(?:\.github\/(?:workflows|actions)(?:\/|$)|\.factory(?:\/|$))/i.test(value) ||
+    /^(?:\.github\/(?:workflows|actions)(?:\/|$)|\.(?:factory|agents)(?:\/|$))/i.test(value) ||
     /^\.github\/CODEOWNERS$/i.test(value);
 
   need(["start-implementation", "publish", "merge-ready"].includes(stage), "UNKNOWN_STAGE");
@@ -214,6 +214,12 @@ function selfTest() {
     v.facts.plan.allowedPaths.push(".github/workflows/gate.yml");
     reapproveFixturePlan(v);
     v.facts.publication.changedPaths.push(".github/workflows/gate.yml");
+  }, "UNAPPROVED_OR_PROTECTED_PATH");
+  run("a task cannot publish changes to factory skills", "publish", (v) => {
+    const path = ".agents/skills/factory-plan/SKILL.md";
+    v.facts.plan.allowedPaths.push(path);
+    reapproveFixturePlan(v);
+    v.facts.publication.changedPaths.push(path);
   }, "UNAPPROVED_OR_PROTECTED_PATH");
   run("out-of-scope code cannot be published", "publish",
     (v) => { v.facts.publication.changedPaths.push("src/another.js"); }, "UNAPPROVED_OR_PROTECTED_PATH");

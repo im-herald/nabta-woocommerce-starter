@@ -53,3 +53,13 @@ The brief contains `repository`, `issue`, `title`, `baseSha`, `risk` (`routine` 
 The draft's branch runs a separate read-only job after the rehearsal. It follows the exact Actions run ID, checks the current pull request head and base on GitHub, validates the scope of the changed files and author, and confirms the preceding rehearsal job succeeded for that head. It re-reads the PR and base branch before logging the evidence. The audit deliberately reports pending merge readiness while authenticated review and actual rule enforcement remain outstanding.
 
 Authentication, the operator's approval channel, and expected-source branch protection are independent requirements. A planning JSON file or a green rehearsal cannot replace those requirements.
+
+## Project skills and documentation proposal
+
+Project skills live under `.agents/skills`. Run `node .factory/live/agent-pair.mjs --skills` to validate the files and print SHA-256 records. The adapter explicitly loads the relevant instructions from the archive into each stage. It also loads the learning skill for inventory validation. Learning automation has no runtime trigger yet.
+
+```powershell
+node .factory/live/agent-pair.mjs --propose brief.json
+```
+
+Use a routine brief for up to three existing documentation files. The adapter requires a fresh clear plan, reads the approved files at the exact public base SHA, checks the structured change against the reviewed scope, then sends the exact candidate for read-only Codex review. The result includes plan, skill, and candidate digests. No candidate file is written to the repository. A clear proposal supplies evidence for later publication, candidate CI, and production enforcement. Record local authentication and proposal verification in issue #6.
