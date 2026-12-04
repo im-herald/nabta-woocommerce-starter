@@ -16,6 +16,7 @@ const requiredFiles = [
 ];
 requiredFiles.push(".factory/live/publisher.mjs", ".factory/live/publish-trial.mjs", ".factory/pilot/publication-test.mjs");
 requiredFiles.push(".factory/shadow/evidence.mjs", ".factory/shadow/observe-trial.mjs", ".factory/pilot/shadow-test.mjs");
+requiredFiles.push(".factory/shadow/merge-ci.mjs");
 const sha = process.env.GITHUB_SHA;
 const runId = Number(process.env.GITHUB_RUN_ID);
 

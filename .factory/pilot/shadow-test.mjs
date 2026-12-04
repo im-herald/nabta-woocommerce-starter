@@ -1,3 +1,4 @@
+import { verifyMergeLog } from "../shadow/merge-ci.mjs";
 import assert from "node:assert/strict";
 import { generateKeyPairSync, sign } from "node:crypto";
 import { canonicalPlanDigest } from "../plan-digest.mjs";
@@ -66,3 +67,12 @@ assert.deepEqual(renamePaths, [".github/workflows/required.yml", "src/sample.js"
 reject({ ...input, github: { ...github, changedPaths: renamePaths } }, "CHANGED_PATHS_UNVERIFIED");
 assert.throws(() => observedPaths([{ filename: "src/sample.js", status: "renamed" }]), /Incomplete changed-file evidence/);
 console.log("Rename source scope checks passed.");
+
+const verifiedLog = [
+  "FACTORY_TESTED_MERGE=" + merge, "FACTORY_PR_HEAD=" + head, "FACTORY_PR_BASE=" + base,
+  ...["product image", "post image", "category image", "valid logo", "missing logo", "deleted logo"].map(label => "PASS: " + label)
+].map(line => "2026-12-04T00:00:00.0000000Z " + line).join("\n");
+assert.equal(verifyMergeLog(verifiedLog, github), true);
+assert.equal(verifyMergeLog(verifiedLog.replace(merge, head), github), false);
+assert.equal(verifyMergeLog(verifiedLog.replace("PASS: deleted logo", "FAIL: deleted logo"), github), false);
+console.log("Exact-merge log binding checks passed.");

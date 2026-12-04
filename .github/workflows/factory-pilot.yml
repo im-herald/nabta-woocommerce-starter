@@ -88,4 +88,6 @@ jobs:
         shell: bash
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: node "$RUNNER_TEMP/factory-evidence/.factory/shadow/observe-trial.mjs"
+        run: |
+          node "$RUNNER_TEMP/factory-evidence/.factory/shadow/observe-trial.mjs"
+          node "$RUNNER_TEMP/factory-evidence/.factory/shadow/observe-trial.mjs" --merge-trial

@@ -1,9 +1,13 @@
 import { evaluateShadow, observedPaths } from "./evidence.mjs";
+import { observeMergeCI } from "./merge-ci.mjs";
 
 const repository = "im-herald/nabta-woocommerce-starter";
 const repositoryId = 1444934888;
-const pull = 11;
-const baseRef = "factory/publication-write";
+const args = process.argv.slice(2);
+const mergeTrial = args.length === 1 && args[0] === "--merge-trial";
+if (args.length && !mergeTrial) throw Error("Unknown shadow trial.");
+const pull = mergeTrial ? 16 : 11;
+const baseRef = mergeTrial ? "factory/merge-evidence" : "factory/publication-write";
 
 async function get(path) {
   const headers = { Accept: "application/vnd.github+json" };
@@ -12,6 +16,29 @@ async function get(path) {
     { headers, redirect: "error", signal: AbortSignal.timeout(15000) });
   if (!response.ok) throw Error("GitHub read failed: " + response.status);
   return response.json();
+}
+
+async function getLog(jobId) {
+  const headers = { Accept: "application/vnd.github+json" };
+  if (process.env.GITHUB_TOKEN) headers.Authorization = "Bearer " + process.env.GITHUB_TOKEN;
+  const raw = await fetch("https://api.github.com/repos/" + repository + "/actions/jobs/" + jobId + "/logs",
+    { headers, redirect: "manual", signal: AbortSignal.timeout(15000) });
+  let response = raw;
+  if (raw.status === 302) {
+    const target = new URL(raw.headers.get("location"));
+    const trustedStorage = [".blob.core.windows.net", ".actions.githubusercontent.com", ".githubusercontent.com"]
+      .some(suffix => target.hostname.endsWith(suffix));
+    if (target.protocol !== "https:" || target.username || target.password || !trustedStorage) {
+      throw Error("Unexpected GitHub job-log download host.");
+    }
+    response = await fetch(target, { redirect: "error", signal: AbortSignal.timeout(15000) });
+  }
+  if (!response.ok || Number(response.headers.get("content-length")) > 1024 * 1024) {
+    throw Error("The expected GitHub job log could not be read.");
+  }
+  const text = await response.text();
+  if (text.length > 1024 * 1024) throw Error("The GitHub job log is too large for this trial.");
+  return text;
 }
 
 async function snapshot() {
@@ -35,10 +62,11 @@ async function snapshot() {
 
 const before = await snapshot();
 const result = evaluateShadow({ github: before, evidence: {}, policy: { repositoryId, baseRef } });
+const ciObservation = mergeTrial ? await observeMergeCI(before, get, getLog) : null;
 const after = await snapshot();
 if (JSON.stringify(before) !== JSON.stringify(after)) throw Error("PR evidence changed during shadow verification.");
 if (result.verdict !== "blocked" || !result.blockers.includes("TRUST_POLICY_MISSING_OR_INVALID") ||
     !result.blockers.includes("MISSING_RECEIPT:owner") ||
     result.blockers.includes("PULL_REQUEST_REVISION_UNVERIFIED")) throw Error("Unexpected shadow result.");
 console.log(JSON.stringify({ ...result, pull: before.pull, head: before.head, base: before.base,
-  merge: before.merge, checksPublished: 0 }, null, 2));
+  merge: before.merge, ciObservation, checksPublished: 0 }, null, 2));
