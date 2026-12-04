@@ -34,3 +34,22 @@ The metadata guard rejects common authorship trailers and flags Arabic script in
 The rehearsal is a self-test. It accepts synthetic input intentionally and grants no authority to publish, merge, or release. Keep the rehearsal check separate from the eventual required `factory-gate`. A live collector must verify evidence from GitHub and the separate Codex runner, bind it to current revisions, and retrieve owner approvals from a channel the publisher cannot impersonate. Keep the trusted check and its configuration outside the pull request being evaluated.
 
 Record the next milestones in the tracking issue: connect the local agents, verify a real blocked and passing case on an isolated branch rule, then decide whether to enable the required check on `main`. Mohannad Hamdy retains the merge and release decisions.
+
+## Local planning handoff
+
+Use an archive of the factory branch. The adapter starts Antigravity in planning mode in a temporary folder, validates the proposed paths, and sends the exact plan and its SHA-256 digest to Codex in read-only mode. It stops if Antigravity reports questions, either CLI fails, either response is invalid, or Codex reports blockers. The planning handoff produces an audit record on stdout. It does not publish or grant approval.
+
+```powershell
+node .factory/live/agent-pair.mjs --preflight
+node .factory/live/agent-pair.mjs --plan brief.json
+```
+
+Use authenticated local CLIs. On Windows, the adapter launches native executables directly. If they are outside PATH, set `FACTORY_AGY_BIN` and `FACTORY_CODEX_BIN` to their absolute `.exe` paths. Preflight checks the versions. A successful plan run is the separate account and output-contract test.
+
+The brief contains `repository`, `issue`, `baseSha`, `goal`, `acceptance`, and `paths`. Use the actual GitHub issue number and base commit. Write the goal and acceptance criteria in English. Supply only the repository-relative files the task can change. The pilot rejects changes under `.github` and `.factory`. Factory infrastructure changes use the separate, owner-reviewed bootstrap path.
+
+## Live GitHub evidence audit
+
+The draft's branch runs a separate read-only job after the rehearsal. It follows the exact Actions run ID, checks the current pull request head and base on GitHub, validates the scope of the changed files and author, and confirms the preceding rehearsal job succeeded for that head. It re-reads the PR and base branch before logging the evidence. The audit deliberately reports pending merge readiness while authenticated review and actual rule enforcement remain outstanding.
+
+Authentication, the operator's approval channel, and expected-source branch protection are independent requirements. A planning JSON file or a green rehearsal cannot replace those requirements.

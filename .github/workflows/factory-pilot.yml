@@ -33,3 +33,31 @@ jobs:
           status=0
           node .factory/pilot/gate.mjs --audit receipt.json || status=$?
           test "$status" -eq 1
+          node --check .factory/live/agent-pair.mjs
+          node --check .factory/live/github-audit.mjs
+
+  github-evidence:
+    name: Current GitHub evidence
+    needs: rehearsal
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+      issues: read
+      pull-requests: read
+    steps:
+      - name: Read the exact source archive
+        shell: bash
+        run: |
+          source_dir="$RUNNER_TEMP/factory-evidence"
+          mkdir -p "$source_dir"
+          curl --fail --silent --show-error --location --retry 3 \
+            "https://codeload.github.com/$GITHUB_REPOSITORY/tar.gz/$GITHUB_SHA" \
+            --output "$source_dir/revision.tar.gz"
+          tar -xzf "$source_dir/revision.tar.gz" --strip-components=1 -C "$source_dir"
+      - name: Verify the matching PR and rehearsal job
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node "$RUNNER_TEMP/factory-evidence/.factory/live/github-audit.mjs"
