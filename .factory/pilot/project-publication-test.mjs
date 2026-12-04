@@ -1,0 +1,85 @@
+import assert from "node:assert/strict";
+import { canonicalPlanRecord, canonicalPlanDigest } from "../plan-digest.mjs";
+import { hashJson } from "../live/skill-bundle.mjs";
+import { runProjectPublication } from "../live/project-publisher.mjs";
+import { observeProjectGate } from "../live/project-shadow.mjs";
+
+for (const target of [
+  { id: 17, repository: "example/catalog-service", path: "src/catalog.ts" },
+  { id: 31, repository: "sample/storefront", path: "lib/search.php" }
+]) {
+  const { repository, path } = target;
+  const baseSha = "a".repeat(40), candidate = "b".repeat(40), merge = "c".repeat(40);
+  const baseBranch = "factory/integration", headBranch = "factory/task-approval";
+  const repoId = target.id, ownerId = target.id + 10, issue = target.id + 20, approvalComment = target.id + 30;
+  const brief = { repository, title: "Improve normalized output", issue, baseSha, risk: "routine",
+    acceptance: ["Expected output is stable."], paths: [path] };
+  const plan = { goal: brief.title, tasks: [{ work: "Normalize output.", paths: [path], verification: "Run the project checks." }] };
+  const { task, planned } = canonicalPlanRecord(brief, plan);
+  const planDigest = canonicalPlanDigest(repository, task, planned);
+  const original = [{ path, content: "before\n" }];
+  const changes = [{ path, content: "after\n" }];
+  const proposalDigest = hashJson({ version: 1, repository, baseSha, issue, planDigest, original, changes });
+  const record = { brief, plan, gateTask: task, gatePlan: planned, planDigest, state: "reviewed-proposal",
+    review: { verdict: "clear" }, proposal: { digest: proposalDigest, changes, review: { verdict: "clear" } } };
+  const policy = { project: { version: 1, repository, proposalPaths: [path] }, repositoryId: repoId,
+    ownerId, issue, approvalComment, baseSha, baseBranch, headBranch };
+  const approval = { factoryApproval: 1, repositoryId: repoId, issue, baseSha, baseBranch, headBranch, planDigest, proposalDigest };
+  const root = "repos/" + repository;
+  let head = baseSha, pr, commitCount = 0, draftCount = 0, denyApproval = false, interrupted = true;
+  const client = {
+    get: async endpoint => {
+      if (endpoint === "user") return { id: ownerId };
+      assert(endpoint.startsWith(root), "The client must stay on the selected project");
+      const suffix = endpoint.slice(root.length);
+      if (!suffix) return { id: repoId, full_name: repository, owner: { id: ownerId, login: repository.split("/")[0] }, default_branch: "main" };
+      if (suffix.startsWith("/issues/comments/")) return { id: approvalComment, user: { id: ownerId },
+        issue_url: "https://api.github.com/" + root + "/issues/" + issue,
+        body: JSON.stringify({ ...approval, proposalDigest: denyApproval ? "different" : proposalDigest }) };
+      if (suffix === "/issues/" + issue) return { number: issue, state: "open" };
+      if (suffix.startsWith("/contents/")) return { type: "file", encoding: "base64",
+        content: Buffer.from(suffix.endsWith(baseSha) ? original[0].content : changes[0].content).toString("base64") };
+      if (suffix.endsWith(baseBranch)) return { object: { sha: baseSha } };
+      if (suffix.endsWith(headBranch)) return { object: { sha: head } };
+      if (suffix === "/commits/" + candidate) return { sha: candidate, parents: [{ sha: baseSha }],
+        author: { id: ownerId }, files: [{ status: "modified", filename: path }] };
+      if (suffix === "/commits/" + merge) return { sha: merge, parents: [{ sha: baseSha }, { sha: candidate }] };
+      if (suffix === "/pulls/5") return pr;
+      if (suffix.startsWith("/pulls/5/files")) return [{ filename: path, status: "modified" }];
+      if (suffix.startsWith("/pulls?")) return pr ? [pr] : [];
+      assert.fail(endpoint);
+    },
+    commit: async body => {
+      assert.equal(body.expectedHeadOid, baseSha);
+      assert.equal(body.branch.repositoryNameWithOwner, repository);
+      assert.deepEqual(body.fileChanges.additions.map(file => file.path), [path]);
+      commitCount++;
+      head = candidate;
+    },
+    open: async (_endpoint, body) => {
+      assert.equal(body.draft, true);
+      if (interrupted) { interrupted = false; throw Error("interrupted before draft creation"); }
+      draftCount++;
+      pr = { number: 5, state: "open", draft: true, user: { id: ownerId }, changed_files: 1, merge_commit_sha: merge,
+        html_url: "https://github.com/" + repository + "/pull/5",
+        head: { sha: head, ref: headBranch, repo: { id: repoId } },
+        base: { sha: baseSha, ref: baseBranch, repo: { id: repoId } } };
+    }
+  };
+  assert.equal((await runProjectPublication(client, record, policy)).state, "awaiting-publication");
+  denyApproval = true;
+  await assert.rejects(runProjectPublication(client, record, policy, { write: true }), /Owner approval/);
+  assert.equal(commitCount, 0);
+  denyApproval = false;
+  await assert.rejects(runProjectPublication(client, record, policy, { write: true }), /interrupted/);
+  assert.equal((await runProjectPublication(client, record, policy, { write: true })).writes, 1);
+  assert.equal((await runProjectPublication(client, record, policy, { write: true })).writes, 0);
+  assert.deepEqual([commitCount, draftCount], [1, 1]);
+  const observed = await observeProjectGate(client.get, { repository, repositoryId: repoId, pull: 5 },
+    { task }, { repositoryId: repoId, baseRef: baseBranch });
+  assert.equal(observed.head, candidate);
+  assert.equal(observed.merge, merge);
+  assert.equal(observed.verdict, "blocked");
+  assert.equal(observed.checksPublished, 0);
+}
+console.log("Portable publication, interrupted-write recovery, and shadow enforcement passed for two project fixtures.");

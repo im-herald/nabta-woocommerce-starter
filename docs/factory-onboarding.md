@@ -16,3 +16,17 @@ node .factory/live/agent-pair.mjs --propose brief.json --project project.json
 ```
 
 The shared proposal path reads existing public GitHub source files at the reviewed revision. The profile names the exact allowed files. Antigravity generates a candidate and separate Codex invocations review the plan and the candidate. Project tests, evidence issuers, authenticated publication, and an independent required check need their own qualified integration. Register those bindings for each project before enabling publication. Private source ingestion is outside this initial transport. Keep the existing Nabta trial commands for reference verification.
+
+## Configure publication and observe a merge decision
+
+Use a policy controlled by the operator, separate from the proposal. For an isolated GitHub test, set `project` to an explicit project profile and supply numeric `repositoryId`, `ownerId`, `issue`, and `approvalComment`, the immutable `baseSha`, and distinct, pre-created `baseBranch` and `headBranch` under `factory/`. The default branch is ineligible.
+
+The configured owner records a standalone JSON comment on the issue with `factoryApproval` of 1 and the exact `repositoryId`, `issue`, `baseSha`, `baseBranch`, `headBranch`, `planDigest`, and `proposalDigest`. Use the owner credential only in the publication process. The CLI verifies exact source bytes, both digests, the approval, and expected branch head before writing. Reinspect before retrying an uncertain write.
+
+```sh
+node .factory/live/project-run.mjs --inspect trusted-policy.json receipt.json
+node .factory/live/project-run.mjs --publish trusted-policy.json receipt.json
+node .factory/live/project-run.mjs --shadow trusted-shadow-policy.json signed-evidence.json
+```
+
+The shadow policy has `target` with repository slug, numeric repository ID and PR number, and `enforcement` with the independent issuer public keys, expected CI workflow and app identity, repository ID and base ref. The observer reads the exact GitHub PR, issue and merge parents, then checks signed evidence in read-only mode. CI attestation issuance and a trusted required-check publisher are independently deployed services. The existing Nabta publisher and its workflow remain reference evidence. CI exercises the new portable code with TypeScript and PHP project fixtures rather than granting access to either example repository.
