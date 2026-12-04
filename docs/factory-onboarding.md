@@ -27,9 +27,9 @@ First-use path: record the issue, prepare and independently review the plan, pre
 
 ## Advanced reference: publication and shadow evidence
 
-Use a policy controlled by the operator, separate from the proposal. For an isolated GitHub test, set `project` to an explicit project profile and supply numeric `repositoryId`, `ownerId`, `issue`, and `approvalComment`, the immutable `baseSha`, and distinct, pre-created `baseBranch` and `headBranch` under `factory/`. The default branch is ineligible.
+Use a policy controlled by the operator, separate from the proposal. For an isolated GitHub test, set `project` to an explicit project profile and supply numeric `repositoryId`, `ownerId`, `issue`, and `approvalComment`, the immutable `baseSha`, the numeric `verificationComment` and UUID `verificationRun` from the successful local project verification journal, and distinct, pre-created `baseBranch` and `headBranch` under `factory/`. The default branch is ineligible.
 
-The configured owner records a standalone JSON comment on the issue with `factoryApproval` of 1 and the exact `repositoryId`, `issue`, `baseSha`, `baseBranch`, `headBranch`, `planDigest`, and `proposalDigest`. Use the owner credential only in the publication process. The CLI verifies exact source bytes, both digests, the approval, and expected branch head before writing. Reinspect before retrying an uncertain write.
+The configured owner records a standalone JSON comment on the issue with `factoryApproval` of 1 and the exact `repositoryId`, `issue`, `baseSha`, `baseBranch`, `headBranch`, `planDigest`, and `proposalDigest`. Use the owner credential only in the publication process. The CLI verifies exact source bytes, both digests, the approval, and expected branch head before writing. It requires a passed local verification receipt and the matching owner-authenticated local project verification comment on the same issue, with the same run and proposal digest. The CLI rechecks both comments before each write. Reinspect before retrying an uncertain write.
 
 ```sh
 node .factory/live/project-run.mjs --inspect trusted-policy.json receipt.json

@@ -3,6 +3,7 @@ import { hashJson } from "./skill-bundle.mjs";
 import { parseProjectProfile } from "./project-profile.mjs";
 
 const sha = value => typeof value === "string" && /^[0-9a-f]{40}$/.test(value);
+const runId = value => typeof value === "string" && /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(value);
 const id = value => Number.isSafeInteger(value) && value > 0;
 const trialRef = value => typeof value === "string" && /^factory\/[a-z0-9][a-z0-9-]{0,79}$/.test(value);
 const check = (condition, error) => { if (!condition) throw Error(error); };
@@ -12,7 +13,8 @@ export async function runProjectPublication(client, input, trustedPolicy, { writ
   const { repository } = profile;
   const { repositoryId, ownerId, issue, approvalComment, baseSha, baseBranch, headBranch } = trustedPolicy;
   const repositoryOwnerId = trustedPolicy.repositoryOwnerId ?? ownerId;
-  check(!profile.documentationOnly && [repositoryId, repositoryOwnerId, ownerId, issue, approvalComment].every(id) &&
+  const { verificationComment, verificationRun } = trustedPolicy;
+  check(!profile.documentationOnly && [repositoryId, repositoryOwnerId, ownerId, issue, approvalComment, verificationComment].every(id) && runId(verificationRun) &&
     sha(baseSha) && trialRef(baseBranch) && trialRef(headBranch) && baseBranch !== headBranch,
   "Invalid trusted project publication policy.");
   const { get } = client;
@@ -49,8 +51,8 @@ export async function runProjectPublication(client, input, trustedPolicy, { writ
     return content;
   }
 
-  const [repo, ticket, comment, original] = await Promise.all([
-    get(root), get(endpoint("issues/" + issue)), get(endpoint("issues/comments/" + approvalComment)),
+  const [repo, ticket, verificationEntry, original] = await Promise.all([
+    get(root), get(endpoint("issues/" + issue)), get(endpoint("issues/comments/" + verificationComment)),
     Promise.all(paths.map(async path => ({ path, content: await readFileAt(path, baseSha) })))
   ]);
   check(repo.id === repositoryId && repo.owner?.id === repositoryOwnerId && repo.full_name === repository &&
@@ -60,16 +62,33 @@ export async function runProjectPublication(client, input, trustedPolicy, { writ
     "An unchanged file was included in the proposal.");
   const proposalDigest = hashJson({ version: 1, repository, baseSha, issue, planDigest, original, changes });
   check(proposalDigest === proposal.digest, "Proposal digest mismatch.");
+  const verification = proposal.verification;
+  check(verification?.state === "passed" && verification.candidateDigest === proposalDigest &&
+    sha(verification.sourceTree) && Array.isArray(verification.checks) &&
+    verification.checks.length > 0 && verification.checks.length <= 8 &&
+    verification.checks.every((result, index) => result?.check === index + 1 &&
+      result.exitCode === 0 && result.success === true), "Local verification is missing, failed, or mismatched.");
+  const issueUrl = "https://api.github.com/" + endpoint("issues/" + issue);
+  const expectedJournal = "**Factory verification** · run " + verificationRun + "\n\n" +
+    "Local project verification — passed (candidate SHA-256 " + proposalDigest + ").";
+  const isVerifiedEntry = entry => entry?.id === verificationComment && entry.user?.id === ownerId &&
+    entry.issue_url === issueUrl && entry.body?.replace(/\r\n/g, "\n") === expectedJournal;
+  check(isVerifiedEntry(verificationEntry), "Confirmed local verification journal entry does not match the issue, run, or proposal.");
+  const comment = await get(endpoint("issues/comments/" + approvalComment));
   check(comment.id === approvalComment && comment.user?.id === ownerId &&
-    comment.issue_url === "https://api.github.com/" + endpoint("issues/" + issue), "Owner approval identity mismatch.");
+    comment.issue_url === issueUrl, "Owner approval identity mismatch.");
   let approval;
   try { approval = JSON.parse(comment.body); } catch { throw Error("Owner approval must use the documented JSON record."); }
   const binding = { factoryApproval: 1, repositoryId, issue, baseSha, baseBranch, headBranch, planDigest, proposalDigest };
   check(Object.entries(binding).every(([key, value]) => approval?.[key] === value), "Owner approval does not bind this proposal.");
   if (write) check((await get("user"))?.id === ownerId, "The authenticated publisher is not the configured owner.");
 
-  async function verifyApprovalIsCurrent() {
-    const current = await get(endpoint("issues/comments/" + approvalComment));
+  async function verifyEvidenceIsCurrent() {
+    const [current, currentVerification] = await Promise.all([
+      get(endpoint("issues/comments/" + approvalComment)), get(endpoint("issues/comments/" + verificationComment))
+    ]);
+    check(isVerifiedEntry(currentVerification) && currentVerification.updated_at === verificationEntry.updated_at,
+      "Local verification journal entry changed.");
     check(current.user?.id === ownerId && current.issue_url === comment.issue_url &&
       current.body === comment.body && current.updated_at === comment.updated_at, "Owner approval changed.");
   }
@@ -97,7 +116,7 @@ export async function runProjectPublication(client, input, trustedPolicy, { writ
   if (head === baseSha) {
     check(!await draft(head), "A draft already exists at the unmodified base.");
     if (!write) return { state: "awaiting-publication", head, proposalDigest, writes };
-    await verifyApprovalIsCurrent();
+    await verifyEvidenceIsCurrent();
     await client.commit({ branch: { repositoryNameWithOwner: repository, branchName: headBranch },
       expectedHeadOid: baseSha, message: { headline: "Publish the reviewed factory proposal", body: "Tracks #" + issue + "." },
       fileChanges: { additions: changes.map(({ path, content }) => ({
@@ -117,7 +136,7 @@ export async function runProjectPublication(client, input, trustedPolicy, { writ
   let pr = await draft(head);
   if (!pr && write) {
     check(await refs() === head, "The branch moved before draft creation.");
-    await verifyApprovalIsCurrent();
+    await verifyEvidenceIsCurrent();
     await client.open(endpoint("pulls"), { title: "Review factory proposal for issue #" + issue,
       body: "Tracks #" + issue + ". Proposal SHA-256: " + proposalDigest, draft: true,
       head: headBranch, base: baseBranch });

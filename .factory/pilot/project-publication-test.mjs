@@ -12,6 +12,7 @@ for (const target of [
   const baseSha = "a".repeat(40), candidate = "b".repeat(40), merge = "c".repeat(40);
   const baseBranch = "factory/integration", headBranch = "factory/task-approval";
   const repoId = target.id, ownerId = target.id + 10, issue = target.id + 20, approvalComment = target.id + 30;
+  const verificationComment = target.id + 40, verificationRun = "123e4567-e89b-42d3-a456-426614174000";
   const brief = { repository, title: "Improve normalized output", issue, baseSha, risk: "routine",
     acceptance: ["Expected output is stable."], paths: [path] };
   const plan = { goal: brief.title, tasks: [{ work: "Normalize output.", paths: [path], verification: "Run the project checks." }] };
@@ -20,21 +21,32 @@ for (const target of [
   const original = [{ path, content: "before\n" }];
   const changes = [{ path, content: "after\n" }];
   const proposalDigest = hashJson({ version: 1, repository, baseSha, issue, planDigest, original, changes });
+  const verification = { state: "passed", candidateDigest: proposalDigest, sourceTree: "e".repeat(40),
+    checks: [{ check: 1, exitCode: 0, success: true }] };
   const record = { brief, plan, gateTask: task, gatePlan: planned, planDigest, state: "reviewed-proposal",
-    review: { verdict: "clear" }, proposal: { digest: proposalDigest, changes, review: { verdict: "clear" } } };
+    review: { verdict: "clear" }, proposal: { digest: proposalDigest, changes, verification, review: { verdict: "clear" } } };
   const repositoryOwnerId = target.organization ? ownerId + 1000 : ownerId;
   const policy = { repositoryOwnerId, project: { version: 1, repository, proposalPaths: [path] }, repositoryId: repoId,
-    ownerId, issue, approvalComment, baseSha, baseBranch, headBranch };
+    ownerId, issue, approvalComment, verificationComment, verificationRun, baseSha, baseBranch, headBranch };
   const approval = { factoryApproval: 1, repositoryId: repoId, issue, baseSha, baseBranch, headBranch, planDigest, proposalDigest };
   const root = "repos/" + repository;
+  const journal = { id: verificationComment, user: { id: ownerId },
+    issue_url: "https://api.github.com/" + root + "/issues/" + issue,
+    body: "**Factory verification** · run " + verificationRun + "\n\n" +
+      "Local project verification — passed (candidate SHA-256 " + proposalDigest + ").", updated_at: "initial" };
   let head = baseSha, pr, commitCount = 0, draftCount = 0, denyApproval = false, interrupted = true;
+  let currentJournal = journal, changedJournal = false, journalReads = 0;
   const client = {
     get: async endpoint => {
       if (endpoint === "user") return { id: ownerId };
       assert(endpoint.startsWith(root), "The client must stay on the selected project");
       const suffix = endpoint.slice(root.length);
       if (!suffix) return { id: repoId, full_name: repository, owner: { id: repositoryOwnerId, login: repository.split("/")[0] }, default_branch: "main" };
-      if (suffix.startsWith("/issues/comments/")) return { id: approvalComment, user: { id: ownerId },
+      if (suffix === "/issues/comments/" + verificationComment) {
+        journalReads++;
+        return changedJournal && journalReads > 1 ? { ...currentJournal, updated_at: "changed" } : currentJournal;
+      }
+      if (suffix === "/issues/comments/" + approvalComment) return { id: approvalComment, user: { id: ownerId },
         issue_url: "https://api.github.com/" + root + "/issues/" + issue,
         body: JSON.stringify({ ...approval, proposalDigest: denyApproval ? "different" : proposalDigest }) };
       if (suffix === "/issues/" + issue) return { number: issue, state: "open" };
@@ -68,11 +80,39 @@ for (const target of [
     }
   };
   assert.equal((await runProjectPublication(client, record, policy)).state, "awaiting-publication");
+  for (const invalid of [undefined, { ...verification, state: "failed" },
+    { ...verification, candidateDigest: "f".repeat(64) }, { ...verification, checks: [] },
+    { ...verification, checks: [{ check: 1, exitCode: 1, success: false }] }]) {
+    await assert.rejects(runProjectPublication(client,
+      { ...record, proposal: { ...record.proposal, verification: invalid } }, policy, { write: true }), /Local verification/);
+  }
+  await assert.rejects(runProjectPublication(client, record,
+    { ...policy, verificationComment: undefined }, { write: true }), /Invalid trusted/);
+  for (const invalid of [undefined, { ...journal, user: { id: ownerId + 1 } },
+    { ...journal, issue_url: journal.issue_url + "0" },
+    { ...journal, issue_url: journal.issue_url.replace(repository, "example/other") },
+    { ...journal, body: journal.body.replace("passed", "failed") },
+    { ...journal, body: journal.body.replace(proposalDigest, "f".repeat(64)) },
+    { ...journal, body: journal.body.replace(verificationRun, "123e4567-e89b-42d3-a456-426614174001") }]) {
+    currentJournal = invalid;
+    await assert.rejects(runProjectPublication(client, record, policy, { write: true }), /verification journal entry/);
+  }
+  currentJournal = journal;
+  journalReads = 0;
+  changedJournal = true;
+  await assert.rejects(runProjectPublication(client, record, policy, { write: true }), /journal entry changed/);
+  changedJournal = false;
+  assert.deepEqual([commitCount, draftCount], [0, 0]);
   denyApproval = true;
   await assert.rejects(runProjectPublication(client, record, policy, { write: true }), /Owner approval/);
   assert.equal(commitCount, 0);
   denyApproval = false;
   await assert.rejects(runProjectPublication(client, record, policy, { write: true }), /interrupted/);
+  journalReads = 0;
+  changedJournal = true;
+  await assert.rejects(runProjectPublication(client, record, policy, { write: true }), /journal entry changed/);
+  assert.deepEqual([commitCount, draftCount], [1, 0]);
+  changedJournal = false;
   assert.equal((await runProjectPublication(client, record, policy, { write: true })).writes, 1);
   assert.equal((await runProjectPublication(client, record, policy, { write: true })).writes, 0);
   assert.deepEqual([commitCount, draftCount], [1, 1]);
