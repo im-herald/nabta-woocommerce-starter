@@ -35,6 +35,13 @@ jobs:
           test "$status" -eq 1
           node --check .factory/live/agent-pair.mjs
           node --check .factory/live/github-audit.mjs
+          node --check .factory/plan-digest.mjs
+          node .factory/pilot/gate.mjs --example start-implementation > plan-receipt.json
+          node --input-type=module -e 'import fs from "node:fs"; const receipt = JSON.parse(fs.readFileSync("plan-receipt.json", "utf8")); receipt.facts.plan.steps[0] = "Change the plan after review."; fs.writeFileSync("plan-receipt.json", JSON.stringify(receipt));'
+          status=0
+          node .factory/pilot/gate.mjs --audit plan-receipt.json > tampered-audit.json || status=$?
+          test "$status" -eq 1
+          grep -Fq 'PLAN_CONTENT_DIGEST_MISMATCH' tampered-audit.json
 
   github-evidence:
     name: Current GitHub evidence
