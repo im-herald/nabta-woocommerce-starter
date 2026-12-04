@@ -2,6 +2,7 @@ const repo = "im-herald/nabta-woocommerce-starter";
 const prNumber = 2;
 const requiredFiles = [
   ".factory/pilot/gate.mjs", ".factory/live/agent-pair.mjs", ".factory/live/github-audit.mjs",
+  ".factory/plan-digest.mjs",
   ".github/workflows/factory-pilot.yml", "docs/factory-gate-pilot.md"
 ];
 const sha = process.env.GITHUB_SHA;

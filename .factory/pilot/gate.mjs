@@ -1,3 +1,5 @@
+import { canonicalPlanDigest } from "../plan-digest.mjs";
+
 function evaluateGate(input) {
   const stage = input?.stage;
   const policy = input?.policy;
@@ -47,10 +49,15 @@ function evaluateGate(input) {
 
   need(number(task?.number) && task?.state === "open" && clean(task?.title) &&
     list(task?.acceptanceCriteria, clean), "ISSUE_OR_ACCEPTANCE_CRITERIA_MISSING");
-  need(number(task?.number) && digest(plan?.digest) && plan?.issue === task.number &&
+  const validPlan = number(task?.number) && digest(plan?.digest) &&
+    plan?.issue === task.number && sha(plan?.baseSha) &&
     list(plan?.steps, clean) && list(plan?.verification, clean) &&
-    list(plan?.allowedPaths, path) && ["routine", "critical"].includes(plan?.risk),
-  "PLAN_OR_TASK_BREAKDOWN_MISSING");
+    list(plan?.allowedPaths, path) && ["routine", "critical"].includes(plan?.risk);
+  need(validPlan, "PLAN_OR_TASK_BREAKDOWN_MISSING");
+  if (validPlan) {
+    need(canonicalPlanDigest(facts.repository, task, plan) === plan.digest,
+      "PLAN_CONTENT_DIGEST_MISMATCH");
+  }
   need(reviewClear(policy.primaryReviewer, "plan", () => true), "CODEX_PLAN_REVIEW_MISSING_OR_BLOCKING");
 
   if (plan?.risk === "critical") {
@@ -62,7 +69,11 @@ function evaluateGate(input) {
   }
 
   need(sha(workspace?.sourceSha) && workspace?.containsLocalGit === false, "WORKSPACE_REVISION_OR_NO_GIT_EVIDENCE_MISSING");
-  if (blockers.length || stage === "start-implementation") return result();
+  if (stage === "start-implementation") {
+    need(workspace?.sourceSha === plan?.baseSha, "WORKSPACE_PLAN_BASE_MISMATCH");
+    return result();
+  }
+  if (blockers.length) return result();
 
   const validMetadata = (record) => clean(record?.title) && clean(record?.body) &&
     list(record?.commitMessages, clean);
@@ -110,10 +121,14 @@ function example(stage = "merge-ready") {
   const repository = "example-owner/factory-pilot";
   const issue = 1;
   const pullRequest = 2;
-  const planDigest = "c".repeat(64);
   const headSha = "a".repeat(40);
   const baseSha = "b".repeat(40);
   const testMergeSha = "d".repeat(40);
+  const task = { number: issue, state: "open", title: "Update the sample output",
+    acceptanceCriteria: ["The sample prints Ready."] };
+  const plan = { issue, baseSha: headSha, risk: "routine", steps: ["Update the sample."],
+    verification: ["Run the sample check."], allowedPaths: ["src/sample.js"] };
+  const planDigest = canonicalPlanDigest(repository, task, plan);
   return {
     stage,
     policy: {
@@ -123,11 +138,8 @@ function example(stage = "merge-ready") {
     },
     facts: {
       repository, recordingAvailable: true,
-      task: { number: issue, state: "open", title: "Update the sample output", acceptanceCriteria: ["The sample prints Ready."] },
-      plan: {
-        issue, digest: planDigest, risk: "routine", steps: ["Update the sample."],
-        verification: ["Run the sample check."], allowedPaths: ["src/sample.js"]
-      },
+      task,
+      plan: { ...plan, digest: planDigest },
       workspace: { sourceSha: headSha, containsLocalGit: false },
       reviews: [
         { source: "review-runner/codex", kind: "plan", repository, issue, planDigest,
@@ -160,6 +172,11 @@ function selfTest() {
     results.push({ name, passed, ...(passed ? {} : { expected, actual }) });
   };
   const unchanged = () => {};
+  const reapproveFixturePlan = (value) => {
+    const { repository, task, plan, reviews } = value.facts;
+    plan.digest = canonicalPlanDigest(repository, task, plan);
+    for (const review of reviews) review.planDigest = plan.digest;
+  };
   run("approved plan starts implementation", "start-implementation", unchanged, null);
   run("permitted patch can be published", "publish", unchanged, null);
   run("current complete evidence allows merge-ready", "merge-ready", unchanged, null);
@@ -173,12 +190,29 @@ function selfTest() {
     (v) => { v.facts.plan.steps = []; }, "PLAN_OR_TASK_BREAKDOWN_MISSING");
   run("plan edits invalidate the old review", "start-implementation",
     (v) => { v.facts.plan.digest = "e".repeat(64); }, "CODEX_PLAN_REVIEW_MISSING_OR_BLOCKING");
+  run("modified steps cannot reuse the original plan review", "start-implementation",
+    (v) => { v.facts.plan.steps[0] = "Modify different behavior."; }, "PLAN_CONTENT_DIGEST_MISMATCH");
+  run("modified allowed paths cannot reuse the original plan review", "publish",
+    (v) => { v.facts.plan.allowedPaths.push("src/extra.js"); }, "PLAN_CONTENT_DIGEST_MISMATCH");
+  run("changed task acceptance invalidates the plan review", "start-implementation",
+    (v) => { v.facts.task.acceptanceCriteria[0] = "The sample prints Done."; }, "PLAN_CONTENT_DIGEST_MISMATCH");
+  run("changed verification invalidates the plan review", "merge-ready",
+    (v) => { v.facts.plan.verification[0] = "Skip the original check."; }, "PLAN_CONTENT_DIGEST_MISMATCH");
+  run("a critical plan cannot be relabeled without a new digest and review", "start-implementation",
+    (v) => {
+      v.facts.plan.risk = "critical";
+      reapproveFixturePlan(v);
+      v.facts.plan.risk = "routine";
+    }, "PLAN_CONTENT_DIGEST_MISMATCH");
+  run("the initial source must match the reviewed plan base", "start-implementation",
+    (v) => { v.facts.workspace.sourceSha = "f".repeat(40); }, "WORKSPACE_PLAN_BASE_MISMATCH");
   run("a local Git snapshot is refused", "start-implementation",
     (v) => { v.facts.workspace.containsLocalGit = true; }, "WORKSPACE_REVISION_OR_NO_GIT_EVIDENCE_MISSING");
   run("an unexpected branch update blocks publishing", "publish",
     (v) => { v.facts.publication.currentHeadSha = "f".repeat(40); }, "BRANCH_HEAD_MOVED");
   run("patch cannot change the gate workflow", "publish", (v) => {
     v.facts.plan.allowedPaths.push(".github/workflows/gate.yml");
+    reapproveFixturePlan(v);
     v.facts.publication.changedPaths.push(".github/workflows/gate.yml");
   }, "UNAPPROVED_OR_PROTECTED_PATH");
   run("out-of-scope code cannot be published", "publish",
@@ -208,14 +242,16 @@ function selfTest() {
   run("wrong commit attribution blocks merge-ready", "merge-ready",
     (v) => { v.facts.pullRequest.commitAuthors[0] = "other-account"; }, "PUBLISHED_METADATA_OR_AUTHOR_VIOLATION");
   run("critical work needs a challenger", "start-implementation",
-    (v) => { v.facts.plan.risk = "critical"; }, "CRITICAL_PLAN_CHALLENGE_MISSING_OR_BLOCKING");
+    (v) => { v.facts.plan.risk = "critical"; reapproveFixturePlan(v); }, "CRITICAL_PLAN_CHALLENGE_MISSING_OR_BLOCKING");
   run("a publisher cannot act as the approval channel", "start-implementation", (v) => {
     v.facts.plan.risk = "critical";
+    reapproveFixturePlan(v);
     v.facts.ownerApproval = { actorId: v.policy.ownerId, channel: "branch-publisher", repository: v.policy.repository,
       issue: v.facts.task.number, planDigest: v.facts.plan.digest, verdict: "approve", receiptId: "receipt-1" };
   }, "OWNER_PLAN_APPROVAL_MISSING");
   run("critical merge-ready requires both independent reviews and owner approval", "merge-ready", (v) => {
     v.facts.plan.risk = "critical";
+    reapproveFixturePlan(v);
     v.facts.reviews.push(...v.facts.reviews.map((r) => ({ ...r, source: v.policy.challenger, runId: r.runId + "-challenger" })));
     v.facts.ownerApproval = { actorId: v.policy.ownerId, channel: v.policy.approvalChannel,
       repository: v.policy.repository, issue: v.facts.task.number, planDigest: v.facts.plan.digest,

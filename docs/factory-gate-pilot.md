@@ -46,7 +46,7 @@ node .factory/live/agent-pair.mjs --plan brief.json
 
 Use authenticated local CLIs. On Windows, the adapter launches native executables directly. If they are outside PATH, set `FACTORY_AGY_BIN` and `FACTORY_CODEX_BIN` to their absolute `.exe` paths. Preflight checks the versions. A successful plan run is the separate account and output-contract test.
 
-The brief contains `repository`, `issue`, `baseSha`, `goal`, `acceptance`, and `paths`. Use the actual GitHub issue number and base commit. Write the goal and acceptance criteria in English. Supply only the repository-relative files the task can change. The pilot rejects changes under `.github` and `.factory`. Factory infrastructure changes use the separate, owner-reviewed bootstrap path.
+The brief contains `repository`, `issue`, `title`, `baseSha`, `risk` (`routine` or `critical`), `goal`, `acceptance`, and `paths`. The gate recomputes the shared digest from the reviewed task identity, acceptance criteria, base, risk, steps, verification, and allowed paths. Use the actual GitHub issue number and base commit. Write the goal and acceptance criteria in English. Supply only the repository-relative files the task can change. The pilot rejects changes under `.github` and `.factory`. Factory infrastructure changes use the separate, owner-reviewed bootstrap path.
 
 ## Live GitHub evidence audit
 

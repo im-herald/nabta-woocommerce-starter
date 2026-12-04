@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { canonicalPlanDigest } from "../plan-digest.mjs";
 import { execFile } from "node:child_process";
 import { mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -26,11 +26,12 @@ const allowedPath = (path) => typeof path === "string" &&
 function checkBrief(brief) {
   if (brief?.repository !== "im-herald/nabta-woocommerce-starter" ||
     !Number.isSafeInteger(brief.issue) || brief.issue < 1 || !sha.test(brief.baseSha) ||
+    !["routine", "critical"].includes(brief.risk) || !english(brief.title) ||
     !english(brief.goal) || !Array.isArray(brief.acceptance) || !brief.acceptance.length ||
     !brief.acceptance.every(english) || !Array.isArray(brief.paths) || !brief.paths.length ||
     !brief.paths.every(allowedPath)) throw Error("The task brief is incomplete or outside the repository policy.");
   return { repository: brief.repository, issue: brief.issue, baseSha: brief.baseSha,
-    goal: brief.goal, acceptance: brief.acceptance, paths: brief.paths };
+    title: brief.title, goal: brief.goal, risk: brief.risk, acceptance: brief.acceptance, paths: brief.paths };
 }
 
 function executable(tool) {
@@ -88,9 +89,15 @@ async function planAndReview(brief, cwd) {
   if (result.status !== "SUCCESS" || !result.structured_output || typeof result.conversation_id !== "string" ||
     !result.conversation_id) throw Error("Antigravity did not return a successful structured result.");
   const plan = checkPlan(result.structured_output, brief);
-  const planDigest = createHash("sha256").update(JSON.stringify({ brief, plan })).digest("hex");
-  const record = { brief, plan, planDigest, planningConversationId: result.conversation_id };
-  if (plan.questions.length) return { ...record, state: "needs-owner-answers" };
+  const planRecord = { brief, plan, planningConversationId: result.conversation_id };
+  if (plan.questions.length) return { ...planRecord, state: "needs-owner-answers" };
+  const task = { number: brief.issue, title: brief.title, acceptanceCriteria: brief.acceptance };
+  const planned = { issue: brief.issue, baseSha: brief.baseSha, risk: brief.risk,
+    steps: [plan.goal, ...plan.tasks.map(({ work, paths }) => work + " [files: " + paths.join(", ") + "]")],
+    verification: plan.tasks.map(({ verification }) => verification),
+    allowedPaths: [...new Set(plan.tasks.flatMap(({ paths }) => paths))] };
+  const planDigest = canonicalPlanDigest(brief.repository, task, planned);
+  const record = { ...planRecord, planDigest, gateTask: task, gatePlan: { ...planned, digest: planDigest } };
 
   const schemaFile = join(cwd, "review-schema.json");
   const resultFile = join(cwd, "review-result.json");
@@ -102,7 +109,11 @@ async function planAndReview(brief, cwd) {
     "--skip-git-repo-check", "--ignore-user-config", "--ephemeral",
     "--output-schema", schemaFile, "--output-last-message", resultFile, "-"], cwd, reviewPrompt);
   const review = checkReview(JSON.parse(await readFile(resultFile, "utf8")));
-  return { ...record, review, state: review.verdict === "clear" ? "reviewed-plan" : "plan-blocked" };
+  let state = "plan-blocked";
+  if (review.verdict === "clear") {
+    state = brief.risk === "critical" ? "needs-owner-and-challenger" : "reviewed-plan";
+  }
+  return { ...record, review, state };
 }
 
 async function main() {
