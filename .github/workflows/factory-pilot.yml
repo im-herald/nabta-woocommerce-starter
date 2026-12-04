@@ -2,7 +2,7 @@ name: Factory pilot rehearsal
 
 on:
   push:
-    branches: ["factory/pilot-1"]
+    branches: ["factory/pilot-1", "factory/verification-*"]
 
 permissions: {}
 
