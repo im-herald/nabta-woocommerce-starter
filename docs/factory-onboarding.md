@@ -19,6 +19,8 @@ The shared proposal path reads existing public GitHub source files at the review
 
 ## Start a new project
 
+Read the [factory instructions](../AGENTS.md) before starting. A new project starts with discovery and documented owner acceptance of the resulting brief. The commands below begin after that handoff. The same instructions define the learning checkpoint at delivery.
+
 Use the routine workflow for the first change. It needs access to the GitHub repository, a recorded issue and base commit, and a small explicit file list. Install and sign into the two agent CLIs once on the runner. Existing UTF-8 files in public GitHub repositories are supported by the current proposal reader.
 
 Copy the project profile below and change the repository and allowed files. A new repository needs an initial commit before the factory can plan against a real base. For the first job, record the goal and the test or verification you expect. The plan and its review can run without project CI. A missing test is an unverified result and cannot authorize a release.
